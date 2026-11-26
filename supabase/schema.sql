@@ -407,3 +407,14 @@ $$;
 
 revoke all on function public.place_reviews_for_ai(uuid, timestamptz) from public, anon;
 grant execute on function public.place_reviews_for_ai(uuid, timestamptz) to authenticated;
+
+-- ---------------------------------------------------------------------
+-- 6. API privileges (needed when "Grant API access to new tables automatically"
+--    is OFF in Supabase). Row level security above still decides who sees what.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on public.places, public.dishes to anon, authenticated;
+grant insert, update, delete on public.places, public.dishes to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.reviews to authenticated;
+grant select, insert, update on public.review_reports to authenticated;
