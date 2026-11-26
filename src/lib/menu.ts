@@ -3,10 +3,10 @@ export type Meal = "breakfast" | "lunch" | "snacks" | "dinner";
 export const MEALS: { key: Meal; label: string; hint: string }[] = [
   { key: "breakfast", label: "Breakfast", hint: "morning" },
   { key: "lunch", label: "Lunch", hint: "afternoon" },
-  { key: "snacks", label: "Snacks", hint: "evening" },
+  { key: "snacks", label: "Evening Snacks", hint: "evening" },
   { key: "dinner", label: "Dinner", hint: "night" },
 ];
-export const MEAL_LABEL: Record<Meal, string> = { breakfast: "Breakfast", lunch: "Lunch", snacks: "Snacks", dinner: "Dinner" };
+export const MEAL_LABEL: Record<Meal, string> = { breakfast: "Breakfast", lunch: "Lunch", snacks: "Evening Snacks", dinner: "Dinner" };
 export const isMeal = (v: unknown): v is Meal => v === "breakfast" || v === "lunch" || v === "snacks" || v === "dinner";
 
 /** 1 = Monday … 7 = Sunday (matches menu_items.weekday). */
