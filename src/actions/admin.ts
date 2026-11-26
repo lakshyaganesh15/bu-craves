@@ -1,0 +1,91 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/session";
+import { isUuid, slugify, validateDishInput, validatePlaceInput } from "@/lib/validation";
+
+export interface AdminResult {
+  ok: boolean;
+  error?: string;
+  message?: string;
+}
+
+async function requireAdmin() {
+  const me = await getCurrentUser();
+  return me?.role === "admin" ? me : null;
+}
+
+const dbError = (m: string) =>
+  /duplicate|unique/i.test(m) ? "That name already exists." : /row-level security|permission/i.test(m) ? "Admins only." : "Could not save. Please try again.";
+
+export async function savePlace(raw: Record<string, unknown>): Promise<AdminResult> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
+  const checked = validatePlaceInput(raw);
+  if ("error" in checked) return { ok: false, error: checked.error };
+  const v = checked.value;
+  const supabase = await createClient();
+
+  if (raw.id) {
+    if (!isUuid(raw.id)) return { ok: false, error: "Invalid place." };
+    const { data, error } = await supabase
+      .from("places").update({ name: v.name, type: v.type, description: v.description, active: v.active }).eq("id", raw.id).select("id");
+    if (error) return { ok: false, error: dbError(error.message) };
+    if (!data?.length) return { ok: false, error: "Place not found." };
+  } else {
+    let slug = slugify(v.name);
+    const { data: clash } = await supabase.from("places").select("id").eq("slug", slug).maybeSingle();
+    if (clash) slug = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
+    const { error } = await supabase.from("places").insert({ slug, name: v.name, type: v.type, description: v.description, active: v.active });
+    if (error) return { ok: false, error: dbError(error.message) };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, message: raw.id ? "Place updated." : "Place added." };
+}
+
+export async function saveDish(raw: Record<string, unknown>): Promise<AdminResult> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
+  const checked = validateDishInput(raw);
+  if ("error" in checked) return { ok: false, error: checked.error };
+  const v = checked.value;
+  const supabase = await createClient();
+  const row = {
+    place_id: v.placeId, name: v.name, category: v.category, price_inr: v.price,
+    food_pref: v.foodPref, verified: v.verified, active: v.active,
+  };
+  if (raw.id) {
+    if (!isUuid(raw.id)) return { ok: false, error: "Invalid dish." };
+    const { data, error } = await supabase.from("dishes").update(row).eq("id", raw.id).select("id");
+    if (error) return { ok: false, error: dbError(error.message) };
+    if (!data?.length) return { ok: false, error: "Dish not found." };
+  } else {
+    const { error } = await supabase.from("dishes").insert(row);
+    if (error) return { ok: false, error: dbError(error.message) };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, message: raw.id ? "Dish updated." : "Dish added." };
+}
+
+/** Remove = hide the review everywhere (kept for audit) and mark every report on it as handled. */
+export async function removeReportedReview(reportId: string): Promise<AdminResult> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
+  if (!isUuid(reportId)) return { ok: false, error: "Report not found." };
+  const supabase = await createClient();
+  const { data: report } = await supabase.from("review_reports").select("review_id").eq("id", reportId).maybeSingle();
+  if (!report) return { ok: false, error: "Report not found." };
+  const { error } = await supabase.from("reviews").update({ hidden: true }).eq("id", report.review_id);
+  if (error) return { ok: false, error: dbError(error.message) };
+  await supabase.from("review_reports").update({ status: "removed" }).eq("review_id", report.review_id).eq("status", "pending");
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Review removed." };
+}
+
+export async function dismissReport(reportId: string): Promise<AdminResult> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
+  if (!isUuid(reportId)) return { ok: false, error: "Report not found." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("review_reports").update({ status: "dismissed" }).eq("id", reportId);
+  if (error) return { ok: false, error: dbError(error.message) };
+  revalidatePath("/admin");
+  return { ok: true, message: "Report dismissed." };
+}

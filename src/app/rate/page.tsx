@@ -1,0 +1,42 @@
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/session";
+import { todayIST } from "@/lib/dates";
+import { toNum } from "@/lib/rating";
+import { RateForm, type RateDish, type RatePlace, type TodayReview } from "@/components/RateForm";
+import { isUuid } from "@/lib/validation";
+import { redirect } from "next/navigation";
+
+export const metadata = { title: "Rate" };
+
+export default async function RatePage({ searchParams }: { searchParams: Promise<{ place?: string; dish?: string }> }) {
+  const me = await getCurrentUser();
+  if (!me) redirect("/login?next=/rate");
+  const { place: placeSlug, dish: dishParam } = await searchParams;
+  const supabase = await createClient();
+
+  const [{ data: places }, { data: dishes }, { data: mine }] = await Promise.all([
+    supabase.from("places").select("id, slug, name, type").eq("active", true).order("name"),
+    supabase.from("dishes").select("id, place_id, name, food_pref").eq("active", true).order("name").limit(2000),
+    supabase.from("reviews").select("dish_id, quality_rating, delivery_rating, comment, never_again").eq("user_id", me.id).eq("review_date", todayIST()),
+  ]);
+
+  const ps: RatePlace[] = (places ?? []).map((p) => ({ id: p.id, slug: p.slug, name: p.name, type: p.type }));
+  const ds: RateDish[] = (dishes ?? []).map((d) => ({ id: d.id, placeId: d.place_id, name: d.name, foodPref: d.food_pref }));
+  const today: TodayReview[] = (mine ?? []).map((r) => ({
+    dishId: r.dish_id, quality: Number(r.quality_rating), delivery: toNum(r.delivery_rating), comment: r.comment, neverAgain: r.never_again,
+  }));
+
+  const initialDish = isUuid(dishParam) ? ds.find((d) => d.id === dishParam) : undefined;
+  const initialPlace = initialDish ? ps.find((p) => p.id === initialDish.placeId) : ps.find((p) => p.slug === placeSlug);
+  const initialDishId = initialDish?.id ?? (initialPlace && ds.filter((d) => d.placeId === initialPlace.id).length === 1 ? ds.find((d) => d.placeId === initialPlace.id)!.id : "");
+
+  return (
+    <div className="space-y-4">
+      <div className="text-center">
+        <h1 className="font-display text-3xl font-bold">Quick rating</h1>
+        <p className="text-ink/60">Takes under 10 seconds.</p>
+      </div>
+      <RateForm places={ps} dishes={ds} today={today} initialPlaceId={initialPlace?.id ?? ""} initialDishId={initialDishId} />
+    </div>
+  );
+}
