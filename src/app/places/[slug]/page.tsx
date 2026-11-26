@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { config } from "@/lib/config";
 import { getCurrentUser } from "@/lib/session";
 import { getDishesForPlace, getPlaceBySlug, getRecentReviews, getTagStats, getWeeklyMenu } from "@/lib/queries";
-import { currentMealIST, weekdayIST } from "@/lib/menu";
+import { servingNowIST, weekdayIST } from "@/lib/menu";
 import { isNegativeTag, tagLabel } from "@/lib/tags";
 import { MenuByDay } from "@/components/MenuByDay";
 import { lovedByStudents, fmtPrice, ratingState } from "@/lib/rating";
@@ -138,7 +138,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         <section aria-labelledby="menu-h">
           <div className="mb-4"><p className="kicker">Menu</p><h2 id="menu-h" className="h-section mt-1">Menu by day</h2></div>
           {menu.length > 0 ? (
-            <MenuByDay placeSlug={place.slug} today={weekdayIST()} clockMeal={currentMealIST()}
+            <MenuByDay placeSlug={place.slug} today={weekdayIST()} servingNow={servingNowIST()}
               items={menu.map((m) => ({ id: m.dishId, name: m.dish.name, category: m.dish.category, foodPref: m.dish.food_pref, price: m.dish.price_inr, weekday: m.weekday, meal: m.meal }))} />
           ) : (
             <div className="card p-6 text-center text-ink/60">

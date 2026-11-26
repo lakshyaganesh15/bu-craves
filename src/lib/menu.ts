@@ -1,10 +1,11 @@
 export type Meal = "breakfast" | "lunch" | "snacks" | "dinner";
 
-export const MEALS: { key: Meal; label: string; hint: string }[] = [
-  { key: "breakfast", label: "Breakfast", hint: "morning" },
-  { key: "lunch", label: "Lunch", hint: "afternoon" },
-  { key: "snacks", label: "Evening Snacks", hint: "evening" },
-  { key: "dinner", label: "Dinner", hint: "night" },
+/** Real serving windows of the campus mess (India time), in minutes after midnight. */
+export const MEALS: { key: Meal; label: string; hint: string; start: number; end: number; time: string }[] = [
+  { key: "breakfast", label: "Breakfast", hint: "morning", start: 7 * 60 + 30, end: 9 * 60 + 30, time: "7:30 – 9:30 AM" },
+  { key: "lunch", label: "Lunch", hint: "afternoon", start: 12 * 60, end: 15 * 60, time: "12:00 – 3:00 PM" },
+  { key: "snacks", label: "Evening Snacks", hint: "evening", start: 17 * 60, end: 18 * 60, time: "5:00 – 6:00 PM" },
+  { key: "dinner", label: "Dinner", hint: "night", start: 20 * 60, end: 22 * 60, time: "8:00 – 10:00 PM" },
 ];
 export const MEAL_LABEL: Record<Meal, string> = { breakfast: "Breakfast", lunch: "Lunch", snacks: "Evening Snacks", dinner: "Dinner" };
 export const isMeal = (v: unknown): v is Meal => v === "breakfast" || v === "lunch" || v === "snacks" || v === "dinner";
@@ -24,19 +25,32 @@ export function weekdayIST(now: Date = new Date()): number {
   return SHORT_TO_N[w] ?? 1;
 }
 
-/** Hour of day in India time (0–23). */
-export function hourIST(now: Date = new Date()): number {
-  const h = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false }).format(now);
-  return Number(h) % 24;
+/** Minutes after midnight in India time. */
+export function minutesIST(now: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  return (get("hour") % 24) * 60 + get("minute");
 }
 
-/** Best guess of the current meal from the clock (India time). */
+/** The meal being served right now, or null between meals. */
+export function servingNowIST(now: Date = new Date()): Meal | null {
+  const m = minutesIST(now);
+  return MEALS.find((x) => m >= x.start && m < x.end)?.key ?? null;
+}
+
+/** Default meal for a new review: the one being served, else the last one that finished (before breakfast: breakfast). */
 export function currentMealIST(now: Date = new Date()): Meal {
-  const h = hourIST(now);
-  if (h < 11) return "breakfast";
-  if (h < 16) return "lunch";
-  if (h < 19) return "snacks";
-  return "dinner";
+  const m = minutesIST(now);
+  const serving = servingNowIST(now);
+  if (serving) return serving;
+  const finished = MEALS.filter((x) => x.end <= m);
+  return finished.length ? finished[finished.length - 1].key : "breakfast";
+}
+
+/** For "on the menu now": the meal being served, else the next one today, else the last one. */
+export function nextMealIST(now: Date = new Date()): Meal {
+  const m = minutesIST(now);
+  return MEALS.find((x) => m < x.end)?.key ?? "dinner";
 }
 
 export interface MenuEntry { id: string; dishId: string; weekday: number; meal: Meal }

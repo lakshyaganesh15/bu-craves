@@ -23,7 +23,7 @@ Everything below uses free tiers. Allow about 15 minutes.
 
 > **Updating an existing project after a new version?** Open `supabase/schema.sql` again, paste it into a new SQL query and run it. It is safe to re-run: it only adds what is new (for example the weekly menu table and the meal/tags columns on reviews) and never deletes data.
 
-3. *(Optional demo data)* New query → paste [`supabase/seed_mess_menu_demo.sql`](../supabase/seed_mess_menu_demo.sql) → **Run**. This loads a demo 7-day menu (breakfast, lunch, evening snacks, dinner) for Gobble Mess, with all dishes unverified and no prices. Replace it with the real menu in `/admin` → Weekly menu whenever you like.
+3. *(Optional demo data)* New query → paste [`supabase/seed_mess_menu_demo.sql`](../supabase/seed_mess_menu_demo.sql) → **Run**. This loads a demo 7-day menu (breakfast, lunch, evening snacks, dinner) for Gobble Mess, with all dishes unverified and no prices. **Only Friday matches the official Bennett portal menu; the other days are AI-generated placeholders.** Replace them with the real menu in `/admin` → Weekly menu.
 
 ## 3. Turn off email confirmation (easy demo sign-ups)
 

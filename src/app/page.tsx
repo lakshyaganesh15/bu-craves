@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { config } from "@/lib/config";
 import { getLatestComments, getPlaces, getTodayMenuCards, getTopRatedThisWeek } from "@/lib/queries";
-import { MEAL_LABEL, currentMealIST, weekdayIST } from "@/lib/menu";
+import { MEAL_LABEL, nextMealIST, weekdayIST } from "@/lib/menu";
 import { PlaceArt } from "@/components/art/PlaceArt";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { ScoreRing } from "@/components/ScoreRing";
@@ -22,7 +22,7 @@ const QUICK = ["Biryani", "Thali", "Dosa", "Rolls", "Noodles", "Dal"];
 
 export default async function Home() {
   const min = config.minReviewsForRating;
-  const [places, top, latest, menuCards] = await Promise.all([getPlaces(), getTopRatedThisWeek(min, 8), getLatestComments(4), getTodayMenuCards(weekdayIST(), currentMealIST(), 4)]);
+  const [places, top, latest, menuCards] = await Promise.all([getPlaces(), getTopRatedThisWeek(min, 8), getLatestComments(4), getTodayMenuCards(weekdayIST(), nextMealIST(), 4)]);
   const totalReviews = places.reduce((n, p) => n + p.stats.review_count, 0);
   const countBy = (t: PlaceType) => places.filter((p) => p.type === t).length;
 

@@ -1,8 +1,9 @@
 -- =====================================================================
 -- BU Craves — DEMO weekly mess menu for Gobble Mess.
 -- Run AFTER schema.sql and seed.sql. Safe to re-run.
--- This is a DEMO menu (from a sample weekly mess menu), not verified: every
--- dish is "unverified, editable" and has no price. Replace it from /admin.
+-- DEMO menu. Only FRIDAY matches the official Bennett portal menu; MONDAY to
+-- THURSDAY, SATURDAY and SUNDAY are AI-generated placeholders. Every dish is
+-- "unverified, editable" and has no price. Replace the days from /admin.
 -- Weekdays: 1 = Monday ... 7 = Sunday. 'Roti (Chapati)' is stored as 'Chapati'.
 -- =====================================================================
 

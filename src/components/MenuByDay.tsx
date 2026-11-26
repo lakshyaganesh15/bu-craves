@@ -10,8 +10,8 @@ import type { FoodPref } from "@/lib/types";
 
 export interface MenuDish { id: string; name: string; category: string; foodPref: FoodPref; price: number | null; weekday: number; meal: Meal }
 
-/** Weekly menu with instant day switching (no reload). Today is highlighted; the current meal is marked "Serving now". */
-export function MenuByDay({ placeSlug, items, today, clockMeal }: { placeSlug: string; items: MenuDish[]; today: number; clockMeal: Meal }) {
+/** Weekly menu with instant day switching (no reload). Today is highlighted; the meal being served is marked "Serving now". */
+export function MenuByDay({ placeSlug, items, today, servingNow }: { placeSlug: string; items: MenuDish[]; today: number; servingNow: Meal | null }) {
   const [day, setDay] = useState(today);
   const meals = MEALS.map((m) => ({ ...m, dishes: items.filter((i) => i.weekday === day && i.meal === m.key) })).filter((m) => m.dishes.length);
   return (
@@ -31,7 +31,8 @@ export function MenuByDay({ placeSlug, items, today, clockMeal }: { placeSlug: s
           <section key={m.key} aria-label={m.label}>
             <div className="mb-2 flex items-center gap-2">
               <h3 className="font-display text-xl font-bold">{m.label}</h3>
-              {day === today && m.key === clockMeal && <span className="rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">Serving now</span>}
+              <span className="text-xs font-semibold text-ink/45">{m.time}</span>
+              {day === today && m.key === servingNow && <span className="rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">Serving now</span>}
             </div>
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {m.dishes.map((d) => (

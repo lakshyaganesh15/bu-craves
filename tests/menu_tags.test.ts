@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { TAGS, cleanTags, isDeliveryTag } from "@/lib/tags";
 import { validateReview } from "@/lib/validation";
 import { computeReportStats } from "@/lib/ai/stats";
-import { currentMealIST, weekdayIST } from "@/lib/menu";
+import { currentMealIST, nextMealIST, servingNowIST, weekdayIST } from "@/lib/menu";
 
 const schema = readFileSync("supabase/schema.sql", "utf8");
 const seed = readFileSync("supabase/seed.sql", "utf8");
@@ -129,12 +129,33 @@ describe("AI statistics include tags and meals", () => {
   });
 });
 
-describe("meal/weekday helpers use India time", () => {
-  it("maps UTC instants to IST weekday and meal", () => {
+describe("meal/weekday helpers use India time and the real mess timings", () => {
+  const ist = (h: number, m = 0) => new Date(Date.UTC(2026, 10, 23, h, m) - 5.5 * 3600e3); // Monday 23 Nov 2026, IST clock time
+  it("maps UTC instants to the IST weekday", () => {
     expect(weekdayIST(new Date("2026-11-22T19:00:00Z"))).toBe(1); // Sunday 19:00Z = Monday 00:30 IST
-    expect(currentMealIST(new Date("2026-11-23T03:00:00Z"))).toBe("breakfast"); // 08:30 IST
-    expect(currentMealIST(new Date("2026-11-23T07:30:00Z"))).toBe("lunch"); // 13:00 IST
-    expect(currentMealIST(new Date("2026-11-23T11:30:00Z"))).toBe("snacks"); // 17:00 IST
-    expect(currentMealIST(new Date("2026-11-23T16:00:00Z"))).toBe("dinner"); // 21:30 IST
+  });
+  it("serving-now follows the official windows", () => {
+    expect(servingNowIST(ist(8))).toBe("breakfast");
+    expect(servingNowIST(ist(7, 29))).toBeNull();
+    expect(servingNowIST(ist(13))).toBe("lunch");
+    expect(servingNowIST(ist(17, 30))).toBe("snacks");
+    expect(servingNowIST(ist(21))).toBe("dinner");
+    expect(servingNowIST(ist(10))).toBeNull();
+    expect(servingNowIST(ist(22))).toBeNull();
+  });
+  it("default rating meal = serving, else last finished (breakfast before the first meal)", () => {
+    expect(currentMealIST(ist(8))).toBe("breakfast");
+    expect(currentMealIST(ist(10, 30))).toBe("breakfast");
+    expect(currentMealIST(ist(16))).toBe("lunch");
+    expect(currentMealIST(ist(19))).toBe("snacks");
+    expect(currentMealIST(ist(23))).toBe("dinner");
+    expect(currentMealIST(ist(6))).toBe("breakfast");
+  });
+  it("next meal = serving, else the next one today, else dinner", () => {
+    expect(nextMealIST(ist(8))).toBe("breakfast");
+    expect(nextMealIST(ist(10))).toBe("lunch");
+    expect(nextMealIST(ist(16))).toBe("snacks");
+    expect(nextMealIST(ist(19))).toBe("dinner");
+    expect(nextMealIST(ist(23))).toBe("dinner");
   });
 });
