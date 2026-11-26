@@ -1,0 +1,409 @@
+-- =====================================================================
+-- BU Craves — database schema (Supabase / Postgres)
+-- Run this whole file once in Supabase → SQL Editor → New query → Run.
+-- It is safe to re-run (idempotent). Run supabase/seed.sql afterwards.
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- 0. App settings (single source of truth for the allowed email domain
+--    INSIDE the database). Keep it equal to ALLOWED_EMAIL_DOMAIN in .env.
+--    To change:  update public.app_settings set value='x.edu' where key='allowed_email_domain';
+-- ---------------------------------------------------------------------
+create table if not exists public.app_settings (
+  key   text primary key,
+  value text not null
+);
+insert into public.app_settings (key, value)
+values ('allowed_email_domain', 'bennett.edu.in')
+on conflict (key) do nothing;
+alter table public.app_settings enable row level security;  -- no policies: invisible to API clients
+
+-- ---------------------------------------------------------------------
+-- 1. Profiles (one per auth user). NO email stored here on purpose.
+-- ---------------------------------------------------------------------
+create table if not exists public.profiles (
+  id         uuid primary key references auth.users (id) on delete cascade,
+  full_name  text not null check (char_length(full_name) between 2 and 80),
+  role       text not null default 'student' check (role in ('student', 'admin')),
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.is_admin()
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin');
+$$;
+
+-- Only @<allowed domain> addresses may exist in auth.users (blocks direct API sign-ups too).
+create or replace function public.enforce_email_domain()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  allowed text;
+begin
+  select value into allowed from public.app_settings where key = 'allowed_email_domain';
+  if allowed is null then
+    raise exception 'allowed_email_domain is not configured in app_settings';
+  end if;
+  if new.email is null
+     or length(new.email) - length(replace(new.email, '@', '')) <> 1
+     or lower(split_part(new.email, '@', 2)) <> lower(allowed) then
+    raise exception 'Only @% email addresses can register', allowed
+      using errcode = 'check_violation';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists enforce_email_domain on auth.users;
+create trigger enforce_email_domain
+  before insert or update of email on auth.users
+  for each row execute function public.enforce_email_domain();
+
+-- Create the profile row for every new user. Role is ALWAYS 'student' here.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  nm text;
+begin
+  nm := left(trim(coalesce(new.raw_user_meta_data ->> 'full_name', '')), 80);
+  if char_length(nm) < 2 then
+    nm := left(split_part(new.email, '@', 1), 80);
+  end if;
+  if char_length(nm) < 2 then
+    nm := 'Student';
+  end if;
+  insert into public.profiles (id, full_name, role) values (new.id, nm, 'student');
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- Students can never change their own role (or id). The SQL editor / service role
+-- (auth.uid() is null) can, which is how the first admin is created.
+create or replace function public.guard_profile_update()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.id <> old.id then
+    raise exception 'profile id is immutable';
+  end if;
+  if new.role is distinct from old.role and auth.uid() is not null then
+    raise exception 'role cannot be changed from the app';
+  end if;
+  new.created_at := old.created_at;
+  return new;
+end;
+$$;
+
+drop trigger if exists guard_profile_update on public.profiles;
+create trigger guard_profile_update
+  before update on public.profiles
+  for each row execute function public.guard_profile_update();
+
+alter table public.profiles enable row level security;
+
+drop policy if exists "profiles: read own or admin" on public.profiles;
+create policy "profiles: read own or admin" on public.profiles
+  for select using (id = auth.uid() or public.is_admin());
+
+drop policy if exists "profiles: update own" on public.profiles;
+create policy "profiles: update own" on public.profiles
+  for update using (id = auth.uid()) with check (id = auth.uid());
+-- no insert/delete policies: profiles are created by the trigger only.
+
+-- ---------------------------------------------------------------------
+-- 2. Places and dishes
+-- ---------------------------------------------------------------------
+create table if not exists public.places (
+  id          uuid primary key default gen_random_uuid(),
+  slug        text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  name        text not null unique check (char_length(name) between 2 and 80),
+  type        text not null check (type in ('mess', 'food_point', 'restaurant')),
+  description text not null default '' check (char_length(description) <= 300),
+  active      boolean not null default true,
+  created_at  timestamptz not null default now()
+);
+
+create table if not exists public.dishes (
+  id         uuid primary key default gen_random_uuid(),
+  place_id   uuid not null references public.places (id) on delete cascade,
+  name       text not null check (char_length(name) between 2 and 80),
+  category   text not null default 'Other' check (char_length(category) between 2 and 40),
+  price_inr  numeric(8, 2) check (price_inr is null or (price_inr >= 0 and price_inr <= 100000)),
+  food_pref  text not null default 'unspecified' check (food_pref in ('veg', 'non_veg', 'egg', 'unspecified')),
+  verified   boolean not null default false,   -- false = "unverified, editable"
+  active     boolean not null default true,
+  created_at timestamptz not null default now(),
+  unique (place_id, name)
+);
+create index if not exists dishes_place_idx on public.dishes (place_id);
+create index if not exists dishes_category_idx on public.dishes (lower(category));
+
+alter table public.places enable row level security;
+alter table public.dishes enable row level security;
+
+drop policy if exists "places: public read" on public.places;
+create policy "places: public read" on public.places
+  for select using (active or public.is_admin());
+drop policy if exists "places: admin write" on public.places;
+create policy "places: admin write" on public.places
+  for all using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "dishes: public read" on public.dishes;
+create policy "dishes: public read" on public.dishes
+  for select using (active or public.is_admin());
+drop policy if exists "dishes: admin write" on public.dishes;
+create policy "dishes: admin write" on public.dishes
+  for all using (public.is_admin()) with check (public.is_admin());
+
+-- ---------------------------------------------------------------------
+-- 3. Reviews
+-- ---------------------------------------------------------------------
+create table if not exists public.reviews (
+  id              uuid primary key default gen_random_uuid(),
+  user_id         uuid not null references public.profiles (id) on delete cascade,
+  place_id        uuid not null references public.places (id) on delete cascade,
+  dish_id         uuid not null references public.dishes (id) on delete cascade,
+  quality_rating  smallint not null check (quality_rating between 1 and 5),
+  delivery_rating smallint check (delivery_rating between 1 and 5),   -- restaurants only
+  comment         text check (comment is null or char_length(comment) <= 200),
+  never_again     boolean not null default false,                     -- mess / food points only
+  hidden          boolean not null default false,                     -- removed by admin after a report
+  review_date     date not null default ((now() at time zone 'Asia/Kolkata')::date),
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+-- One review per user per dish per calendar day (India time).
+create unique index if not exists reviews_one_per_day
+  on public.reviews (user_id, dish_id, review_date);
+create index if not exists reviews_place_created_idx on public.reviews (place_id, created_at desc);
+create index if not exists reviews_dish_idx on public.reviews (dish_id);
+create index if not exists reviews_user_idx on public.reviews (user_id, created_at desc);
+
+create or replace function public.guard_review()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  d_place  uuid;
+  d_active boolean;
+  p_type   text;
+  p_active boolean;
+  caller_is_admin boolean;
+begin
+  caller_is_admin := public.is_admin();
+
+  select d.place_id, d.active, p.type, p.active
+    into d_place, d_active, p_type, p_active
+    from public.dishes d join public.places p on p.id = d.place_id
+   where d.id = new.dish_id;
+
+  if d_place is null then
+    raise exception 'Unknown dish';
+  end if;
+  if d_place <> new.place_id then
+    raise exception 'Dish does not belong to the selected place';
+  end if;
+
+  if tg_op = 'INSERT' then
+    if not (d_active and p_active) then
+      raise exception 'This item is no longer open for rating';
+    end if;
+    new.hidden      := false;
+    new.review_date := (now() at time zone 'Asia/Kolkata')::date;
+    new.created_at  := now();
+    new.updated_at  := now();
+  else
+    if new.user_id <> old.user_id or new.place_id <> old.place_id or new.dish_id <> old.dish_id then
+      raise exception 'A review cannot be moved to another user, place or dish';
+    end if;
+    if new.hidden is distinct from old.hidden and not caller_is_admin and auth.uid() is not null then
+      raise exception 'Only admins can hide or restore reviews';
+    end if;
+    if old.hidden and not caller_is_admin and auth.uid() is not null then
+      raise exception 'This review was removed and can no longer be edited';
+    end if;
+    new.review_date := old.review_date;
+    new.created_at  := old.created_at;
+    new.updated_at  := now();
+  end if;
+
+  -- Rating rules by place type
+  if p_type = 'restaurant' then
+    if new.delivery_rating is null then
+      raise exception 'A delivery rating is required for restaurants';
+    end if;
+    if new.never_again then
+      raise exception '"Never again" is only for mess and food point dishes';
+    end if;
+  else
+    if new.delivery_rating is not null then
+      raise exception 'Delivery rating is only for restaurants';
+    end if;
+  end if;
+
+  new.comment := nullif(btrim(new.comment), '');
+  return new;
+end;
+$$;
+
+drop trigger if exists guard_review on public.reviews;
+create trigger guard_review
+  before insert or update on public.reviews
+  for each row execute function public.guard_review();
+
+alter table public.reviews enable row level security;
+
+-- The raw table is private: authors see their own rows, admins see all (for moderation).
+-- Everyone else reads the anonymised view public.public_reviews below.
+drop policy if exists "reviews: read own or admin" on public.reviews;
+create policy "reviews: read own or admin" on public.reviews
+  for select using (user_id = auth.uid() or public.is_admin());
+
+drop policy if exists "reviews: insert own" on public.reviews;
+create policy "reviews: insert own" on public.reviews
+  for insert with check (user_id = auth.uid());
+
+drop policy if exists "reviews: update own or admin" on public.reviews;
+create policy "reviews: update own or admin" on public.reviews
+  for update using (user_id = auth.uid() or public.is_admin())
+  with check (user_id = auth.uid() or public.is_admin());
+
+drop policy if exists "reviews: delete own" on public.reviews;
+create policy "reviews: delete own" on public.reviews
+  for delete using (user_id = auth.uid());
+
+-- ---------------------------------------------------------------------
+-- 4. Review reports
+-- ---------------------------------------------------------------------
+create table if not exists public.review_reports (
+  id          uuid primary key default gen_random_uuid(),
+  review_id   uuid not null references public.reviews (id) on delete cascade,
+  reporter_id uuid not null references public.profiles (id) on delete cascade,
+  reason      text not null check (char_length(btrim(reason)) between 3 and 300),
+  status      text not null default 'pending' check (status in ('pending', 'dismissed', 'removed')),
+  created_at  timestamptz not null default now(),
+  unique (review_id, reporter_id)
+);
+create index if not exists review_reports_status_idx on public.review_reports (status, created_at desc);
+
+create or replace function public.guard_report()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  author uuid;
+  is_hidden boolean;
+begin
+  select user_id, hidden into author, is_hidden from public.reviews where id = new.review_id;
+  if author is null or is_hidden then
+    raise exception 'Review not found';
+  end if;
+  if author = new.reporter_id then
+    raise exception 'You cannot report your own review';
+  end if;
+  new.status := 'pending';
+  new.reason := btrim(new.reason);
+  return new;
+end;
+$$;
+
+drop trigger if exists guard_report on public.review_reports;
+create trigger guard_report
+  before insert on public.review_reports
+  for each row execute function public.guard_report();
+
+alter table public.review_reports enable row level security;
+
+drop policy if exists "reports: read own or admin" on public.review_reports;
+create policy "reports: read own or admin" on public.review_reports
+  for select using (reporter_id = auth.uid() or public.is_admin());
+
+drop policy if exists "reports: insert own" on public.review_reports;
+create policy "reports: insert own" on public.review_reports
+  for insert with check (reporter_id = auth.uid());
+
+drop policy if exists "reports: admin update" on public.review_reports;
+create policy "reports: admin update" on public.review_reports
+  for update using (public.is_admin()) with check (public.is_admin());
+
+-- ---------------------------------------------------------------------
+-- 5. Public, anonymised read models (no user ids, names or emails)
+-- ---------------------------------------------------------------------
+create or replace view public.public_reviews as
+select r.id, r.place_id, r.dish_id, r.quality_rating, r.delivery_rating,
+       r.comment, r.never_again, r.review_date, r.created_at, r.updated_at,
+       (r.user_id = auth.uid()) as is_mine
+  from public.reviews r
+ where not r.hidden;
+
+create or replace view public.dish_stats as
+select d.id as dish_id, d.place_id,
+       count(r.id)::int                                   as review_count,
+       round(avg(r.quality_rating)::numeric, 2)           as avg_quality,
+       round(avg(r.delivery_rating)::numeric, 2)          as avg_delivery,
+       count(r.delivery_rating)::int                      as delivery_count,
+       (count(*) filter (where r.never_again))::int       as never_again_count
+  from public.dishes d
+  left join public.reviews r on r.dish_id = d.id and not r.hidden
+ group by d.id, d.place_id;
+
+create or replace view public.place_stats as
+select p.id as place_id,
+       count(r.id)::int                                   as review_count,
+       round(avg(r.quality_rating)::numeric, 2)           as avg_quality,
+       round(avg(r.delivery_rating)::numeric, 2)          as avg_delivery,
+       count(r.delivery_rating)::int                      as delivery_count,
+       (count(*) filter (where r.never_again))::int       as never_again_count
+  from public.places p
+  left join public.reviews r on r.place_id = p.id and not r.hidden
+ group by p.id;
+
+-- Same as dish_stats but only reviews from the last 7 days ("Top Rated This Week").
+create or replace view public.weekly_dish_stats as
+select d.id as dish_id, d.place_id,
+       count(r.id)::int                                   as review_count,
+       round(avg(r.quality_rating)::numeric, 2)           as avg_quality,
+       round(avg(r.delivery_rating)::numeric, 2)          as avg_delivery
+  from public.dishes d
+  left join public.reviews r
+         on r.dish_id = d.id and not r.hidden and r.created_at >= now() - interval '7 days'
+ group by d.id, d.place_id;
+
+grant select on public.public_reviews, public.dish_stats, public.place_stats, public.weekly_dish_stats
+  to anon, authenticated;
+
+-- Reviews for the AI report: returned WITHOUT user ids, and any word of the author's
+-- own name is masked as [name] inside the comment before it ever leaves the database.
+create or replace function public.place_reviews_for_ai(p_place uuid, p_since timestamptz)
+returns table (
+  dish_id uuid, dish_name text, quality_rating smallint, delivery_rating smallint,
+  never_again boolean, comment text, created_at timestamptz
+)
+language sql stable security definer set search_path = public as $$
+  select r.dish_id, d.name, r.quality_rating, r.delivery_rating, r.never_again,
+         case when r.comment is null then null else
+           regexp_replace(
+             r.comment,
+             '\m(' || coalesce(nullif(array_to_string(array(
+                 select regexp_replace(t, '[^a-z0-9]', '', 'g')
+                   from unnest(regexp_split_to_array(lower(p.full_name), '\s+')) t
+                  where length(regexp_replace(t, '[^a-z0-9]', '', 'g')) >= 3
+             ), '|'), ''), '$^') || ')\M',
+             '[name]', 'gi')
+         end,
+         r.created_at
+    from public.reviews r
+    join public.profiles p on p.id = r.user_id
+    join public.dishes d on d.id = r.dish_id
+   where r.place_id = p_place and not r.hidden and r.created_at >= p_since
+   order by r.created_at desc
+   limit 500;
+$$;
+
+revoke all on function public.place_reviews_for_ai(uuid, timestamptz) from public, anon;
+grant execute on function public.place_reviews_for_ai(uuid, timestamptz) to authenticated;
