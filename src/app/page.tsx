@@ -27,7 +27,7 @@ export default async function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/85">Bennett University</p>
-            <h1 className="mt-1 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+            <h1 className="mt-1 font-display text-[1.65rem] font-bold leading-tight text-white sm:text-4xl">
               Eat Better. Order Smarter.<br />Make Your Voice Count.
             </h1>
           </div>
@@ -38,10 +38,10 @@ export default async function Home() {
       <form action="/explore" role="search" className="-mt-2">
         <label htmlFor="q" className="sr-only">What are you craving today?</label>
         <div className="card flex items-center gap-2 p-2 pl-5">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E85D32" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E85D32" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" className="hidden sm:block"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
           <input id="q" name="q" type="search" autoComplete="off" placeholder="What are you craving today?"
-            className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink/45" />
-          <button className="btn btn-primary !min-h-12">Search</button>
+            className="h-12 min-w-0 flex-1 bg-transparent pl-2 text-base outline-none placeholder:text-ink/45 sm:pl-0" />
+          <button className="btn btn-primary !min-h-12 !px-4 sm:!px-6" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true" className="sm:hidden"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg><span className="hidden sm:inline">Search</span></button>
         </div>
         <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
           {["Biryani", "Thali", "Dosa", "Rolls", "Noodles"].map((s) => (

@@ -1,6 +1,7 @@
 import { config } from "@/lib/config";
 import { getExploreItems } from "@/lib/queries";
-import { ExploreClient, type ExploreRow } from "@/components/ExploreClient";
+import { ExploreClient } from "@/components/ExploreClient";
+import type { ExploreRow } from "@/lib/explore";
 import { isPlaceType } from "@/lib/types";
 
 export const metadata = { title: "Explore & compare" };

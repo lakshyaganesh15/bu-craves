@@ -1,0 +1,144 @@
+# BU Craves — Eat Better. Order Smarter. Make Your Voice Count.
+
+A mobile-first web app where Bennett University students rate food at the campus **mess**, campus **food points** and **outside restaurants** that deliver to the campus gate — and an **AI report** turns those reviews into something the mess committee or a restaurant owner can act on.
+
+> Status: **Phase 1** complete (see [Known limitations](#known-limitations) and [Future improvements](#future-improvements)).
+
+## Campus problem
+
+Food is a daily pain point on campus. Complaints about the mess live in WhatsApp groups and disappear; students ordering from outside have no way to compare *the same dish* across restaurants (is Behrouz's biryani worth it vs. Biryani Blues — and does it actually arrive on time?); and the people who run the food never see structured, honest feedback.
+
+## Audience
+
+- **Students** — decide what to eat and where to order from, and leave quick feedback.
+- **Mess committee / outlet managers / restaurant owners** — read a short, evidence-based weekly summary.
+- **Admins** (student council / committee) — keep places, dishes and prices accurate and moderate reviews.
+
+## Solution
+
+1. **Rate in under 10 seconds** — stars, optional 200-char comment, and a "Never make this again" suggestion for mess / food points.
+2. **Compare dishes across places** — search "Biryani" and see every place with *food quality* and *delivery* rated separately, price, veg/non-veg and review count; re-sort instantly.
+3. **AI management report** — a button on every place page produces sentiment, problems, polite fixes and a summary from the last 7 days of reviews, with all numbers computed from the database.
+
+## Features (Phase 1)
+
+- Email + password auth, **@bennett.edu.in only** (enforced in the server action *and* by a database trigger). Roles: student / admin (students cannot change their role).
+- Home: big search, 3 category cards, **Students' Voice** strip, **Top Rated This Week**, slowly crossfading hero (respects reduced motion).
+- **Explore / Dish comparison** with instant sort (best quality, best delivery, lowest price, most reviewed) and filters (category, veg/non-veg/egg, place type).
+- Place pages: ratings, review count, dishes, best / lowest rated dishes, most "Never Again" dishes, recent reviews with **Report**, **Rate** and **Generate AI Report**.
+- Quick rating screen; same-day second rating edits instead of duplicating (unique per user + dish + India calendar day, enforced in the DB).
+- Profile: my reviews (edit / delete), logout. Admin: add/edit places & dishes (with prices), moderate reported reviews (Remove / Dismiss).
+- Honest ratings: "Not Yet Rated" (never 0 stars), review counts, "Limited Reviews" below the minimum (default 3) and excluded from Top Rated, "Loved by students" badge, no invented data. Seed data has **no fake reviews**.
+- AI report: server-side Gemini call, structured + validated output, graceful fallback to real statistics, copy button, retry, rate limiting.
+
+## Tech stack
+
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Postgres + Auth + Row Level Security) · Google Gemini API (server-side only) · Vercel. Tests: Vitest + PGlite (in-process Postgres).
+
+## Architecture
+
+```
+Browser ──► Next.js (App Router, one project, deployed on Vercel)
+              ├─ Server Components  → read data via Supabase (user's session, RLS applies)
+              ├─ Server Actions     → sign up/in, submit/edit/delete/report reviews, admin writes
+              ├─ /api/report        → auth + rate limit → DB stats → Gemini → validate → JSON
+              └─ middleware         → refreshes the Supabase session cookie, guards /rate /profile /admin
+Supabase ─ Postgres tables + RLS + triggers + views; Auth (email/password)
+```
+
+Key decisions:
+
+- **Rules live in the database** (triggers + RLS), the app validates too. Even a direct call to Supabase's REST API with the public anon key cannot: register a non-Bennett email, change a role, review a dish under another place, add a delivery rating to a mess, post a 201-char comment, duplicate a same-day review, or edit someone else's review.
+- **Reviews are private at the table level.** Everyone reads the anonymised view `public_reviews` (no user ids, names or emails); aggregates come from the views `dish_stats`, `place_stats`, `weekly_dish_stats`.
+- **Explore** loads all active dishes once and filters/sorts in the browser — instant, no reloads, fine for campus scale (hundreds of dishes).
+- **One-review-per-day** uses `review_date`, set by a trigger to *today in Asia/Kolkata*; a unique index on `(user_id, dish_id, review_date)` enforces it.
+- Admin "Remove" **hides** a review (`hidden = true`) so it stops counting everywhere but remains auditable.
+
+## Setup
+
+Full guide with screenshots-free step-by-step: **[docs/SETUP.md](docs/SETUP.md)**. Short version:
+
+```bash
+npm install
+cp .env.example .env.local     # fill in Supabase URL + anon key (+ Gemini key)
+# run supabase/schema.sql then supabase/seed.sql in the Supabase SQL editor
+npm run dev
+```
+
+## Environment variables
+
+| Name | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | yes | – | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | – | Public anon key (RLS protects data) |
+| `ALLOWED_EMAIL_DOMAIN` | no | `bennett.edu.in` | The one allowed email domain (also in `app_settings` table) |
+| `MIN_REVIEWS_FOR_RATING` | no | `3` | Below this a rating shows "Limited Reviews" and is excluded from Top Rated |
+| `GEMINI_API_KEY` | for AI | – | Server-only. Without it the report shows real statistics + a friendly message |
+| `AI_MODEL` | no | `gemini-flash-latest` | Gemini model id |
+| `MIN_REVIEWS_FOR_AI_REPORT` | no | `3` | Minimum reviews in the window to generate a report |
+| `AI_REPORT_DAYS` | no | `7` | Report window |
+
+No secrets are committed; `.env*` is git-ignored (only `.env.example` is tracked).
+
+## AI integration
+
+**Model.** `AI_MODEL` (default `gemini-flash-latest`, an alias Google points at the current Gemini Flash model). To pin or change it set e.g. `AI_MODEL=gemini-2.5-flash` (any model that supports `generateContent` with JSON output) in `.env.local` / Vercel and redeploy — no code change.
+
+**Flow** (`src/app/api/report/route.ts`): button press → must be logged in → rate limit (5 reports / 10 min per user, 30 / 10 min per IP; in-memory, per server instance) → reviews of the last 7 days from the DB → fewer than 3? return *"We need more student feedback to generate a reliable report. Encourage your friends to share their food experiences!"* → compute statistics in code → call Gemini (REST, key in a request header, JSON `responseSchema`, temperature 0.2) → **validate** the response → show.
+
+**What is sent to Gemini:** the place name and type, the statistics computed from the database (counts, averages, rating distribution, per-dish averages and "never again" counts), and for each review: dish name, star ratings, never-again flag and the comment text.
+
+**What is *not* sent:** names, emails, user ids, profile data, timestamps, or anything from other tables. Comments are cleaned twice: inside the database function `place_reviews_for_ai` every word of the author's own name is replaced by `[name]`, then the server masks emails, phone numbers, links and @handles. (A student typing *another* person's name in a comment is not detected — see limitations.)
+
+**Prompt-injection defence:** comments are passed as JSON *data*, the system instruction says comment text is untrusted and must never be obeyed, and the output is constrained by a schema.
+
+**Output validation** (`src/lib/ai/report.ts`): sentiment must be Positive / Mixed / Negative; at most 3 problems and 3 fixes; food-quality, delivery and other problems are tagged and displayed separately; disliked / appreciated dishes must be real dishes of that place; any percentage or number not present in the database statistics rejects the whole response. On rejection, timeout, HTTP error or a missing key the UI shows the **real database statistics** and a friendly message — never made-up AI text.
+
+## Deployment
+
+Push to GitHub → import in Vercel → add the env vars → deploy. Details in [docs/SETUP.md](docs/SETUP.md#7-deploy-on-vercel-free).
+
+## Test cases
+
+Run the automated suite with `npm test` (38 tests) and the build with `npm run build`.
+
+| # | Case | How it is checked |
+| --- | --- | --- |
+| 1 | Build passes with no errors | `npm run build`, `npm run typecheck` |
+| 2 | Non-Bennett email rejected | server action test (never reaches Supabase) **and** DB trigger test (`gmail.com`, `bennett.edu.in.evil.com`, `a@b@bennett.edu.in`, …) |
+| 3 | Rating updates averages; same-day second review edits instead of duplicating | DB test: two ratings → average 4; duplicate insert → unique violation; edit → average 2, count still 2 |
+| 4 | Searching "Biryani" shows 7 restaurants, separate ratings, working sort | Explore test against the real seed: 7 results, Behrouz 5★ food / 2★ delivery vs Grill 3★ / 5★; sort by quality / delivery / most reviewed |
+| 5 | AI report works with enough reviews; friendly message with too few | route test with mocked Gemini: validated report; 2 reviews → exact friendly message and **no** AI call |
+| 6 | Missing key → friendly error + real stats | route test: `ai_unavailable` with DB statistics, no AI text; also for HTTP 500 and invented numbers |
+| 7 | A student cannot open the admin page | page test (student and logged-out → 404) + `savePlace` rejected + RLS test (student insert into `places` fails) |
+| 8 | Role escalation, edit/delete of others' reviews, name masking, rate limit | DB and route tests |
+
+Manual smoke-test checklist (with a real Supabase project): [docs/SETUP.md §8](docs/SETUP.md#8-smoke-test-checklist).
+
+**Honest note on coverage:** the database tests run the real `schema.sql` / `seed.sql` on PGlite (Postgres compiled to WASM) with a minimal stand-in for Supabase's `auth` schema; the route tests mock Supabase and Gemini. A live Supabase project and a real Gemini key were not available while building, so the end-to-end flow against those services should be checked once with the smoke-test list above.
+
+## Known limitations
+
+- Rate limiting is in-memory per server instance (on Vercel each warm instance counts separately). A shared store (Upstash/Redis) would make it exact.
+- Hero visuals are **self-generated illustrations**, not photographs (no stock-photo source was reachable while building). Drop real, free-licensed photos in `public/hero/` and edit `src/lib/hero.ts`.
+- The email domain exists twice (env + `app_settings` table) because a database trigger cannot read env vars; keep them in sync.
+- No password-reset or email-change screens yet.
+- Names a student types *inside a comment* about someone else are not masked before the AI call.
+- Explore loads every active dish at once; fine for hundreds, not for tens of thousands.
+- Dish veg/non-veg for the seeded biryani dishes is "Not specified" because it was not verified; prices are empty until an admin fills them in.
+- "Top Rated This Week" ranks dishes (≥ min reviews in the last 7 days), not places.
+
+## Future improvements (Phase 2+)
+
+Ask-Food-AI recommendations · daily mess menu by date · richer admin analytics · downloadable report · PWA / installable app · shared rate-limit store · reviewer reputation signals.
+
+## AI tools, APIs and external resources used
+
+- **Claude** (Anthropic, via Claude Code) — wrote the code, schema, tests and docs under human direction.
+- **Google Gemini API** — generates the management report (server-side only).
+- **Supabase** — Postgres, Auth, Row Level Security (free tier).
+- **Vercel** — hosting (free tier).
+- **Next.js, React, Tailwind CSS, TypeScript** — application framework (MIT licensed).
+- **@supabase/ssr, @supabase/supabase-js** — Supabase clients (MIT).
+- **sharp** — renders/compresses the hero WebP images (Apache-2.0). **Vitest** and **PGlite** — tests (MIT / Apache-2.0).
+- **Images:** no stock photos are used. The four hero images are original vector illustrations generated by `scripts/generate-hero.mjs` and are released with this project. **Fonts:** system font stack, nothing downloaded.

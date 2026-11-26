@@ -2,25 +2,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { RatingLine, LovedBadge, FoodPrefMark, NeverAgainBadge } from "./RatingLine";
-import { compareBy, fmtPrice, lovedByStudents, type SortKey } from "@/lib/rating";
+import { fmtPrice, lovedByStudents, type SortKey } from "@/lib/rating";
+import { filterAndSort, matchesQuery, type ExploreRow } from "@/lib/explore";
 import { FOOD_PREF_LABEL, PLACE_TYPE_LABEL, type FoodPref, type PlaceType } from "@/lib/types";
-
-export interface ExploreRow {
-  dishId: string;
-  dishName: string;
-  category: string;
-  price: number | null;
-  foodPref: FoodPref;
-  verified: boolean;
-  placeSlug: string;
-  placeName: string;
-  placeType: PlaceType;
-  reviewCount: number;
-  avgQuality: number | null;
-  avgDelivery: number | null;
-  deliveryCount: number;
-  neverAgainCount: number;
-}
+export type { ExploreRow };
 
 const SORTS: { key: SortKey; label: string }[] = [
   { key: "quality", label: "Best quality" },
@@ -46,28 +31,17 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
   const [ptype, setPtype] = useState<PlaceType | "all">(initialType ?? "all");
 
   const needle = q.trim().toLowerCase();
-  const matched = useMemo(
-    () => rows.filter((r) => !needle || [r.dishName, r.category, r.placeName].some((s) => s.toLowerCase().includes(needle))),
-    [rows, needle],
-  );
+  const matched = useMemo(() => rows.filter((r) => matchesQuery(r, q)), [rows, q]);
   const categories = useMemo(() => {
     const m = new Map<string, number>();
     matched.forEach((r) => m.set(r.category, (m.get(r.category) ?? 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [matched]);
 
-  const shown = useMemo(() => {
-    const list = matched.filter(
-      (r) => (category === "all" || r.category === category) && (pref === "all" || r.foodPref === pref) && (ptype === "all" || r.placeType === ptype),
-    );
-    const cmp = compareBy(sort, min);
-    return [...list].sort((a, b) =>
-      cmp(
-        { price: a.price, stats: { review_count: a.reviewCount, avg_quality: a.avgQuality, avg_delivery: a.avgDelivery, delivery_count: a.deliveryCount } },
-        { price: b.price, stats: { review_count: b.reviewCount, avg_quality: b.avgQuality, avg_delivery: b.avgDelivery, delivery_count: b.deliveryCount } },
-      ) || a.placeName.localeCompare(b.placeName),
-    );
-  }, [matched, category, pref, ptype, sort, min]);
+  const shown = useMemo(
+    () => filterAndSort(rows, q, { category, pref, ptype }, sort, min),
+    [rows, q, category, pref, ptype, sort, min],
+  );
 
   const placesCount = new Set(shown.map((r) => r.placeSlug)).size;
 
