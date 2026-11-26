@@ -2,26 +2,37 @@
 import { useState } from "react";
 
 const STAR = "M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.6L12 17.5 6.1 20.7l1.2-6.6-4.8-4.6 6.56-.9L12 2.5z";
-const WORDS = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
+const WORDS = ["Tap a star", "Poor", "Fair", "Good", "Very good", "Excellent!"];
+const FACES = ["🍽️", "😖", "😕", "😐", "😋", "🤩"];
 
-/** Large, tappable star selector (radio group semantics, keyboard accessible). */
-export function StarInput({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+/** Large, tappable star selector (radio group semantics, keyboard accessible) with a live reaction. */
+export function StarInput({ label, hint, value, onChange }: { label: string; hint?: string; value: number; onChange: (v: number) => void }) {
   const [hover, setHover] = useState(0);
   const shown = hover || value;
   return (
-    <fieldset>
-      <legend className="mb-1 text-sm font-semibold">{label}</legend>
-      <div className="flex items-center gap-1" onMouseLeave={() => setHover(0)}>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <label key={n} className="cursor-pointer p-0.5" onMouseEnter={() => setHover(n)}>
-            <input type="radio" name={label} value={n} checked={value === n} onChange={() => onChange(n)} className="peer sr-only" aria-label={`${n} star${n > 1 ? "s" : ""}`} />
-            <svg width="44" height="44" viewBox="0 0 24 24" className="rounded-lg transition-transform peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-brand active:scale-90"
-              fill={n <= shown ? "#f5b942" : "#e8dfd2"} aria-hidden="true">
-              <path d={STAR} />
-            </svg>
-          </label>
-        ))}
-        <span className="ml-2 min-w-20 text-sm font-medium text-ink/60" aria-live="polite">{WORDS[shown]}</span>
+    <fieldset className="rounded-3xl bg-cream/70 p-4 ring-1 ring-line/70">
+      <legend className="sr-only">{label}</legend>
+      <div className="mb-2 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3" aria-hidden="true">
+        <p className="text-sm font-extrabold">{label}</p>
+        {hint && <p className="text-xs text-ink/45">{hint}</p>}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <div className="-ml-1 flex items-center" onMouseLeave={() => setHover(0)}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <label key={n} className="cursor-pointer p-[3px] sm:p-1" onMouseEnter={() => setHover(n)}>
+              <input type="radio" name={label} value={n} checked={value === n} onChange={() => onChange(n)} className="peer sr-only" aria-label={`${n} star${n > 1 ? "s" : ""}`} />
+              <svg viewBox="0 0 24 24" aria-hidden="true"
+                className={`h-[2.55rem] w-[2.55rem] rounded-lg sm:h-12 sm:w-12 drop-shadow-sm transition-transform duration-150 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-brand active:scale-90 ${value === n ? "star-pop" : ""}`}
+                fill={n <= shown ? "#f5b942" : "#eadfce"} stroke={n <= shown ? "#e0a020" : "#e0d3bf"} strokeWidth="0.8" strokeLinejoin="round">
+                <path d={STAR} />
+              </svg>
+            </label>
+          ))}
+        </div>
+        <div className="flex items-center gap-2 sm:min-w-[5rem] sm:flex-col sm:items-end sm:gap-0 sm:text-right" aria-live="polite">
+          <p className="text-3xl leading-none">{FACES[shown]}</p>
+          <p className="text-xs font-bold text-ink/55 sm:mt-1">{WORDS[shown]}</p>
+        </div>
       </div>
     </fieldset>
   );

@@ -13,9 +13,12 @@ export default async function PlacesPage({ searchParams }: { searchParams: Promi
   const filter = isPlaceType(type) ? type : null;
   const places = filter ? all.filter((p) => p.type === filter) : all;
   return (
-    <div className="space-y-5">
-      <h1 className="font-display text-3xl font-bold">{filter ? PLACE_TYPE_PLURAL[filter] : "All places"}</h1>
-      <div className="no-scrollbar flex gap-2 overflow-x-auto">
+    <div className="space-y-6">
+      <div>
+        <p className="kicker">Places</p>
+        <h1 className="font-display mt-1 text-4xl font-bold leading-tight sm:text-5xl">{filter ? PLACE_TYPE_PLURAL[filter] : "Everywhere you can eat"}</h1>
+      </div>
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
         <Link href="/places" className="chip" aria-pressed={!filter}>All</Link>
         {(["mess", "food_point", "restaurant"] as const).map((t) => (
           <Link key={t} href={`/places?type=${t}`} className="chip" aria-pressed={filter === t}>{PLACE_TYPE_PLURAL[t]}</Link>
@@ -24,8 +27,8 @@ export default async function PlacesPage({ searchParams }: { searchParams: Promi
       {places.length === 0 ? (
         <p className="card p-6 text-center text-ink/60">No places here yet.</p>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {places.map((p) => <PlaceCard key={p.id} place={p} min={min} />)}
+        <div className="grid gap-4 md:grid-cols-2">
+          {places.map((p, i) => <PlaceCard key={p.id} place={p} min={min} index={i} />)}
         </div>
       )}
     </div>

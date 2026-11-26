@@ -1,23 +1,26 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { RatingLine, LovedBadge, FoodPrefMark, NeverAgainBadge } from "./RatingLine";
-import { fmtPrice, lovedByStudents, type SortKey } from "@/lib/rating";
+import { LovedBadge, FoodPrefMark, NeverAgainBadge } from "./RatingLine";
+import { ScoreRing } from "./ScoreRing";
+import { DishArt } from "./art/DishArt";
+import { IconArrow, IconSearch } from "./art/icons";
+import { fmtPrice, lovedByStudents, ratingState, type SortKey } from "@/lib/rating";
 import { filterAndSort, matchesQuery, type ExploreRow } from "@/lib/explore";
 import { FOOD_PREF_LABEL, PLACE_TYPE_LABEL, type FoodPref, type PlaceType } from "@/lib/types";
 export type { ExploreRow };
 
-const SORTS: { key: SortKey; label: string }[] = [
-  { key: "quality", label: "Best quality" },
-  { key: "delivery", label: "Best delivery" },
-  { key: "price", label: "Lowest price" },
-  { key: "reviews", label: "Most reviewed" },
+const SORTS: { key: SortKey; label: string; crown: string }[] = [
+  { key: "quality", label: "Best quality", crown: "Best food" },
+  { key: "delivery", label: "Best delivery", crown: "Fastest rated" },
+  { key: "price", label: "Lowest price", crown: "Cheapest" },
+  { key: "reviews", label: "Most reviewed", crown: "Most reviewed" },
 ];
-const PREFS: { key: "all" | FoodPref; label: string }[] = [
+const PREFS: { key: "all" | FoodPref; label: string; dot?: string }[] = [
   { key: "all", label: "All" },
-  { key: "veg", label: "Veg" },
-  { key: "non_veg", label: "Non-veg" },
-  { key: "egg", label: "Egg" },
+  { key: "veg", label: "Veg", dot: "#228b57" },
+  { key: "non_veg", label: "Non-veg", dot: "#b42318" },
+  { key: "egg", label: "Egg", dot: "#f5b942" },
 ];
 
 /** Search + filter + sort entirely in the browser: no page reloads. */
@@ -30,51 +33,54 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
   const [pref, setPref] = useState<"all" | FoodPref>("all");
   const [ptype, setPtype] = useState<PlaceType | "all">(initialType ?? "all");
 
-  const needle = q.trim().toLowerCase();
+  const needle = q.trim();
   const matched = useMemo(() => rows.filter((r) => matchesQuery(r, q)), [rows, q]);
   const categories = useMemo(() => {
     const m = new Map<string, number>();
     matched.forEach((r) => m.set(r.category, (m.get(r.category) ?? 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [matched]);
-
   const shown = useMemo(
     () => filterAndSort(rows, q, { category, pref, ptype }, sort, min),
     [rows, q, category, pref, ptype, sort, min],
   );
-
   const placesCount = new Set(shown.map((r) => r.placeSlug)).size;
 
+  // "Top pick" ribbon: only when the leader really has data for the chosen sort.
+  const leader = shown[0];
+  const leaderOk = !!leader && shown.length > 1 && (
+    sort === "quality" ? ratingState(leader.reviewCount, min) === "ok"
+    : sort === "delivery" ? ratingState(leader.deliveryCount, min) === "ok"
+    : sort === "price" ? leader.price != null
+    : leader.reviewCount > 0);
+  const crown = SORTS.find((s) => s.key === sort)!.crown;
+
   return (
-    <div className="space-y-4">
-      <div>
+    <div className="space-y-5">
+      <div className="glass flex items-center gap-2 rounded-full p-2 pl-5 shadow-float ring-1 ring-brand/10 focus-within:ring-2 focus-within:ring-brand/40">
         <label htmlFor="explore-q" className="sr-only">Search a dish or category</label>
-        <div className="card flex items-center gap-2 p-2 pl-5">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E85D32" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-          <input id="explore-q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setCategory("all"); }}
-            placeholder="Search a dish or category, e.g. Biryani" autoComplete="off"
-            className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink/45" />
-          {q && <button onClick={() => setQ("")} className="btn btn-ghost !min-h-10 !px-3 text-sm" aria-label="Clear search">Clear</button>}
-        </div>
+        <IconSearch size={22} className="shrink-0 text-brand" strokeWidth={2.6} />
+        <input id="explore-q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setCategory("all"); }}
+          placeholder="Search a dish or category, e.g. Biryani" autoComplete="off"
+          className="h-12 min-w-0 flex-1 bg-transparent text-base font-medium outline-none placeholder:text-ink/45" />
+        {q && <button onClick={() => setQ("")} className="btn btn-ghost !min-h-10 !px-4 text-sm" aria-label="Clear search">Clear</button>}
       </div>
 
-      {/* Sort */}
-      <div>
-        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink/50">Sort by</p>
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Sort by">
+      <div className="space-y-3">
+        <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Sort by">
+          <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Sort</span>
           {SORTS.map((s) => (
             <button key={s.key} className="chip" aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>
           ))}
         </div>
-      </div>
-
-      {/* Filters */}
-      <div className="space-y-2">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Diet">
+        <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filters">
+          <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Filter</span>
           {PREFS.map((p) => (
-            <button key={p.key} className="chip" aria-pressed={pref === p.key} onClick={() => setPref(p.key)}>{p.label}</button>
+            <button key={p.key} className="chip" aria-pressed={pref === p.key} onClick={() => setPref(p.key)}>
+              {p.dot && <span className="h-2.5 w-2.5 rounded-full" style={{ background: p.dot }} />}{p.label}
+            </button>
           ))}
-          <span className="mx-1 w-px self-stretch bg-line" />
+          <span className="mx-1 h-6 w-px shrink-0 bg-line" />
           {(["all", "mess", "food_point", "restaurant"] as const).map((t) => (
             <button key={t} className="chip" aria-pressed={ptype === t} onClick={() => setPtype(t)}>
               {t === "all" ? "Any place" : PLACE_TYPE_LABEL[t]}
@@ -82,56 +88,70 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
           ))}
         </div>
         {categories.length > 1 && (
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Category">
-            <button className="chip" aria-pressed={category === "all"} onClick={() => setCategory("all")}>All categories</button>
+          <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Category">
+            <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Dish</span>
+            <button className="chip" aria-pressed={category === "all"} onClick={() => setCategory("all")}>All dishes</button>
             {categories.map(([c, n]) => (
-              <button key={c} className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>{c} · {n}</button>
+              <button key={c} className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>
+                <DishArt category={c} className="h-6 w-6" rounded="rounded-full" />{c}<span className="text-ink/40">{n}</span>
+              </button>
             ))}
           </div>
         )}
       </div>
 
-      <p className="text-sm text-ink/60" aria-live="polite">
-        {shown.length === 0 ? "No matches" : `${shown.length} item${shown.length === 1 ? "" : "s"} at ${placesCount} place${placesCount === 1 ? "" : "s"}`}
-        {needle && ` for “${q.trim()}”`}
-      </p>
+      <div className="flex items-end justify-between" aria-live="polite">
+        <h2 className="font-display text-2xl font-bold">
+          {needle ? <>“{needle}” <span className="text-ink/40">·</span> </> : "All dishes · "}
+          <span className="text-brand">{placesCount} place{placesCount === 1 ? "" : "s"}</span>
+        </h2>
+        <p className="text-sm text-ink/50">{shown.length} item{shown.length === 1 ? "" : "s"}</p>
+      </div>
 
       {shown.length === 0 ? (
-        <div className="card p-8 text-center">
-          <p className="font-semibold">Nothing matches that yet</p>
-          <p className="mt-1 text-sm text-ink/60">Try a different word or clear a filter.</p>
+        <div className="card p-10 text-center">
+          <DishArt category="plate" className="mx-auto h-20 w-20" rounded="rounded-3xl" />
+          <p className="font-display mt-4 text-xl font-bold">Nothing matches that yet</p>
+          <p className="mt-1 text-sm text-ink/60">Try a different word, or clear a filter.</p>
         </div>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {shown.map((r) => {
+        <ul className="grid gap-4 md:grid-cols-2">
+          {shown.map((r, idx) => {
             const loved = lovedByStudents({ review_count: r.reviewCount, avg_quality: r.avgQuality, avg_delivery: r.avgDelivery }, min);
+            const isRest = r.placeType === "restaurant";
+            const top = leaderOk && idx === 0;
             return (
-              <li key={r.dishId} className="card p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
+              <li key={`${r.dishId}-${sort}`} className="reveal card card-hover relative flex flex-col overflow-hidden p-4" style={{ ["--i" as string]: Math.min(idx, 8) }}>
+                {top && (
+                  <span className="absolute right-0 top-0 rounded-bl-2xl bg-gradient-to-r from-brand to-[#F08A4B] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow">★ {crown}</span>
+                )}
+                <div className="flex items-start gap-4">
+                  <DishArt category={r.category} name={r.dishName} className="h-[4.5rem] w-[4.5rem]" rounded="rounded-2xl" />
+                  <div className="min-w-0 flex-1 pr-8">
                     <div className="flex items-center gap-2">
                       <FoodPrefMark pref={r.foodPref} />
-                      <h3 className="truncate font-semibold">{r.dishName}</h3>
+                      <h3 className="truncate text-lg font-bold leading-tight">{r.dishName}</h3>
                     </div>
-                    <Link href={`/places/${r.placeSlug}`} className="text-sm font-medium text-brand hover:underline">{r.placeName}</Link>
-                    <span className="text-xs text-ink/50"> · {PLACE_TYPE_LABEL[r.placeType]}</span>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <p className="font-semibold">{fmtPrice(r.price)}</p>
-                    <p className="text-xs text-ink/50">{FOOD_PREF_LABEL[r.foodPref]}</p>
+                    <Link href={`/places/${r.placeSlug}`} className="mt-0.5 inline-block text-[0.95rem] font-bold text-brand hover:underline">{r.placeName}</Link>
+                    <p className="text-xs text-ink/50">{PLACE_TYPE_LABEL[r.placeType]} · {FOOD_PREF_LABEL[r.foodPref]}</p>
                   </div>
                 </div>
-                <div className="mt-3 space-y-1.5">
-                  <RatingLine label="Quality" avg={r.avgQuality} count={r.reviewCount} min={min} />
-                  {r.placeType === "restaurant" && (
-                    <RatingLine label="Delivery" avg={r.avgDelivery} count={r.deliveryCount} min={min} />
-                  )}
+
+                <div className="mt-4 flex items-center gap-2 rounded-2xl bg-cream/80 p-3 ring-1 ring-line/70">
+                  <ScoreRing value={r.avgQuality} count={r.reviewCount} min={min} size={60} label="Food" />
+                  {isRest && <ScoreRing value={r.avgDelivery} count={r.deliveryCount} min={min} size={60} label="Delivery" />}
+                  <div className="ml-auto text-right">
+                    <p className="font-display text-xl font-bold leading-none">{fmtPrice(r.price).replace("Price not listed", "—")}</p>
+                    <p className="mt-1 text-[11px] text-ink/45">{r.price == null ? "price not listed" : "per serving"}</p>
+                    <p className="mt-2 text-xs font-semibold text-ink/60">{r.reviewCount} review{r.reviewCount === 1 ? "" : "s"}</p>
+                  </div>
                 </div>
+
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {loved && <LovedBadge />}
-                  {r.neverAgainCount > 0 && r.placeType !== "restaurant" && <NeverAgainBadge count={r.neverAgainCount} />}
-                  {!r.verified && <span className="text-[11px] text-ink/40">unverified, editable</span>}
-                  <Link href={`/rate?place=${r.placeSlug}&dish=${r.dishId}`} className="ml-auto text-sm font-semibold text-brand">Rate →</Link>
+                  {r.neverAgainCount > 0 && !isRest && <NeverAgainBadge count={r.neverAgainCount} />}
+                  {!r.verified && <span className="text-[11px] text-ink/35">unverified, editable</span>}
+                  <Link href={`/rate?place=${r.placeSlug}&dish=${r.dishId}`} className="btn btn-ghost !min-h-9 ml-auto !px-4 text-sm">Rate <IconArrow size={15} /></Link>
                 </div>
               </li>
             );

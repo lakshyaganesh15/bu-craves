@@ -5,17 +5,19 @@ import { deleteMyReview, updateMyReview } from "@/actions/reviews";
 import { ReviewFields, type ReviewDraft } from "./ReviewFields";
 import { Stars } from "./Stars";
 import { NeverAgainBadge } from "./RatingLine";
+import { DishArt } from "./art/DishArt";
 
 export interface MyReview {
   id: string; dishName: string; placeName: string; placeSlug: string; isRestaurant: boolean;
-  quality: number; delivery: number | null; comment: string | null; neverAgain: boolean; createdAt: string; hidden: boolean;
+  quality: number; delivery: number | null; comment: string | null; neverAgain: boolean; createdAt: string; hidden: boolean; category: string;
 }
 
 export function MyReviews({ reviews }: { reviews: MyReview[] }) {
   if (!reviews.length) {
     return (
       <div className="card p-8 text-center">
-        <p className="font-semibold">You haven&apos;t rated anything yet</p>
+        <DishArt category="plate" className="mx-auto h-16 w-16" rounded="rounded-3xl" />
+        <p className="font-display mt-3 text-xl font-bold">You haven&apos;t rated anything yet</p>
         <p className="mt-1 text-sm text-ink/60">Your first rating takes under 10 seconds.</p>
         <Link href="/rate" className="btn btn-primary mt-4">Rate a dish</Link>
       </div>
@@ -50,10 +52,13 @@ function Row({ r }: { r: MyReview }) {
 
   return (
     <li className="card p-4">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <Link href={`/places/${r.placeSlug}`} className="font-semibold hover:underline">{r.dishName}</Link>
-        <span className="text-sm text-ink/55">{r.placeName}</span>
-        <span className="ml-auto text-xs text-ink/45">{new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" })}</span>
+      <div className="flex items-center gap-3">
+        <DishArt category={r.category} name={r.dishName} className="h-12 w-12" rounded="rounded-xl" />
+        <div className="min-w-0 flex-1">
+          <Link href={`/places/${r.placeSlug}`} className="block truncate font-bold hover:underline">{r.dishName}</Link>
+          <span className="text-sm text-ink/55">{r.placeName}</span>
+        </div>
+        <span className="text-xs text-ink/45">{new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" })}</span>
       </div>
       {r.hidden && <p className="mt-2 rounded-xl bg-red-50 p-2 text-xs text-red-700">This review was removed by a moderator and no longer counts.</p>}
 

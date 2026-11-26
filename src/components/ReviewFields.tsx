@@ -15,16 +15,16 @@ export function ReviewFields({ draft, onChange, isRestaurant }: { draft: ReviewD
   const set = <K extends keyof ReviewDraft>(k: K, v: ReviewDraft[K]) => onChange({ ...draft, [k]: v });
   return (
     <div className="space-y-5">
-      <StarInput label={isRestaurant ? "Food quality" : "How was it?"} value={draft.quality} onChange={(v) => set("quality", v)} />
-      {isRestaurant && <StarInput label="Delivery to campus gate" value={draft.delivery} onChange={(v) => set("delivery", v)} />}
+      <StarInput label={isRestaurant ? "Food quality" : "How was it?"} hint={isRestaurant ? "taste, portion, freshness" : undefined} value={draft.quality} onChange={(v) => set("quality", v)} />
+      {isRestaurant && <StarInput label="Delivery to campus gate" hint="time, packaging, temperature" value={draft.delivery} onChange={(v) => set("delivery", v)} />}
       <div>
-        <label htmlFor="comment" className="mb-1 block text-sm font-semibold">Comment <span className="font-normal text-ink/50">(optional)</span></label>
+        <label htmlFor="comment" className="mb-1.5 block text-sm font-extrabold">Comment <span className="font-normal text-ink/50">(optional)</span></label>
         <textarea id="comment" value={draft.comment} maxLength={MAX} rows={3} onChange={(e) => set("comment", e.target.value)}
-          placeholder="What was good or bad? Keep it kind and specific." className="input !min-h-24 resize-none" />
+          placeholder="What was good or bad? Keep it kind and specific." className="input !min-h-24 resize-none !rounded-2xl" />
         <p className={`mt-1 text-right text-xs ${draft.comment.length >= MAX - 20 ? "text-brand" : "text-ink/45"}`} aria-live="polite">{draft.comment.length}/{MAX}</p>
       </div>
       {!isRestaurant && (
-        <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-2xl border border-line bg-white px-4 py-2">
+        <label className="flex min-h-16 cursor-pointer items-center justify-between gap-4 rounded-3xl bg-red-50/60 px-4 py-2.5 ring-1 ring-red-100 transition has-[:checked]:bg-red-50 has-[:checked]:ring-red-300">
           <span>
             <span className="block font-semibold">Never make this again</span>
             <span className="block text-xs text-ink/55">A suggestion to the kitchen — nothing is removed automatically.</span>

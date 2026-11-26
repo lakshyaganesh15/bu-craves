@@ -16,12 +16,12 @@ export default async function RatePage({ searchParams }: { searchParams: Promise
 
   const [{ data: places }, { data: dishes }, { data: mine }] = await Promise.all([
     supabase.from("places").select("id, slug, name, type").eq("active", true).order("name"),
-    supabase.from("dishes").select("id, place_id, name, food_pref").eq("active", true).order("name").limit(2000),
+    supabase.from("dishes").select("id, place_id, name, category, food_pref").eq("active", true).order("name").limit(2000),
     supabase.from("reviews").select("dish_id, quality_rating, delivery_rating, comment, never_again").eq("user_id", me.id).eq("review_date", todayIST()),
   ]);
 
   const ps: RatePlace[] = (places ?? []).map((p) => ({ id: p.id, slug: p.slug, name: p.name, type: p.type }));
-  const ds: RateDish[] = (dishes ?? []).map((d) => ({ id: d.id, placeId: d.place_id, name: d.name, foodPref: d.food_pref }));
+  const ds: RateDish[] = (dishes ?? []).map((d) => ({ id: d.id, placeId: d.place_id, name: d.name, category: d.category, foodPref: d.food_pref }));
   const today: TodayReview[] = (mine ?? []).map((r) => ({
     dishId: r.dish_id, quality: Number(r.quality_rating), delivery: toNum(r.delivery_rating), comment: r.comment, neverAgain: r.never_again,
   }));
@@ -33,8 +33,9 @@ export default async function RatePage({ searchParams }: { searchParams: Promise
   return (
     <div className="space-y-4">
       <div className="text-center">
-        <h1 className="font-display text-3xl font-bold">Quick rating</h1>
-        <p className="text-ink/60">Takes under 10 seconds.</p>
+        <p className="kicker">Quick rating</p>
+        <h1 className="font-display mt-1 text-4xl font-bold leading-tight sm:text-5xl">How was it?</h1>
+        <p className="mt-1 text-ink/60">Takes under 10 seconds.</p>
       </div>
       <RateForm places={ps} dishes={ds} today={today} initialPlaceId={initialPlace?.id ?? ""} initialDishId={initialDishId} />
     </div>

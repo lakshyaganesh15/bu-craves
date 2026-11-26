@@ -4,11 +4,15 @@ import { useMemo, useState, useTransition } from "react";
 import { submitReview } from "@/actions/reviews";
 import { EMPTY_DRAFT, ReviewFields, type ReviewDraft } from "./ReviewFields";
 import { FoodPrefMark } from "./RatingLine";
+import { DishArt } from "./art/DishArt";
+import { IconCheck } from "./art/icons";
 import { PLACE_TYPE_PLURAL, type FoodPref, type PlaceType } from "@/lib/types";
 
 export interface RatePlace { id: string; slug: string; name: string; type: PlaceType }
-export interface RateDish { id: string; placeId: string; name: string; foodPref: FoodPref }
+export interface RateDish { id: string; placeId: string; name: string; category: string; foodPref: FoodPref }
 export interface TodayReview { dishId: string; quality: number; delivery: number | null; comment: string | null; neverAgain: boolean }
+
+const CONFETTI = ["#E85D32", "#F5B942", "#228B57", "#F08A4B", "#242424", "#F5B942", "#E85D32", "#228B57"];
 
 export function RateForm({ places, dishes, today, initialPlaceId, initialDishId }: {
   places: RatePlace[]; dishes: RateDish[]; today: TodayReview[]; initialPlaceId: string; initialDishId: string;
@@ -30,6 +34,7 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
   const placeDishes = dishes.filter((d) => d.placeId === placeId);
   const isRestaurant = place?.type === "restaurant";
   const existing = dishId ? todayMap.get(dishId) : undefined;
+  const step = !place ? 1 : !dishId ? 2 : 3;
 
   function pickPlace(id: string) {
     setPlaceId(id); setError("");
@@ -57,13 +62,14 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
 
   if (done) {
     return (
-      <div className="card mx-auto max-w-md p-8 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-leaf">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-        </div>
-        <h2 className="mt-4 font-display text-2xl font-bold" role="status">{done.mode === "updated" ? "Review updated!" : "Thanks — your voice counts!"}</h2>
-        <p className="mt-1 text-ink/60">Your rating is now part of the averages.</p>
-        <div className="mt-6 flex flex-col gap-2">
+      <div className="card relative mx-auto max-w-md overflow-hidden p-8 text-center">
+        {CONFETTI.map((c, i) => (
+          <span key={i} className="absolute top-0 h-2.5 w-2.5 rounded-sm" style={{ left: `${8 + i * 12}%`, background: c, animation: `fade-up .9s ${i * 60}ms both`, transform: `rotate(${i * 40}deg)` }} aria-hidden="true" />
+        ))}
+        <div className="star-pop mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#2FA06A] to-leaf text-white shadow-lg"><IconCheck size={38} /></div>
+        <h2 className="font-display mt-5 text-3xl font-bold" role="status">{done.mode === "updated" ? "Review updated!" : "Thank you!"}</h2>
+        <p className="mt-1 text-ink/60">{done.mode === "updated" ? "Your changes are now part of the averages." : "Your voice just made the menu a little better."}</p>
+        <div className="mt-7 flex flex-col gap-2.5">
           <Link href={`/places/${done.slug}`} className="btn btn-primary">See {place?.name}</Link>
           <button className="btn btn-ghost" onClick={() => { setDone(null); setDishId(""); setDraft(EMPTY_DRAFT); }}>Rate another dish</button>
         </div>
@@ -72,10 +78,22 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
   }
 
   return (
-    <form onSubmit={submit} className="card mx-auto max-w-xl space-y-6 p-5 sm:p-7" noValidate>
+    <form onSubmit={submit} className="card mx-auto max-w-xl space-y-7 p-5 sm:p-8" noValidate>
+      <ol className="flex items-center gap-2 text-xs font-extrabold" aria-label="Progress">
+        {["Place", "Dish", "Rate"].map((t, i) => (
+          <li key={t} className="flex flex-1 items-center gap-2">
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${step > i + 1 ? "bg-leaf text-white" : step === i + 1 ? "bg-brand text-white shadow-lift" : "bg-sand text-ink/40"}`}>
+              {step > i + 1 ? <IconCheck size={14} /> : i + 1}
+            </span>
+            <span className={step >= i + 1 ? "text-ink" : "text-ink/35"}>{t}</span>
+            {i < 2 && <span className={`h-0.5 flex-1 rounded ${step > i + 1 ? "bg-leaf" : "bg-line"}`} />}
+          </li>
+        ))}
+      </ol>
+
       <div>
-        <label htmlFor="place" className="mb-1 block text-sm font-semibold">Where did you eat?</label>
-        <select id="place" className="input" value={placeId} onChange={(e) => pickPlace(e.target.value)}>
+        <label htmlFor="place" className="mb-1.5 block text-sm font-extrabold">Where did you eat?</label>
+        <select id="place" className="input !font-semibold" value={placeId} onChange={(e) => pickPlace(e.target.value)}>
           <option value="">Choose a place…</option>
           {(["mess", "food_point", "restaurant"] as const).map((t) => (
             <optgroup key={t} label={PLACE_TYPE_PLURAL[t]}>
@@ -87,17 +105,23 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
 
       {place && (
         <div>
-          <p className="mb-2 text-sm font-semibold">Which dish?</p>
+          <p className="mb-2 text-sm font-extrabold">Which dish?</p>
           {placeDishes.length === 0 ? (
             <p className="text-sm text-ink/60">No dishes listed here yet. An admin can add some.</p>
           ) : (
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Dish">
-              {placeDishes.map((d) => (
-                <button type="button" key={d.id} role="radio" aria-checked={dishId === d.id} aria-pressed={dishId === d.id}
-                  onClick={() => pickDish(d.id)} className="chip !min-h-12 gap-2 !px-4">
-                  <FoodPrefMark pref={d.foodPref} />{d.name}
-                </button>
-              ))}
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Dish">
+              {placeDishes.map((d) => {
+                const on = dishId === d.id;
+                return (
+                  <button type="button" key={d.id} role="radio" aria-checked={on} onClick={() => pickDish(d.id)}
+                    className={`group relative flex flex-col items-center gap-2 rounded-2xl border-2 p-2.5 text-center transition ${on ? "border-brand bg-brand-50 shadow-lift" : "border-line bg-white hover:border-[#f0b9a2]"}`}>
+                    <DishArt category={d.category} name={d.name} className="h-16 w-full" rounded="rounded-xl" />
+                    <span className="flex items-center gap-1.5 text-sm font-bold leading-tight"><FoodPrefMark pref={d.foodPref} />{d.name}</span>
+                    {on && <span className="star-pop absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white shadow"><IconCheck size={13} /></span>}
+                    {todayMap.has(d.id) && <span className="text-[10px] font-bold text-amber-700">rated today</span>}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -114,9 +138,9 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
         </>
       )}
 
-      {error && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p>}
 
-      <button className="btn btn-primary w-full" disabled={pending || !dishId}>
+      <button className="btn btn-primary w-full !min-h-14 text-base" disabled={pending || !dishId}>
         {pending ? "Saving…" : existing ? "Update my rating" : "Submit rating"}
       </button>
     </form>

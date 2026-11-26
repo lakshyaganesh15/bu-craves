@@ -103,3 +103,34 @@ export async function getTopRatedThisWeek(min: number, limit = 6): Promise<TopRa
   }
   return out;
 }
+
+export interface LatestComment {
+  id: string;
+  comment: string;
+  quality: number;
+  createdAt: string;
+  dishName: string;
+  place: Pick<Place, "slug" | "name" | "type">;
+}
+
+/** Newest real student comments (anonymous) for the home page "Students' Voice". */
+export async function getLatestComments(limit = 4): Promise<LatestComment[]> {
+  const supabase = await createClient();
+  const { data: rows } = await supabase
+    .from("public_reviews").select("*").not("comment", "is", null).order("created_at", { ascending: false }).limit(limit * 3);
+  const withText = (rows ?? []).filter((r) => r.comment && String(r.comment).trim()).slice(0, limit);
+  if (!withText.length) return [];
+  const [{ data: dishes }, places] = await Promise.all([
+    supabase.from("dishes").select("id, name").in("id", withText.map((r) => r.dish_id as string)),
+    getPlaces(),
+  ]);
+  const dishName = new Map((dishes ?? []).map((d) => [d.id as string, d.name as string]));
+  const placeById = new Map(places.map((p) => [p.id, p]));
+  return withText.flatMap((r) => {
+    const p = placeById.get(r.place_id);
+    return p ? [{
+      id: r.id, comment: r.comment as string, quality: Number(r.quality_rating), createdAt: r.created_at,
+      dishName: dishName.get(r.dish_id) ?? "Dish", place: { slug: p.slug, name: p.name, type: p.type },
+    }] : [];
+  });
+}

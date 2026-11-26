@@ -6,8 +6,12 @@ import { getDishesForPlace, getPlaceBySlug, getRecentReviews } from "@/lib/queri
 import { lovedByStudents, fmtPrice, ratingState } from "@/lib/rating";
 import { PLACE_TYPE_LABEL } from "@/lib/types";
 import { timeAgo } from "@/lib/dates";
-import { LovedBadge, NeverAgainBadge, RatingLine, FoodPrefMark } from "@/components/RatingLine";
+import { LovedBadge, NeverAgainBadge, FoodPrefMark } from "@/components/RatingLine";
 import { Stars } from "@/components/Stars";
+import { ScoreRing } from "@/components/ScoreRing";
+import { DishArt } from "@/components/art/DishArt";
+import { PlaceArt, placeGradient } from "@/components/art/PlaceArt";
+import { IconArrow, IconSpark, IconUser } from "@/components/art/icons";
 import { ReportReviewButton } from "@/components/ReportReviewButton";
 import { AiReportPanel } from "@/components/AiReportPanel";
 
@@ -25,7 +29,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const min = config.minReviewsForRating;
   const [dishes, reviews, me] = await Promise.all([getDishesForPlace(place.id), getRecentReviews(place.id, 10), getCurrentUser()]);
   const isRestaurant = place.type === "restaurant";
-  const dishName = new Map(dishes.map((d) => [d.id, d.name]));
+  const dishById = new Map(dishes.map((d) => [d.id, d]));
+  const [ga, gb] = placeGradient(place.name, place.type);
 
   const ranked = dishes.filter((d) => ratingState(d.stats.review_count, min) === "ok" && d.stats.avg_quality != null);
   const byQ = [...ranked].sort((a, b) => b.stats.avg_quality! - a.stats.avg_quality! || b.stats.review_count - a.stats.review_count);
@@ -35,73 +40,91 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
     .sort((a, b) => (b.stats.never_again_count ?? 0) - (a.stats.never_again_count ?? 0)).slice(0, 3);
 
   return (
-    <div className="space-y-6">
-      <Link href={`/places?type=${place.type}`} className="text-sm font-medium text-ink/55">← {PLACE_TYPE_LABEL[place.type]}</Link>
+    <div className="space-y-8">
+      <Link href={`/places?type=${place.type}`} className="inline-flex items-center gap-1 text-sm font-bold text-ink/55 hover:text-brand">
+        <IconArrow size={16} className="rotate-180" /> {PLACE_TYPE_LABEL[place.type]}
+      </Link>
 
-      <header className="card p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="font-display text-3xl font-bold leading-tight">{place.name}</h1>
-            <p className="text-sm text-ink/55">{PLACE_TYPE_LABEL[place.type]}</p>
-            {place.description && <p className="mt-2 max-w-prose text-ink/70">{place.description}</p>}
+      {/* Header */}
+      <header className="card reveal overflow-hidden">
+        <div className="relative h-32 overflow-hidden sm:h-44" style={{ background: `linear-gradient(120deg, ${ga}, ${gb})` }}>
+          <span className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/15" />
+          <span className="absolute -bottom-20 left-1/4 h-52 w-52 rounded-full bg-black/10" />
+          <span className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-bold">{PLACE_TYPE_LABEL[place.type]}</span>
+          {lovedByStudents(place.stats, min) && <span className="absolute right-4 top-4"><LovedBadge /></span>}
+        </div>
+        <div className="px-5 pb-6 sm:px-8">
+          <div className="-mt-10 flex flex-wrap items-end justify-between gap-4 sm:-mt-12">
+            <PlaceArt name={place.name} type={place.type} className="h-20 w-20 rounded-3xl border-4 border-white shadow-float sm:h-24 sm:w-24" />
+            <div className="flex items-start gap-5 rounded-3xl bg-white p-3 shadow-float ring-1 ring-line">
+              <ScoreRing value={place.stats.avg_quality} count={place.stats.review_count} min={min} size={68} label="Food" />
+              {isRestaurant && <ScoreRing value={place.stats.avg_delivery} count={place.stats.delivery_count ?? 0} min={min} size={68} label="Delivery" />}
+            </div>
           </div>
-          {lovedByStudents(place.stats, min) && <LovedBadge />}
+          <h1 className="font-display mt-4 text-4xl font-bold leading-tight sm:text-5xl">{place.name}</h1>
+          {place.description && <p className="mt-1 max-w-prose text-ink/60">{place.description}</p>}
+          <p className="mt-2 text-sm font-semibold text-ink/50">{place.stats.review_count} student review{place.stats.review_count === 1 ? "" : "s"}</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href={`/rate?place=${place.slug}`} className="btn btn-primary">Rate {place.name}</Link>
+            <a href="#ai-report" className="btn btn-ghost"><IconSpark size={16} className="text-brand" /> AI report</a>
+          </div>
         </div>
-        <div className="mt-4 space-y-2">
-          <RatingLine label="Quality" avg={place.stats.avg_quality} count={place.stats.review_count} min={min} size={20} />
-          {isRestaurant && <RatingLine label="Delivery" avg={place.stats.avg_delivery} count={place.stats.delivery_count ?? 0} min={min} size={20} />}
-          <p className="text-sm text-ink/55">{place.stats.review_count} student review{place.stats.review_count === 1 ? "" : "s"}</p>
-        </div>
-        <Link href={`/rate?place=${place.slug}`} className="btn btn-primary mt-5 w-full sm:w-auto">Rate {place.name}</Link>
       </header>
 
-      {/* Best / lowest / never again */}
-      <section className="grid gap-3 sm:grid-cols-2" aria-label="Dish highlights">
-        <div className="card p-4">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-leaf">Best rated dish</h2>
-          {best ? <p className="mt-1 font-semibold">{best.name} <span className="font-normal text-ink/55">· {best.stats.avg_quality!.toFixed(1)} ★ ({best.stats.review_count})</span></p>
-            : <p className="mt-1 text-sm text-ink/55">Needs at least {min} reviews on a dish.</p>}
-        </div>
-        <div className="card p-4">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-red-700">Lowest rated dish</h2>
-          {lowest ? <p className="mt-1 font-semibold">{lowest.name} <span className="font-normal text-ink/55">· {lowest.stats.avg_quality!.toFixed(1)} ★ ({lowest.stats.review_count})</span></p>
-            : <p className="mt-1 text-sm text-ink/55">Needs at least two dishes with {min}+ reviews.</p>}
-        </div>
+      {/* Highlights */}
+      <section className="grid gap-4 sm:grid-cols-2" aria-label="Dish highlights">
+        {[
+          { t: "Best rated dish", c: "text-leaf", d: best, empty: `Needs at least ${min} reviews on a dish.` },
+          { t: "Lowest rated dish", c: "text-red-700", d: lowest, empty: `Needs two dishes with ${min}+ reviews.` },
+        ].map(({ t, c, d, empty }, i) => (
+          <div key={t} className="reveal card flex items-center gap-4 p-4" style={{ ["--i" as string]: i }}>
+            {d ? <DishArt category={d.category} name={d.name} className="h-16 w-16" /> : <span className="h-16 w-16 rounded-2xl border-2 border-dashed border-line" />}
+            <div className="min-w-0">
+              <h2 className={`text-[11px] font-extrabold uppercase tracking-[0.16em] ${c}`}>{t}</h2>
+              {d ? (
+                <><p className="truncate text-lg font-bold">{d.name}</p><p className="text-sm text-ink/55">{d.stats.avg_quality!.toFixed(1)} ★ · {d.stats.review_count} reviews</p></>
+              ) : <p className="text-sm text-ink/50">{empty}</p>}
+            </div>
+          </div>
+        ))}
         {!isRestaurant && (
-          <div className="card p-4 sm:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-red-700">Most “Never Again” votes</h2>
+          <div className="reveal card p-4 sm:col-span-2" style={{ ["--i" as string]: 2 }}>
+            <h2 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-red-700">Most “Never Again” votes</h2>
             {neverAgain.length ? (
-              <ul className="mt-2 flex flex-wrap gap-2">{neverAgain.map((d) => (
-                <li key={d.id} className="flex items-center gap-2 text-sm font-medium">{d.name}<NeverAgainBadge count={d.stats.never_again_count} /></li>
+              <ul className="mt-3 flex flex-wrap gap-3">{neverAgain.map((d) => (
+                <li key={d.id} className="flex items-center gap-2 rounded-2xl bg-red-50/60 py-1.5 pl-1.5 pr-3 text-sm font-bold">
+                  <DishArt category={d.category} name={d.name} className="h-9 w-9" rounded="rounded-xl" />{d.name}<NeverAgainBadge count={d.stats.never_again_count} />
+                </li>
               ))}</ul>
             ) : <p className="mt-1 text-sm text-ink/55">No “never make this again” votes yet.</p>}
-            <p className="mt-2 text-xs text-ink/45">These are student suggestions, not automatic removals.</p>
+            <p className="mt-3 text-xs text-ink/40">These are student suggestions to the kitchen, not automatic removals.</p>
           </div>
         )}
       </section>
 
       {/* Dishes */}
       <section aria-labelledby="dishes">
-        <h2 id="dishes" className="mb-3 font-display text-2xl font-bold">Dishes</h2>
+        <div className="mb-4"><p className="kicker">Menu</p><h2 id="dishes" className="h-section mt-1">Dishes</h2></div>
         {dishes.length === 0 ? <p className="card p-5 text-ink/60">No dishes listed yet.</p> : (
-          <ul className="space-y-3">
-            {dishes.map((d) => (
-              <li key={d.id} className="card p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2"><FoodPrefMark pref={d.food_pref} /><h3 className="font-semibold">{d.name}</h3></div>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {dishes.map((d, i) => (
+              <li key={d.id} className="reveal card card-hover p-4" style={{ ["--i" as string]: Math.min(i, 8) }}>
+                <div className="flex items-start gap-4">
+                  <DishArt category={d.category} name={d.name} className="h-[4.25rem] w-[4.25rem]" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2"><FoodPrefMark pref={d.food_pref} /><h3 className="truncate text-lg font-bold">{d.name}</h3></div>
                     <p className="text-xs text-ink/50">{d.category}{!d.verified && " · unverified, editable"}</p>
+                    <p className="mt-1 text-sm font-bold">{fmtPrice(d.price_inr)}</p>
                   </div>
-                  <p className="shrink-0 text-sm font-semibold">{fmtPrice(d.price_inr)}</p>
                 </div>
-                <div className="mt-2 space-y-1.5">
-                  <RatingLine label="Quality" avg={d.stats.avg_quality} count={d.stats.review_count} min={min} />
-                  {isRestaurant && <RatingLine label="Delivery" avg={d.stats.avg_delivery} count={d.stats.delivery_count ?? 0} min={min} />}
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  {lovedByStudents(d.stats, min) && <LovedBadge />}
-                  {(d.stats.never_again_count ?? 0) > 0 && !isRestaurant && <NeverAgainBadge count={d.stats.never_again_count} />}
-                  <Link href={`/rate?place=${place.slug}&dish=${d.id}`} className="ml-auto text-sm font-semibold text-brand">Rate →</Link>
+                <div className="mt-3 flex items-center gap-2 rounded-2xl bg-cream/80 p-3 ring-1 ring-line/70">
+                  <ScoreRing value={d.stats.avg_quality} count={d.stats.review_count} min={min} size={52} label="Food" />
+                  {isRestaurant && <ScoreRing value={d.stats.avg_delivery} count={d.stats.delivery_count ?? 0} min={min} size={52} label="Delivery" />}
+                  <div className="ml-auto flex flex-col items-end gap-1.5">
+                    {lovedByStudents(d.stats, min) && <LovedBadge />}
+                    {(d.stats.never_again_count ?? 0) > 0 && !isRestaurant && <NeverAgainBadge count={d.stats.never_again_count} />}
+                    <Link href={`/rate?place=${place.slug}&dish=${d.id}`} className="btn btn-ghost !min-h-9 !px-4 text-sm">Rate <IconArrow size={15} /></Link>
+                  </div>
                 </div>
               </li>
             ))}
@@ -111,35 +134,41 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
 
       {/* Recent reviews */}
       <section aria-labelledby="reviews">
-        <h2 id="reviews" className="mb-3 font-display text-2xl font-bold">Recent reviews</h2>
+        <div className="mb-4"><p className="kicker">Students say</p><h2 id="reviews" className="h-section mt-1">Recent reviews</h2></div>
         {reviews.length === 0 ? (
-          <div className="card p-6 text-center"><p className="text-ink/60">No reviews yet. Be the first!</p>
-            <Link href={`/rate?place=${place.slug}`} className="btn btn-primary mt-3">Rate now</Link></div>
+          <div className="card p-8 text-center"><p className="font-display text-xl font-bold">No reviews yet</p><p className="mt-1 text-ink/60">Be the first to share how it was.</p>
+            <Link href={`/rate?place=${place.slug}`} className="btn btn-primary mt-4">Rate now</Link></div>
         ) : (
           <ul className="space-y-3">
-            {reviews.map((r) => (
-              <li key={r.id} className="card p-4">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Stars value={r.quality_rating} size={15} />
-                  <span className="text-sm font-semibold">{dishName.get(r.dish_id) ?? "Dish"}</span>
-                  {r.delivery_rating != null && <span className="text-xs text-ink/55">Delivery {r.delivery_rating}/5</span>}
-                  {r.never_again && <NeverAgainBadge />}
-                  <span className="ml-auto text-xs text-ink/45">{timeAgo(r.created_at)}</span>
-                </div>
-                {/* React escapes the text: comments are rendered as plain text, never as HTML. */}
-                {r.comment && <p className="mt-2 whitespace-pre-line break-words text-ink/80">{r.comment}</p>}
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-xs text-ink/40">{r.is_mine ? "Your review" : "A Bennett student"}</span>
-                  {r.is_mine ? <Link href="/profile" className="text-xs font-medium text-brand underline">Edit</Link>
-                    : <ReportReviewButton reviewId={r.id} loggedIn={!!me} />}
-                </div>
-              </li>
-            ))}
+            {reviews.map((r, i) => {
+              const d = dishById.get(r.dish_id);
+              return (
+                <li key={r.id} className="reveal card flex gap-3 p-4" style={{ ["--i" as string]: Math.min(i, 8) }}>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${r.is_mine ? "bg-brand text-white" : "bg-brand-100 text-brand"}`}><IconUser size={20} /></span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <Stars value={r.quality_rating} size={15} />
+                      <span className="text-sm font-bold">{d?.name ?? "Dish"}</span>
+                      {r.delivery_rating != null && <span className="rounded-full bg-sand px-2 py-0.5 text-[11px] font-bold text-ink/60">Delivery {r.delivery_rating}/5</span>}
+                      {r.never_again && <NeverAgainBadge />}
+                      <span className="ml-auto text-xs text-ink/40">{timeAgo(r.created_at)}</span>
+                    </div>
+                    {/* React escapes the text: comments are rendered as plain text, never as HTML. */}
+                    {r.comment && <p className="mt-2 whitespace-pre-line break-words leading-relaxed text-ink/80">{r.comment}</p>}
+                    <div className="mt-1 flex items-center justify-between">
+                      <span className="text-xs text-ink/40">{r.is_mine ? "Your review" : "A Bennett student"}</span>
+                      {r.is_mine ? <Link href="/profile" className="text-xs font-bold text-brand underline">Edit</Link>
+                        : <ReportReviewButton reviewId={r.id} loggedIn={!!me} />}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
 
-      <AiReportPanel placeId={place.id} placeName={place.name} loggedIn={!!me} />
+      <div id="ai-report" className="scroll-mt-24"><AiReportPanel placeId={place.id} placeName={place.name} loggedIn={!!me} /></div>
     </div>
   );
 }

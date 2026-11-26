@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "./globals.css";
 import { config } from "@/lib/config";
 import { getCurrentUser } from "@/lib/session";
@@ -21,8 +23,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <body className="min-h-screen antialiased">
-        <TopBar isAdmin={me?.role === "admin"} loggedIn={!!me} />
-        <main className="mx-auto w-full max-w-4xl px-4 pb-28 pt-5 md:pb-12">{children}</main>
+        <TopBar isAdmin={me?.role === "admin"} loggedIn={!!me} initial={(me?.fullName ?? "?").trim().charAt(0).toUpperCase()} />
+        <main className="mx-auto w-full max-w-5xl px-4 pb-32 pt-5 md:pb-16 md:pt-8">{children}</main>
+        <footer className="mx-auto hidden max-w-5xl px-4 pb-10 text-center text-xs text-ink/40 md:block">
+          BU Craves · Made by students, for students of Bennett University
+        </footer>
         <BottomNav />
       </body>
     </html>

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { ReportResponse } from "@/app/api/report/route";
+import { IconCopy, IconRefresh, IconSpark } from "./art/icons";
 import { reportToPlainText, type AiReport, type ProblemArea } from "@/lib/ai/report";
 import type { ReportStats } from "@/lib/ai/stats";
 
@@ -46,10 +47,11 @@ export function AiReportPanel({ placeId, placeName, loggedIn }: { placeId: strin
   }
 
   return (
-    <section className="card p-5" aria-labelledby="ai-h">
+    <section className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand via-[#F08A4B] to-star p-[2px] shadow-float" aria-labelledby="ai-h"><div className="rounded-[calc(1.75rem-2px)] bg-white p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="ai-h" className="font-display text-xl font-bold">AI management report</h2>
+          <p className="kicker flex items-center gap-1.5"><IconSpark size={13} /> For the people who run it</p>
+          <h2 id="ai-h" className="font-display mt-1 text-2xl font-bold">AI management report</h2>
           <p className="text-sm text-ink/60">A summary of the last 7 days of student reviews for the people who run {placeName}.</p>
         </div>
         {!loggedIn ? (
@@ -88,13 +90,13 @@ export function AiReportPanel({ placeId, placeName, loggedIn }: { placeId: strin
           <ReportBody data={state.data} onRetry={generate} onCopy={copy} copied={copied} />
         )}
       </div>
-    </section>
+    </div></section>
   );
 }
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-2xl bg-cream p-3">
+    <div className="rounded-2xl bg-cream p-3 ring-1 ring-line/70">
       <p className="text-xs font-medium uppercase tracking-wide text-ink/50">{label}</p>
       <p className="font-display text-2xl font-bold">{value}</p>
       {hint && <p className="text-xs text-ink/50">{hint}</p>}
@@ -174,8 +176,8 @@ function ReportBody({ data, onRetry, onCopy, copied }: {
       )}
 
       <div className="flex flex-wrap gap-2">
-        <button onClick={() => onCopy(s, r)} className="btn btn-ghost">{copied ? "Copied ✓" : "Copy Report"}</button>
-        <button onClick={onRetry} className="btn btn-ghost">{r ? "Regenerate" : "Retry"}</button>
+        <button onClick={() => onCopy(s, r)} className="btn btn-ghost"><IconCopy size={16} /> {copied ? "Copied ✓" : "Copy Report"}</button>
+        <button onClick={onRetry} className="btn btn-ghost"><IconRefresh size={16} /> {r ? "Regenerate" : "Retry"}</button>
       </div>
     </div>
   );
