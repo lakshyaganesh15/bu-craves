@@ -137,6 +137,23 @@ function ReportBody({ data, onRetry, onCopy, copied }: {
         {s.neverAgainCount > 0 && <Stat label="Never again" value={String(s.neverAgainCount)} hint="student votes" />}
       </div>
 
+      {(s.tags.length > 0 || s.meals.length > 0) && (
+        <div className="space-y-3 rounded-2xl bg-cream/60 p-4 ring-1 ring-line/70">
+          {s.tags.some((t) => t.negative) && (
+            <div><p className="text-xs font-bold uppercase tracking-wider text-red-700">Issues students tagged</p>
+              <ul className="mt-1.5 flex flex-wrap gap-2">{s.tags.filter((t) => t.negative).map((t) => <li key={t.tag} className="rounded-full bg-red-50 px-3 py-1 text-sm font-bold text-red-700 ring-1 ring-red-100">{t.label} <span className="opacity-60">×{t.uses}</span></li>)}</ul></div>
+          )}
+          {s.tags.some((t) => !t.negative) && (
+            <div><p className="text-xs font-bold uppercase tracking-wider text-leaf">Praise students tagged</p>
+              <ul className="mt-1.5 flex flex-wrap gap-2">{s.tags.filter((t) => !t.negative).map((t) => <li key={t.tag} className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-leaf ring-1 ring-emerald-100">{t.label} <span className="opacity-60">×{t.uses}</span></li>)}</ul></div>
+          )}
+          {s.meals.length > 0 && (
+            <div><p className="text-xs font-bold uppercase tracking-wider text-ink/50">By meal</p>
+              <ul className="mt-1.5 flex flex-wrap gap-2">{s.meals.map((m) => <li key={m.meal} className="rounded-full bg-white px-3 py-1 text-sm font-bold ring-1 ring-line">{m.label} · {m.avgQuality.toFixed(1)}/5 <span className="font-normal text-ink/45">({m.reviewCount})</span></li>)}</ul></div>
+          )}
+        </div>
+      )}
+
       {r && (
         <>
           <div>

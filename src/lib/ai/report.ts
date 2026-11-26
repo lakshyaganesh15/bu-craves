@@ -60,6 +60,8 @@ export function allowedNumbers(stats: ReportStats): Set<string> {
   add(stats.avgDelivery); add(stats.deliveryCount); add(stats.neverAgainCount);
   Object.values(stats.qualityDistribution).forEach(add);
   stats.dishes.forEach((d) => { add(d.reviewCount); add(d.avgQuality); add(d.neverAgainCount); });
+  stats.tags.forEach((t) => add(t.uses));
+  stats.meals.forEach((m) => { add(m.reviewCount); add(m.avgQuality); });
   return set;
 }
 
@@ -114,6 +116,10 @@ export function reportToPlainText(placeName: string, stats: ReportStats, r: AiRe
   L.push(`Period: last ${stats.windowDays} days · ${stats.reviewCount} reviews (${stats.commentCount} with comments)`);
   L.push(`Average food quality: ${stats.avgQuality ?? "n/a"}/5` + (stats.avgDelivery != null ? ` · Average delivery: ${stats.avgDelivery}/5 (${stats.deliveryCount} ratings)` : ""));
   if (stats.neverAgainCount) L.push(`"Never again" votes: ${stats.neverAgainCount}`);
+  const bad = stats.tags.filter((t) => t.negative), good = stats.tags.filter((t) => !t.negative);
+  if (bad.length) L.push(`Issues students tagged: ${bad.map((t) => `${t.label} ×${t.uses}`).join(", ")}`);
+  if (good.length) L.push(`Praise students tagged: ${good.map((t) => `${t.label} ×${t.uses}`).join(", ")}`);
+  if (stats.meals.length) L.push(`By meal: ${stats.meals.map((m) => `${m.label} ${m.avgQuality}/5 (${m.reviewCount})`).join(", ")}`);
   if (r) {
     L.push("", `Overall sentiment: ${r.sentiment} — ${r.sentimentReason}`);
     const group = (title: string, area: ProblemArea) => {

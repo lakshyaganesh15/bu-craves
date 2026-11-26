@@ -47,6 +47,8 @@ export interface PublicReview {
   created_at: string;
   updated_at: string;
   is_mine: boolean;
+  meal: string | null;
+  tags: string[];
 }
 
 export const PLACE_TYPE_LABEL: Record<PlaceType, string> = {

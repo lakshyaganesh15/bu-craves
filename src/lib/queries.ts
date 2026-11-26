@@ -2,6 +2,7 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { normaliseStats, toNum } from "./rating";
 import type { Dish, DishStats, Place, PublicReview, Stats } from "./types";
+import type { MenuEntry, Meal } from "./menu";
 
 const dishRow = (d: Record<string, unknown>): Dish => ({ ...(d as unknown as Dish), price_inr: toNum(d.price_inr) });
 
@@ -133,4 +134,72 @@ export async function getLatestComments(limit = 4): Promise<LatestComment[]> {
       dishName: dishName.get(r.dish_id) ?? "Dish", place: { slug: p.slug, name: p.name, type: p.type },
     }] : [];
   });
+}
+
+// ───────────── Weekly menu ─────────────
+
+export interface MenuRow extends MenuEntry {
+  placeId: string;
+  dish: Pick<Dish, "id" | "name" | "category" | "food_pref" | "price_inr">;
+}
+
+/** Whole weekly menu of one place (small: ≤ 7 days × 4 meals × a few dishes). */
+export async function getWeeklyMenu(placeId: string): Promise<MenuRow[]> {
+  const supabase = await createClient();
+  const [{ data: items }, { data: dishes }] = await Promise.all([
+    supabase.from("menu_items").select("id, place_id, dish_id, weekday, meal").eq("place_id", placeId).limit(500),
+    supabase.from("dishes").select("id, name, category, food_pref, price_inr").eq("place_id", placeId).eq("active", true),
+  ]);
+  const byId = new Map((dishes ?? []).map((d) => [d.id as string, { ...(d as unknown as MenuRow["dish"]), price_inr: toNum(d.price_inr) }]));
+  return (items ?? []).flatMap((m) => {
+    const dish = byId.get(m.dish_id);
+    return dish ? [{ id: m.id, placeId: m.place_id, dishId: m.dish_id, weekday: Number(m.weekday), meal: m.meal as Meal, dish }] : [];
+  });
+}
+
+/** Today's menu entries for every place (used by Home and the rating screen). */
+export async function getMenuForWeekday(weekday: number): Promise<{ placeId: string; dishId: string; meal: Meal }[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("menu_items").select("place_id, dish_id, meal").eq("weekday", weekday).limit(1000);
+  return (data ?? []).map((m) => ({ placeId: m.place_id, dishId: m.dish_id, meal: m.meal as Meal }));
+}
+
+export interface TagStat { dishId: string; placeId: string; tag: string; uses: number }
+
+export async function getTagStats(placeId: string): Promise<TagStat[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("dish_tag_stats").select("*").eq("place_id", placeId).limit(1000);
+  return (data ?? []).map((t) => ({ dishId: t.dish_id, placeId: t.place_id, tag: t.tag, uses: Number(t.uses) }));
+}
+
+export interface TodayMenuCard {
+  place: Pick<Place, "id" | "slug" | "name" | "type">;
+  meal: Meal;
+  dishes: { id: string; name: string; category: string }[];
+}
+
+/** For each mess / food point with a menu today: the meal being served now (or the next one) and its dishes. */
+export async function getTodayMenuCards(weekday: number, clockMeal: Meal, limit = 4): Promise<TodayMenuCard[]> {
+  const menu = await getMenuForWeekday(weekday);
+  if (!menu.length) return [];
+  const supabase = await createClient();
+  const [places, { data: dishes }] = await Promise.all([
+    getPlaces(),
+    supabase.from("dishes").select("id, name, category").in("id", [...new Set(menu.map((m) => m.dishId))]).eq("active", true),
+  ]);
+  const dishById = new Map((dishes ?? []).map((d) => [d.id as string, d as { id: string; name: string; category: string }]));
+  const order: Meal[] = ["breakfast", "lunch", "snacks", "dinner"];
+  const out: TodayMenuCard[] = [];
+  for (const p of places) {
+    if (p.type === "restaurant") continue;
+    const mine = menu.filter((m) => m.placeId === p.id);
+    if (!mine.length) continue;
+    const meals = order.filter((m) => mine.some((x) => x.meal === m));
+    const idx = order.indexOf(clockMeal);
+    const meal = meals.includes(clockMeal) ? clockMeal : meals.find((m) => order.indexOf(m) > idx) ?? meals[meals.length - 1];
+    const ds = mine.filter((x) => x.meal === meal).flatMap((x) => (dishById.get(x.dishId) ? [dishById.get(x.dishId)!] : []));
+    if (ds.length) out.push({ place: { id: p.id, slug: p.slug, name: p.name, type: p.type }, meal, dishes: ds });
+    if (out.length >= limit) break;
+  }
+  return out;
 }

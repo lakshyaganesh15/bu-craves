@@ -1,4 +1,6 @@
 // All numbers in the AI report are computed here, from database rows. The LLM never produces numbers.
+import { isNegativeTag, tagLabel } from "../tags";
+import { MEALS } from "../menu";
 
 export interface AiReviewRow {
   dish_id: string;
@@ -8,6 +10,8 @@ export interface AiReviewRow {
   never_again: boolean;
   comment: string | null;
   created_at: string;
+  meal?: string | null;
+  tags?: string[] | null;
 }
 
 export interface DishReportStats {
@@ -17,6 +21,9 @@ export interface DishReportStats {
   avgQuality: number;
   neverAgainCount: number;
 }
+
+export interface TagCount { tag: string; label: string; uses: number; negative: boolean }
+export interface MealStat { meal: string; label: string; reviewCount: number; avgQuality: number }
 
 export interface ReportStats {
   windowDays: number;
@@ -28,6 +35,8 @@ export interface ReportStats {
   neverAgainCount: number;
   qualityDistribution: Record<"1" | "2" | "3" | "4" | "5", number>;
   dishes: DishReportStats[];
+  tags: TagCount[];
+  meals: MealStat[];
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -36,6 +45,8 @@ export function computeReportStats(rows: AiReviewRow[], windowDays: number): Rep
   const dist = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 } as ReportStats["qualityDistribution"];
   const byDish = new Map<string, { name: string; q: number[]; na: number }>();
   const del: number[] = [];
+  const tagUses = new Map<string, number>();
+  const mealQ = new Map<string, number[]>();
   let never = 0, comments = 0;
 
   for (const r of rows) {
@@ -43,6 +54,8 @@ export function computeReportStats(rows: AiReviewRow[], windowDays: number): Rep
     if (r.delivery_rating != null) del.push(r.delivery_rating);
     if (r.never_again) never++;
     if (r.comment) comments++;
+    for (const t of r.tags ?? []) tagUses.set(t, (tagUses.get(t) ?? 0) + 1);
+    if (r.meal) mealQ.set(r.meal, [...(mealQ.get(r.meal) ?? []), r.quality_rating]);
     const d = byDish.get(r.dish_id) ?? { name: r.dish_name, q: [], na: 0 };
     d.q.push(r.quality_rating);
     if (r.never_again) d.na++;
@@ -63,5 +76,10 @@ export function computeReportStats(rows: AiReviewRow[], windowDays: number): Rep
     neverAgainCount: never,
     qualityDistribution: dist,
     dishes,
+    tags: [...tagUses.entries()].map(([tag, uses]) => ({ tag, label: tagLabel(tag), uses, negative: isNegativeTag(tag) })).sort((a, b) => b.uses - a.uses || a.label.localeCompare(b.label)),
+    meals: MEALS.flatMap((m) => {
+      const q = mealQ.get(m.key);
+      return q?.length ? [{ meal: m.key, label: m.label, reviewCount: q.length, avgQuality: avg(q)! }] : [];
+    }),
   };
 }

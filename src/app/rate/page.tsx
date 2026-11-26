@@ -3,27 +3,30 @@ import { getCurrentUser } from "@/lib/session";
 import { todayIST } from "@/lib/dates";
 import { toNum } from "@/lib/rating";
 import { RateForm, type RateDish, type RatePlace, type TodayReview } from "@/components/RateForm";
+import { getMenuForWeekday } from "@/lib/queries";
+import { currentMealIST, isMeal, weekdayIST } from "@/lib/menu";
 import { isUuid } from "@/lib/validation";
 import { redirect } from "next/navigation";
 
 export const metadata = { title: "Rate" };
 
-export default async function RatePage({ searchParams }: { searchParams: Promise<{ place?: string; dish?: string }> }) {
+export default async function RatePage({ searchParams }: { searchParams: Promise<{ place?: string; dish?: string; meal?: string }> }) {
   const me = await getCurrentUser();
   if (!me) redirect("/login?next=/rate");
-  const { place: placeSlug, dish: dishParam } = await searchParams;
+  const { place: placeSlug, dish: dishParam, meal: mealParam } = await searchParams;
   const supabase = await createClient();
 
-  const [{ data: places }, { data: dishes }, { data: mine }] = await Promise.all([
+  const [{ data: places }, { data: dishes }, { data: mine }, menu] = await Promise.all([
     supabase.from("places").select("id, slug, name, type").eq("active", true).order("name"),
     supabase.from("dishes").select("id, place_id, name, category, food_pref").eq("active", true).order("name").limit(2000),
-    supabase.from("reviews").select("dish_id, quality_rating, delivery_rating, comment, never_again").eq("user_id", me.id).eq("review_date", todayIST()),
+    supabase.from("reviews").select("dish_id, quality_rating, delivery_rating, comment, never_again, tags, meal").eq("user_id", me.id).eq("review_date", todayIST()),
+    getMenuForWeekday(weekdayIST()),
   ]);
 
   const ps: RatePlace[] = (places ?? []).map((p) => ({ id: p.id, slug: p.slug, name: p.name, type: p.type }));
   const ds: RateDish[] = (dishes ?? []).map((d) => ({ id: d.id, placeId: d.place_id, name: d.name, category: d.category, foodPref: d.food_pref }));
   const today: TodayReview[] = (mine ?? []).map((r) => ({
-    dishId: r.dish_id, quality: Number(r.quality_rating), delivery: toNum(r.delivery_rating), comment: r.comment, neverAgain: r.never_again,
+    dishId: r.dish_id, quality: Number(r.quality_rating), delivery: toNum(r.delivery_rating), comment: r.comment, neverAgain: r.never_again, tags: (r.tags as string[] | null) ?? [], meal: r.meal,
   }));
 
   const initialDish = isUuid(dishParam) ? ds.find((d) => d.id === dishParam) : undefined;
@@ -37,7 +40,7 @@ export default async function RatePage({ searchParams }: { searchParams: Promise
         <h1 className="font-display mt-1 text-4xl font-bold leading-tight sm:text-5xl">How was it?</h1>
         <p className="mt-1 text-ink/60">Takes under 10 seconds.</p>
       </div>
-      <RateForm places={ps} dishes={ds} today={today} initialPlaceId={initialPlace?.id ?? ""} initialDishId={initialDishId} />
+      <RateForm places={ps} dishes={ds} today={today} menuToday={menu.map((m) => ({ dishId: m.dishId, meal: m.meal }))} initialPlaceId={initialPlace?.id ?? ""} initialDishId={initialDishId} initialMeal={isMeal(mealParam) ? mealParam : null} clockMeal={currentMealIST()} />
     </div>
   );
 }

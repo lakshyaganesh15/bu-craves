@@ -14,7 +14,7 @@ export default async function ProfilePage() {
   const supabase = await createClient();
   const { data } = await supabase
     .from("reviews")
-    .select("id, quality_rating, delivery_rating, comment, never_again, hidden, created_at, dishes(name, category), places(name, slug, type)")
+    .select("id, quality_rating, delivery_rating, comment, never_again, hidden, created_at, tags, meal, dishes(name, category), places(name, slug, type)")
     .eq("user_id", me.id)
     .order("created_at", { ascending: false })
     .limit(200);
@@ -26,7 +26,7 @@ export default async function ProfilePage() {
     return {
       id: r.id, dishName: d?.name ?? "Dish", category: d?.category ?? "Other", placeName: p?.name ?? "", placeSlug: p?.slug ?? "", isRestaurant: p?.type === "restaurant",
       quality: Number(r.quality_rating), delivery: toNum(r.delivery_rating), comment: r.comment, neverAgain: r.never_again,
-      createdAt: r.created_at, hidden: r.hidden,
+      createdAt: r.created_at, hidden: r.hidden, tags: (r.tags as string[] | null) ?? [], meal: r.meal,
     };
   });
 

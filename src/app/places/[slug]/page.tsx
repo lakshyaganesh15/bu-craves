@@ -2,7 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { config } from "@/lib/config";
 import { getCurrentUser } from "@/lib/session";
-import { getDishesForPlace, getPlaceBySlug, getRecentReviews } from "@/lib/queries";
+import { getDishesForPlace, getPlaceBySlug, getRecentReviews, getTagStats, getWeeklyMenu } from "@/lib/queries";
+import { currentMealIST, weekdayIST } from "@/lib/menu";
+import { isNegativeTag, tagLabel } from "@/lib/tags";
+import { MenuByDay } from "@/components/MenuByDay";
 import { lovedByStudents, fmtPrice, ratingState } from "@/lib/rating";
 import { PLACE_TYPE_LABEL } from "@/lib/types";
 import { timeAgo } from "@/lib/dates";
@@ -27,10 +30,24 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   if (!place || !place.active) notFound();
 
   const min = config.minReviewsForRating;
-  const [dishes, reviews, me] = await Promise.all([getDishesForPlace(place.id), getRecentReviews(place.id, 10), getCurrentUser()]);
+  const [dishes, reviews, me, menu, tagStats] = await Promise.all([
+    getDishesForPlace(place.id), getRecentReviews(place.id, 10), getCurrentUser(),
+    place.type === "restaurant" ? Promise.resolve([]) : getWeeklyMenu(place.id), getTagStats(place.id),
+  ]);
   const isRestaurant = place.type === "restaurant";
   const dishById = new Map(dishes.map((d) => [d.id, d]));
   const [ga, gb] = placeGradient(place.name, place.type);
+
+  // Tag summaries (anonymous, from the database): top issues / praise for the place, top tags per dish.
+  const placeTags = new Map<string, number>();
+  const dishTags = new Map<string, { tag: string; uses: number }[]>();
+  for (const t of tagStats) {
+    placeTags.set(t.tag, (placeTags.get(t.tag) ?? 0) + t.uses);
+    dishTags.set(t.dishId, [...(dishTags.get(t.dishId) ?? []), { tag: t.tag, uses: t.uses }]);
+  }
+  const ranked2 = [...placeTags.entries()].sort((a, b) => b[1] - a[1]);
+  const topIssues = ranked2.filter(([t]) => isNegativeTag(t)).slice(0, 6);
+  const topPraise = ranked2.filter(([t]) => !isNegativeTag(t)).slice(0, 4);
 
   const ranked = dishes.filter((d) => ratingState(d.stats.review_count, min) === "ok" && d.stats.avg_quality != null);
   const byQ = [...ranked].sort((a, b) => b.stats.avg_quality! - a.stats.avg_quality! || b.stats.review_count - a.stats.review_count);
@@ -102,6 +119,36 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         )}
       </section>
 
+      {(topIssues.length > 0 || topPraise.length > 0) && (
+        <section className="card reveal p-5" aria-labelledby="tags-h">
+          <p className="kicker">From student tags</p>
+          <h2 id="tags-h" className="h-section mt-1">What students keep mentioning</h2>
+          {topIssues.length > 0 && (
+            <div className="mt-3"><p className="text-xs font-bold uppercase tracking-wider text-red-700">Most reported issues</p>
+              <ul className="mt-2 flex flex-wrap gap-2">{topIssues.map(([t, n]) => <li key={t} className="rounded-full bg-red-50 px-3 py-1 text-sm font-bold text-red-700 ring-1 ring-red-100">{tagLabel(t)} <span className="opacity-60">×{n}</span></li>)}</ul></div>
+          )}
+          {topPraise.length > 0 && (
+            <div className="mt-3"><p className="text-xs font-bold uppercase tracking-wider text-leaf">Most praised</p>
+              <ul className="mt-2 flex flex-wrap gap-2">{topPraise.map(([t, n]) => <li key={t} className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-leaf ring-1 ring-emerald-100">{tagLabel(t)} <span className="opacity-60">×{n}</span></li>)}</ul></div>
+          )}
+        </section>
+      )}
+
+      {!isRestaurant && (
+        <section aria-labelledby="menu-h">
+          <div className="mb-4"><p className="kicker">Menu</p><h2 id="menu-h" className="h-section mt-1">Menu by day</h2></div>
+          {menu.length > 0 ? (
+            <MenuByDay placeSlug={place.slug} today={weekdayIST()} clockMeal={currentMealIST()}
+              items={menu.map((m) => ({ id: m.dishId, name: m.dish.name, category: m.dish.category, foodPref: m.dish.food_pref, price: m.dish.price_inr, weekday: m.weekday, meal: m.meal }))} />
+          ) : (
+            <div className="card p-6 text-center text-ink/60">
+              <p className="font-display text-lg font-bold text-ink">Menu not published yet</p>
+              <p className="mt-1 text-sm">{me?.role === "admin" ? <>Add it in the <Link href="/admin" className="font-bold text-brand underline">admin page</Link>.</> : "Check back soon."}</p>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Dishes */}
       <section aria-labelledby="dishes">
         <div className="mb-4"><p className="kicker">Menu</p><h2 id="dishes" className="h-section mt-1">Dishes</h2></div>
@@ -117,6 +164,13 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
                     <p className="mt-1 text-sm font-bold">{fmtPrice(d.price_inr)}</p>
                   </div>
                 </div>
+                {(dishTags.get(d.id)?.length ?? 0) > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {[...(dishTags.get(d.id) ?? [])].sort((a, b) => b.uses - a.uses).slice(0, 3).map((t) => (
+                      <span key={t.tag} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t.tag) ? "bg-red-50 text-red-700" : "bg-emerald-50 text-leaf"}`}>{tagLabel(t.tag)} ×{t.uses}</span>
+                    ))}
+                  </div>
+                )}
                 <div className="mt-3 flex items-center gap-2 rounded-2xl bg-cream/80 p-3 ring-1 ring-line/70">
                   <ScoreRing value={d.stats.avg_quality} count={d.stats.review_count} min={min} size={52} label="Food" />
                   {isRestaurant && <ScoreRing value={d.stats.avg_delivery} count={d.stats.delivery_count ?? 0} min={min} size={52} label="Delivery" />}
@@ -154,6 +208,11 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
                       <span className="ml-auto text-xs text-ink/40">{timeAgo(r.created_at)}</span>
                     </div>
                     {/* React escapes the text: comments are rendered as plain text, never as HTML. */}
+                    {(r.tags?.length ?? 0) > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {r.tags.map((t) => <span key={t} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t) ? "bg-red-50 text-red-700" : "bg-emerald-50 text-leaf"}`}>{tagLabel(t)}</span>)}
+                      </div>
+                    )}
                     {r.comment && <p className="mt-2 whitespace-pre-line break-words leading-relaxed text-ink/80">{r.comment}</p>}
                     <div className="mt-1 flex items-center justify-between">
                       <span className="text-xs text-ink/40">{r.is_mine ? "Your review" : "A Bennett student"}</span>

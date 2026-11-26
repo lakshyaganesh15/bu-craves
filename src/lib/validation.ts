@@ -1,4 +1,6 @@
 import { isFoodPref, isPlaceType, type FoodPref, type PlaceType } from "./types";
+import { cleanTags } from "./tags";
+import { isMeal, type Meal } from "./menu";
 
 export const COMMENT_MAX = 200;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -33,6 +35,8 @@ export interface ReviewInput {
   delivery: number | null;
   comment: string | null;
   neverAgain: boolean;
+  tags: string[];
+  meal: Meal | null;
 }
 
 const rating = (v: unknown): number | null => {
@@ -61,7 +65,14 @@ export function validateReview(
     comment = c || null;
   }
   const neverAgain = placeType !== "restaurant" && raw.neverAgain === true;
-  return { value: { placeId: raw.placeId, dishId: raw.dishId, quality, delivery, comment, neverAgain } };
+  const tags = cleanTags(raw.tags, placeType);
+  if (!tags) return { error: "Please choose up to 5 valid tags." };
+  let meal: Meal | null = null;
+  if (placeType !== "restaurant" && raw.meal != null && raw.meal !== "") {
+    if (!isMeal(raw.meal)) return { error: "Please choose a valid meal." };
+    meal = raw.meal;
+  }
+  return { value: { placeId: raw.placeId, dishId: raw.dishId, quality, delivery, comment, neverAgain, tags, meal } };
 }
 
 export function validatePlaceInput(raw: Record<string, unknown>) {

@@ -26,6 +26,8 @@ Food is a daily pain point on campus. Complaints about the mess live in WhatsApp
 - Home: big search, 3 category cards, **Students' Voice** strip (shows real student comments once they exist), **Top Rated This Week**, hero with a slowly crossfading arch window (respects reduced motion).
 - **Explore / Dish comparison** with animated score rings (food and delivery side by side), "top pick" ribbons, instant sort (best quality, best delivery, lowest price, most reviewed) and filters (category, veg/non-veg/egg, place type).
 - Place pages: ratings, review count, dishes, best / lowest rated dishes, most "Never Again" dishes, recent reviews with **Report**, **Rate** and **Generate AI Report**.
+- **Weekly menu by day and meal** (breakfast, lunch, snacks, dinner) for the mess and food points, edited by admins; "On the menu today" on Home; a day switcher on place pages; ratings remember which meal they are about.
+- **Quick problem tags** ("Too spicy", "Served cold", "Cheap quality", "Artificial taste", …; delivery tags for restaurants) next to stars and comment. Tag counts are shown on place pages and fed to the AI report, so managers see exactly what was wrong with which dish and at which meal.
 - Quick rating screen; same-day second rating edits instead of duplicating (unique per user + dish + India calendar day, enforced in the DB).
 - Profile: my reviews (edit / delete), logout. Admin: add/edit places & dishes (with prices), moderate reported reviews (Remove / Dismiss).
 - Honest ratings: "Not Yet Rated" (never 0 stars), review counts, "Limited Reviews" below the minimum (default 3) and excluded from Top Rated, "Loved by students" badge, no invented data. Seed data has **no fake reviews**.
@@ -100,7 +102,7 @@ Push to GitHub → import in Vercel → add the env vars → deploy. Details in 
 
 ## Test cases
 
-Run the automated suite with `npm test` (38 tests) and the build with `npm run build`.
+Run the automated suite with `npm test` (48 tests) and the build with `npm run build`.
 
 | # | Case | How it is checked |
 | --- | --- | --- |
@@ -130,7 +132,7 @@ Manual smoke-test checklist (with a real Supabase project): [docs/SETUP.md §8](
 
 ## Future improvements (Phase 2+)
 
-Ask-Food-AI recommendations · daily mess menu by date · richer admin analytics · downloadable report · PWA / installable app · shared rate-limit store · reviewer reputation signals.
+Ask-Food-AI recommendations · manager logins and dashboards · bill + QR sales tracker · richer admin analytics · downloadable report · PWA / installable app · shared rate-limit store · reviewer reputation signals.
 
 ## AI tools, APIs and external resources used
 

@@ -5,11 +5,13 @@ import { deleteMyReview, updateMyReview } from "@/actions/reviews";
 import { ReviewFields, type ReviewDraft } from "./ReviewFields";
 import { Stars } from "./Stars";
 import { NeverAgainBadge } from "./RatingLine";
+import { tagLabel, isNegativeTag } from "@/lib/tags";
+import { MEAL_LABEL, isMeal } from "@/lib/menu";
 import { DishArt } from "./art/DishArt";
 
 export interface MyReview {
   id: string; dishName: string; placeName: string; placeSlug: string; isRestaurant: boolean;
-  quality: number; delivery: number | null; comment: string | null; neverAgain: boolean; createdAt: string; hidden: boolean; category: string;
+  quality: number; delivery: number | null; comment: string | null; neverAgain: boolean; createdAt: string; hidden: boolean; category: string; tags: string[]; meal: string | null;
 }
 
 export function MyReviews({ reviews }: { reviews: MyReview[] }) {
@@ -29,7 +31,7 @@ export function MyReviews({ reviews }: { reviews: MyReview[] }) {
 function Row({ r }: { r: MyReview }) {
   const [editing, setEditing] = useState(false);
   const [confirmDel, setConfirmDel] = useState(false);
-  const [draft, setDraft] = useState<ReviewDraft>({ quality: r.quality, delivery: r.delivery ?? 0, comment: r.comment ?? "", neverAgain: r.neverAgain });
+  const [draft, setDraft] = useState<ReviewDraft>({ quality: r.quality, delivery: r.delivery ?? 0, comment: r.comment ?? "", neverAgain: r.neverAgain, tags: r.tags });
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
 
@@ -40,7 +42,7 @@ function Row({ r }: { r: MyReview }) {
     start(async () => {
       const res = await updateMyReview({
         reviewId: r.id, quality: draft.quality, delivery: r.isRestaurant ? draft.delivery : null, comment: draft.comment,
-        neverAgain: !r.isRestaurant && draft.neverAgain,
+        neverAgain: !r.isRestaurant && draft.neverAgain, tags: draft.tags,
       });
       if (res.ok) setEditing(false); else setError(res.error ?? "Could not save.");
     });
@@ -78,6 +80,14 @@ function Row({ r }: { r: MyReview }) {
             {r.delivery != null && <span className="text-xs text-ink/55">Delivery {r.delivery}/5</span>}
             {r.neverAgain && <NeverAgainBadge />}
           </div>
+          {r.meal && isMeal(r.meal) && <span className="rounded-full bg-sand px-2 py-0.5 text-[11px] font-bold text-ink/60">{MEAL_LABEL[r.meal]}</span>}
+          {r.tags.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {r.tags.map((t) => (
+                <span key={t} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t) ? "bg-red-50 text-red-700" : "bg-emerald-50 text-leaf"}`}>{tagLabel(t)}</span>
+              ))}
+            </div>
+          )}
           {r.comment && <p className="mt-2 whitespace-pre-line break-words text-ink/80">{r.comment}</p>}
           {error && <p role="alert" className="mt-2 text-sm font-medium text-red-700">{error}</p>}
           {!r.hidden && (

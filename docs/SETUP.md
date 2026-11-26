@@ -21,6 +21,8 @@ Everything below uses free tiers. Allow about 15 minutes.
 > **Allowed email domain in the database.** `schema.sql` stores the domain in the one-row table `app_settings` (default `bennett.edu.in`). A trigger on `auth.users` rejects any other domain, so even someone calling Supabase's API directly cannot register with another address. If you ever change the domain, change it in both places:
 > `update public.app_settings set value = 'yourdomain.edu' where key = 'allowed_email_domain';` and `ALLOWED_EMAIL_DOMAIN` in your env.
 
+> **Updating an existing project after a new version?** Open `supabase/schema.sql` again, paste it into a new SQL query and run it. It is safe to re-run: it only adds what is new (for example the weekly menu table and the meal/tags columns on reviews) and never deletes data.
+
 ## 3. Turn off email confirmation (easy demo sign-ups)
 
 By default Supabase emails a confirmation link, and the free tier only sends a few emails per hour. For a hackathon demo, turn it off:

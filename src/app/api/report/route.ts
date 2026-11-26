@@ -9,6 +9,7 @@ import { buildUserPrompt, callGemini, GeminiError } from "@/lib/ai/gemini";
 import { validateAiReport, ReportValidationError, type AiReport } from "@/lib/ai/report";
 import type { ReportStats } from "@/lib/ai/stats";
 import type { PlaceType } from "@/lib/types";
+import { tagLabel } from "@/lib/tags";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -84,7 +85,7 @@ export async function POST(request: NextRequest) {
     const prompt = buildUserPrompt(
       place.name, place.type as PlaceType, stats,
       reviews.map((r) => ({
-        dish: r.dish_name, qualityRating: r.quality_rating, deliveryRating: r.delivery_rating,
+        dish: r.dish_name, meal: r.meal ?? null, tags: (r.tags ?? []).map((t) => tagLabel(t)), qualityRating: r.quality_rating, deliveryRating: r.delivery_rating,
         neverAgain: r.never_again, comment: r.comment,
       })),
     );

@@ -16,7 +16,8 @@ export interface ActionResult {
 function friendly(message: string): string {
   if (/duplicate|unique/i.test(message)) return "You already rated this dish today. Reload to edit your review.";
   if (/belong/i.test(message)) return "That dish does not belong to the selected place.";
-  if (/delivery/i.test(message)) return "Please check the delivery rating.";
+  if (/delivery/i.test(message)) return "Please check the delivery rating and tags.";
+  if (/meal|tags_valid/i.test(message)) return "Please check the meal and tags.";
   if (/no longer open/i.test(message)) return "This item is no longer open for rating.";
   if (/removed/i.test(message)) return "This review was removed and can't be edited.";
   if (/row-level security|permission/i.test(message)) return "You don't have permission to do that.";
@@ -50,6 +51,8 @@ export async function submitReview(raw: Record<string, unknown>): Promise<Action
     delivery_rating: v.delivery,
     comment: v.comment,
     never_again: v.neverAgain,
+    tags: v.tags,
+    meal: v.meal,
   };
 
   let mode: "created" | "updated" = existing ? "updated" : "created";
@@ -79,16 +82,16 @@ export async function updateMyReview(raw: Record<string, unknown>): Promise<Acti
   if (!isUuid(raw.reviewId)) return { ok: false, error: "Review not found." };
 
   const { data: review } = await supabase
-    .from("reviews").select("id, place_id, dish_id, places!inner(type)").eq("id", raw.reviewId).eq("user_id", auth.user.id).maybeSingle();
+    .from("reviews").select("id, place_id, dish_id, meal, places!inner(type)").eq("id", raw.reviewId).eq("user_id", auth.user.id).maybeSingle();
   const place = review && (Array.isArray(review.places) ? review.places[0] : review.places);
   if (!review || !place) return { ok: false, error: "Review not found." };
 
-  const checked = validateReview({ ...raw, placeId: review.place_id, dishId: review.dish_id }, place.type as PlaceType);
+  const checked = validateReview({ ...raw, placeId: review.place_id, dishId: review.dish_id, meal: raw.meal === undefined ? review.meal : raw.meal }, place.type as PlaceType);
   if ("error" in checked) return { ok: false, error: checked.error };
   const v = checked.value;
   const { data, error } = await supabase
     .from("reviews")
-    .update({ quality_rating: v.quality, delivery_rating: v.delivery, comment: v.comment, never_again: v.neverAgain })
+    .update({ quality_rating: v.quality, delivery_rating: v.delivery, comment: v.comment, never_again: v.neverAgain, tags: v.tags, meal: v.meal })
     .eq("id", review.id).eq("user_id", auth.user.id).select("id");
   if (error) return { ok: false, error: friendly(error.message) };
   if (!data?.length) return { ok: false, error: "You can only edit your own reviews." };

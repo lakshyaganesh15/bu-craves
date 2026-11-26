@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { config } from "@/lib/config";
-import { getLatestComments, getPlaces, getTopRatedThisWeek } from "@/lib/queries";
+import { getLatestComments, getPlaces, getTodayMenuCards, getTopRatedThisWeek } from "@/lib/queries";
+import { MEAL_LABEL, currentMealIST, weekdayIST } from "@/lib/menu";
+import { PlaceArt } from "@/components/art/PlaceArt";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { ScoreRing } from "@/components/ScoreRing";
 import { LovedBadge } from "@/components/RatingLine";
@@ -20,7 +22,7 @@ const QUICK = ["Biryani", "Thali", "Dosa", "Rolls", "Noodles", "Dal"];
 
 export default async function Home() {
   const min = config.minReviewsForRating;
-  const [places, top, latest] = await Promise.all([getPlaces(), getTopRatedThisWeek(min, 8), getLatestComments(4)]);
+  const [places, top, latest, menuCards] = await Promise.all([getPlaces(), getTopRatedThisWeek(min, 8), getLatestComments(4), getTodayMenuCards(weekdayIST(), currentMealIST(), 4)]);
   const totalReviews = places.reduce((n, p) => n + p.stats.review_count, 0);
   const countBy = (t: PlaceType) => places.filter((p) => p.type === t).length;
 
@@ -94,6 +96,29 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {/* ───────── Today's menu ───────── */}
+      {menuCards.length > 0 && (
+        <section aria-labelledby="today">
+          <div className="mb-5"><p className="kicker">Right now</p><h2 id="today" className="h-section mt-1">On the menu today</h2></div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {menuCards.map((c, i) => (
+              <div key={c.place.id} style={{ ["--i" as string]: i }} className="reveal card p-4">
+                <div className="flex items-center gap-3">
+                  <PlaceArt name={c.place.name} type={c.place.type} className="h-12 w-12 rounded-2xl" />
+                  <div className="min-w-0 flex-1"><p className="truncate font-display text-lg font-bold leading-tight">{c.place.name}</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand">{MEAL_LABEL[c.meal]}</p></div>
+                  <Link href={`/rate?place=${c.place.slug}&meal=${c.meal}`} className="btn btn-primary !min-h-10 !px-4 text-sm">Rate</Link>
+                </div>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {c.dishes.map((d) => <li key={d.id} className="flex items-center gap-1.5 rounded-full bg-cream py-1 pl-1 pr-3 text-sm font-semibold ring-1 ring-line"><DishArt category={d.category} name={d.name} className="h-7 w-7" rounded="rounded-full" />{d.name}</li>)}
+                </ul>
+                <Link href={`/places/${c.place.slug}#menu-h`} className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand">Full week menu <IconArrow size={15} /></Link>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ───────── Top rated ───────── */}
       <section aria-labelledby="top">

@@ -7,31 +7,48 @@ import { FoodPrefMark } from "./RatingLine";
 import { DishArt } from "./art/DishArt";
 import { IconCheck } from "./art/icons";
 import { PLACE_TYPE_PLURAL, type FoodPref, type PlaceType } from "@/lib/types";
+import { MEALS, MEAL_LABEL, isMeal, type Meal } from "@/lib/menu";
 
 export interface RatePlace { id: string; slug: string; name: string; type: PlaceType }
 export interface RateDish { id: string; placeId: string; name: string; category: string; foodPref: FoodPref }
-export interface TodayReview { dishId: string; quality: number; delivery: number | null; comment: string | null; neverAgain: boolean }
+export interface TodayReview { dishId: string; quality: number; delivery: number | null; comment: string | null; neverAgain: boolean; tags: string[]; meal: string | null }
+export interface MenuToday { dishId: string; meal: Meal }
 
 const CONFETTI = ["#E85D32", "#F5B942", "#228B57", "#F08A4B", "#242424", "#F5B942", "#E85D32", "#228B57"];
 
-export function RateForm({ places, dishes, today, initialPlaceId, initialDishId }: {
-  places: RatePlace[]; dishes: RateDish[]; today: TodayReview[]; initialPlaceId: string; initialDishId: string;
+export function RateForm({ places, dishes, today, menuToday, initialPlaceId, initialDishId, initialMeal, clockMeal }: {
+  places: RatePlace[]; dishes: RateDish[]; today: TodayReview[]; menuToday: MenuToday[]; initialPlaceId: string; initialDishId: string; initialMeal: Meal | null; clockMeal: Meal;
 }) {
   const todayMap = useMemo(() => new Map(today.map((t) => [t.dishId, t])), [today]);
   const draftFor = (dishId: string): ReviewDraft => {
     const t = todayMap.get(dishId);
-    return t ? { quality: t.quality, delivery: t.delivery ?? 0, comment: t.comment ?? "", neverAgain: t.neverAgain } : EMPTY_DRAFT;
+    return t ? { quality: t.quality, delivery: t.delivery ?? 0, comment: t.comment ?? "", neverAgain: t.neverAgain, tags: t.tags } : EMPTY_DRAFT;
   };
 
   const [placeId, setPlaceId] = useState(initialPlaceId);
   const [dishId, setDishId] = useState(initialDishId);
   const [draft, setDraft] = useState<ReviewDraft>(() => draftFor(initialDishId));
+  const menuByDish = useMemo(() => {
+    const m = new Map<string, Meal[]>();
+    menuToday.forEach((x) => m.set(x.dishId, [...(m.get(x.dishId) ?? []), x.meal]));
+    return m;
+  }, [menuToday]);
+  const mealFor = (dishId: string, fallback: Meal): Meal => {
+    const t = todayMap.get(dishId);
+    if (t?.meal && isMeal(t.meal)) return t.meal;
+    const onMenu = menuByDish.get(dishId);
+    if (onMenu?.length) return onMenu.includes(fallback) ? fallback : onMenu[0];
+    return fallback;
+  };
+  const [meal, setMeal] = useState<Meal>(() => (initialMeal ?? (initialDishId ? mealFor(initialDishId, clockMeal) : clockMeal)));
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ mode: "created" | "updated"; slug: string } | null>(null);
   const [pending, start] = useTransition();
 
   const place = places.find((p) => p.id === placeId);
-  const placeDishes = dishes.filter((d) => d.placeId === placeId);
+  const placeDishes = dishes
+    .filter((d) => d.placeId === placeId)
+    .sort((a, b) => Number(menuByDish.has(b.id)) - Number(menuByDish.has(a.id)) || a.name.localeCompare(b.name));
   const isRestaurant = place?.type === "restaurant";
   const existing = dishId ? todayMap.get(dishId) : undefined;
   const step = !place ? 1 : !dishId ? 2 : 3;
@@ -42,7 +59,7 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
     const first = ds.length === 1 ? ds[0].id : "";
     setDishId(first); setDraft(draftFor(first));
   }
-  function pickDish(id: string) { setDishId(id); setDraft(draftFor(id)); setError(""); }
+  function pickDish(id: string) { setDishId(id); setDraft(draftFor(id)); setMeal((m) => mealFor(id, m)); setError(""); }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -54,6 +71,7 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
       const res = await submitReview({
         placeId, dishId, quality: draft.quality, delivery: isRestaurant ? draft.delivery : null,
         comment: draft.comment, neverAgain: !isRestaurant && draft.neverAgain,
+        tags: draft.tags, meal: isRestaurant ? null : meal,
       });
       if (res.ok) setDone({ mode: res.mode ?? "created", slug: res.placeSlug ?? place.slug });
       else setError(res.error ?? "Something went wrong.");
@@ -118,7 +136,8 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
                     <DishArt category={d.category} name={d.name} className="h-16 w-full" rounded="rounded-xl" />
                     <span className="flex items-center gap-1.5 text-sm font-bold leading-tight"><FoodPrefMark pref={d.foodPref} />{d.name}</span>
                     {on && <span className="star-pop absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white shadow"><IconCheck size={13} /></span>}
-                    {todayMap.has(d.id) && <span className="text-[10px] font-bold text-amber-700">rated today</span>}
+                    {todayMap.has(d.id) ? <span className="text-[10px] font-bold text-amber-700">rated today</span>
+                      : menuByDish.has(d.id) && <span className="text-[10px] font-bold text-leaf">On today&apos;s menu</span>}
                   </button>
                 );
               })}
@@ -133,6 +152,17 @@ export function RateForm({ places, dishes, today, initialPlaceId, initialDishId 
             <p className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-800 ring-1 ring-amber-200" role="status">
               You already rated this dish today — saving will <strong>update</strong> your review.
             </p>
+          )}
+          {!isRestaurant && (
+            <div>
+              <p className="mb-2 text-sm font-extrabold">Which meal?</p>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Meal">
+                {MEALS.map((m) => (
+                  <button type="button" key={m.key} role="radio" aria-checked={meal === m.key} aria-pressed={meal === m.key} className="chip" onClick={() => setMeal(m.key)}>{m.label}</button>
+                ))}
+              </div>
+              <p className="mt-1.5 text-xs text-ink/45">Shown to the kitchen as {MEAL_LABEL[meal].toLowerCase()} feedback.</p>
+            </div>
           )}
           <ReviewFields draft={draft} onChange={setDraft} isRestaurant={!!isRestaurant} />
         </>

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/session";
 import { isUuid, slugify, validateDishInput, validatePlaceInput } from "@/lib/validation";
+import { isMeal } from "@/lib/menu";
 
 export interface AdminResult {
   ok: boolean;
@@ -88,4 +89,33 @@ export async function dismissReport(reportId: string): Promise<AdminResult> {
   if (error) return { ok: false, error: dbError(error.message) };
   revalidatePath("/admin");
   return { ok: true, message: "Report dismissed." };
+}
+
+// ───────────── Weekly menu ─────────────
+
+export async function addMenuItem(raw: { placeId: unknown; dishId: unknown; weekday: unknown; meal: unknown }): Promise<AdminResult> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
+  const weekday = Number(raw.weekday);
+  if (!isUuid(raw.placeId) || !isUuid(raw.dishId) || !Number.isInteger(weekday) || weekday < 1 || weekday > 7 || !isMeal(raw.meal)) {
+    return { ok: false, error: "Invalid menu entry." };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.from("menu_items").insert({ place_id: raw.placeId, dish_id: raw.dishId, weekday, meal: raw.meal });
+  if (error) {
+    if (/duplicate|unique/i.test(error.message)) return { ok: false, error: "That dish is already in this meal." };
+    if (/belong/i.test(error.message)) return { ok: false, error: "That dish belongs to another place." };
+    return { ok: false, error: "Could not add to the menu." };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function removeMenuItem(id: string): Promise<AdminResult> {
+  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
+  if (!isUuid(id)) return { ok: false, error: "Invalid menu entry." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("menu_items").delete().eq("id", id);
+  if (error) return { ok: false, error: "Could not remove." };
+  revalidatePath("/", "layout");
+  return { ok: true };
 }

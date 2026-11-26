@@ -179,6 +179,17 @@ create table if not exists public.reviews (
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
 );
+-- Which meal this review is about (mess / food points) and quick problem tags.
+alter table public.reviews add column if not exists meal text;
+alter table public.reviews add column if not exists tags text[] not null default '{}';
+alter table public.reviews drop constraint if exists reviews_meal_valid;
+alter table public.reviews add constraint reviews_meal_valid
+  check (meal is null or meal in ('breakfast', 'lunch', 'snacks', 'dinner'));
+-- Keep this list in sync with src/lib/tags.ts (a test checks it).
+alter table public.reviews drop constraint if exists reviews_tags_valid;
+alter table public.reviews add constraint reviews_tags_valid
+  check (cardinality(tags) <= 5 and tags <@ array['too_spicy', 'too_oily', 'too_salty', 'too_sweet', 'bland', 'undercooked', 'overcooked', 'cold', 'stale', 'small_portion', 'poor_quality', 'artificial_taste', 'unhygienic', 'tasty', 'fresh', 'good_portion', 'great_value', 'well_cooked', 'late_delivery', 'cold_on_arrival', 'bad_packaging', 'wrong_or_missing_item', 'fast_delivery', 'well_packed']::text[]);
+
 -- One review per user per dish per calendar day (India time).
 create unique index if not exists reviews_one_per_day
   on public.reviews (user_id, dish_id, review_date);
@@ -241,11 +252,20 @@ begin
     if new.never_again then
       raise exception '"Never again" is only for mess and food point dishes';
     end if;
+    if new.meal is not null then
+      raise exception 'Meal is only for mess and food point dishes';
+    end if;
   else
     if new.delivery_rating is not null then
       raise exception 'Delivery rating is only for restaurants';
     end if;
+    if new.tags && array['late_delivery', 'cold_on_arrival', 'bad_packaging', 'wrong_or_missing_item', 'fast_delivery', 'well_packed']::text[] then
+      raise exception 'Delivery tags are only for restaurants';
+    end if;
   end if;
+
+  -- tidy tags: unique, sorted
+  new.tags := coalesce((select array_agg(distinct t order by t) from unnest(new.tags) t), '{}');
 
   new.comment := nullif(btrim(new.comment), '');
   return new;
@@ -337,7 +357,7 @@ create policy "reports: admin update" on public.review_reports
 create or replace view public.public_reviews as
 select r.id, r.place_id, r.dish_id, r.quality_rating, r.delivery_rating,
        r.comment, r.never_again, r.review_date, r.created_at, r.updated_at,
-       (r.user_id = auth.uid()) as is_mine
+       (r.user_id = auth.uid()) as is_mine, r.meal, r.tags
   from public.reviews r
  where not r.hidden;
 
@@ -377,12 +397,64 @@ select d.id as dish_id, d.place_id,
 grant select on public.public_reviews, public.dish_stats, public.place_stats, public.weekly_dish_stats
   to anon, authenticated;
 
+-- How many times each tag was used per dish (anonymous, aggregated).
+create or replace view public.dish_tag_stats as
+select r.dish_id, r.place_id, t.tag, count(*)::int as uses
+  from public.reviews r
+ cross join lateral unnest(r.tags) as t(tag)
+ where not r.hidden
+ group by r.dish_id, r.place_id, t.tag;
+
+grant select on public.dish_tag_stats to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- Weekly menu (repeats every week). weekday: 1 = Monday ... 7 = Sunday.
+-- ---------------------------------------------------------------------
+create table if not exists public.menu_items (
+  id         uuid primary key default gen_random_uuid(),
+  place_id   uuid not null references public.places (id) on delete cascade,
+  dish_id    uuid not null references public.dishes (id) on delete cascade,
+  weekday    smallint not null check (weekday between 1 and 7),
+  meal       text not null check (meal in ('breakfast', 'lunch', 'snacks', 'dinner')),
+  created_at timestamptz not null default now(),
+  unique (dish_id, weekday, meal)
+);
+create index if not exists menu_items_place_idx on public.menu_items (place_id, weekday);
+
+create or replace function public.guard_menu_item()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  d_place uuid;
+begin
+  select place_id into d_place from public.dishes where id = new.dish_id;
+  if d_place is null or d_place <> new.place_id then
+    raise exception 'Dish does not belong to the selected place';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists guard_menu_item on public.menu_items;
+create trigger guard_menu_item
+  before insert or update on public.menu_items
+  for each row execute function public.guard_menu_item();
+
+alter table public.menu_items enable row level security;
+
+drop policy if exists "menu: public read" on public.menu_items;
+create policy "menu: public read" on public.menu_items for select using (true);
+drop policy if exists "menu: admin write" on public.menu_items;
+create policy "menu: admin write" on public.menu_items
+  for all using (public.is_admin()) with check (public.is_admin());
+
 -- Reviews for the AI report: returned WITHOUT user ids, and any word of the author's
 -- own name is masked as [name] inside the comment before it ever leaves the database.
+drop function if exists public.place_reviews_for_ai(uuid, timestamptz);
 create or replace function public.place_reviews_for_ai(p_place uuid, p_since timestamptz)
 returns table (
   dish_id uuid, dish_name text, quality_rating smallint, delivery_rating smallint,
-  never_again boolean, comment text, created_at timestamptz
+  never_again boolean, comment text, created_at timestamptz, meal text, tags text[]
 )
 language sql stable security definer set search_path = public as $$
   select r.dish_id, d.name, r.quality_rating, r.delivery_rating, r.never_again,
@@ -396,7 +468,7 @@ language sql stable security definer set search_path = public as $$
              ), '|'), ''), '$^') || ')\M',
              '[name]', 'gi')
          end,
-         r.created_at
+         r.created_at, r.meal, r.tags
     from public.reviews r
     join public.profiles p on p.id = r.user_id
     join public.dishes d on d.id = r.dish_id
@@ -418,3 +490,5 @@ grant insert, update, delete on public.places, public.dishes to authenticated;
 grant select, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.reviews to authenticated;
 grant select, insert, update on public.review_reports to authenticated;
+grant select on public.menu_items to anon, authenticated;
+grant insert, update, delete on public.menu_items to authenticated;
