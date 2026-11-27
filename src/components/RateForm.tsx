@@ -77,7 +77,7 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
     const first = ds.length === 1 ? ds[0].id : "";
     setDishId(first); setDraft(draftFor(first));
   }
-  function pickDish(id: string) { setDishId(id); setDraft(draftFor(id)); setMeal((m) => mealFor(id, m)); setError(""); }
+  function pickDish(id: string, forMeal?: Meal) { setDishId(id); setDraft(draftFor(id)); setMeal((m) => forMeal ?? mealFor(id, m)); setError(""); }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -151,6 +151,40 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
               </div>
             )}
             {matching.length === 0 && <p className="text-sm text-ink/55">No dish matches “{dishQuery}”.</p>}
+            {dated ? (
+              <div className="space-y-6" aria-label="Today's menu by meal">
+                {MEALS.map((m) => {
+                  const inMeal = placeDishes.filter((d) => menuByDish.get(d.id)?.includes(m.key) && (!dq || d.name.toLowerCase().includes(dq) || d.category.toLowerCase().includes(dq)));
+                  if (inMeal.length === 0) return null;
+                  const open = startedMeals.includes(m.key);
+                  return (
+                    <section key={m.key} aria-label={m.label}>
+                      <div className="mb-2 flex flex-wrap items-center gap-2 border-b border-line pb-2">
+                        <MealIcon meal={m.key} size={2} />
+                        <h3 className="font-display text-xl font-semibold">{m.label}</h3>
+                        <span className="tabular text-xs text-ink/45">{m.time}</span>
+                        <span className={`ml-auto rounded-full px-2.5 py-0.5 text-[11px] font-bold ${open ? "bg-olive-50 text-leaf" : "bg-sand text-ink/55"}`}>{open ? "Open for rating" : `Opens ${m.time.split(" – ")[0]} ${m.time.slice(-2)}`}</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label={`${m.label} dishes`}>
+                        {inMeal.map((d) => {
+                          const on = dishId === d.id && meal === m.key;
+                          return (
+                            <button type="button" key={`${m.key}-${d.id}`} role="radio" aria-checked={on} onClick={() => pickDish(d.id, m.key)}
+                              className={`group relative flex flex-col items-center gap-2 rounded-lg border-2 p-2.5 text-center transition ${on ? "border-brand bg-brand-50" : "border-line bg-white hover:border-ink/40"} ${open ? "" : "opacity-70"}`}>
+                              <DishThumb category={d.category} name={d.name} pref={d.foodPref} className="h-16 w-full" rounded="rounded-lg" />
+                              <span className="flex items-center gap-1.5 text-sm font-bold leading-tight"><FoodPrefMark pref={d.foodPref} />{d.name}</span>
+                              {on && <span className="star-pop absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white shadow"><IconCheck size={13} /></span>}
+                              {todayMap.has(d.id) && todayMap.get(d.id)?.meal === m.key ? <span className="text-[10px] font-bold text-amber-700">rated today</span> : <span className="text-[10px] font-semibold text-ink/40">{d.category}</span>}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            ) : (
+            <>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Dish">
               {listed.map((d) => {
                 const on = dishId === d.id;
@@ -170,6 +204,8 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
               <button type="button" className="btn btn-ghost mt-3 w-full" onClick={() => setShowAll(true)}>Show all {matching.length} dishes</button>
             )}
             </>
+            )}
+            </>
           )}
         </div>
       )}
@@ -181,7 +217,7 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
               You already rated this dish today — saving will <strong>update</strong> your review.
             </p>
           )}
-          {!isRestaurant && (
+          {!isRestaurant && !dated && (
             <div>
               <p className="mb-2 text-sm font-extrabold">Which meal?</p>
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Meal">
@@ -196,6 +232,7 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
                 : <p className="mt-1.5 text-xs text-ink/45">Shown to the kitchen as {MEAL_LABEL[meal].toLowerCase()} feedback.</p>}
             </div>
           )}
+          {dated && <p className={`text-sm font-semibold ${mealClosed ? "text-amber-700" : "text-ink/55"}`}>{mealClosed ? `${MEAL_LABEL[meal]} hasn\u2019t started yet. You can rate it once it starts, until the end of the day.` : `Rating ${MEAL_LABEL[meal].toLowerCase()}.`}</p>}
           <ReviewFields draft={draft} onChange={setDraft} isRestaurant={!!isRestaurant} />
         </>
       )}

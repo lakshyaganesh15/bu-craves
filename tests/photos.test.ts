@@ -32,6 +32,8 @@ describe("photo rules (checked by slot, independent of which photos are fetched 
     own("Garlic Naan", "29"); own("Chicken Curry (2 Pcs.) with Rice / Parantha / Naan", "115", "non_veg");
     own("Paneer Fried Rice", "49"); own("Paneer Paratha", "15"); own("Paneer Butter Masala", "26"); own("Kala Khatta", "96"); own("Roohafza", "97");
     own("Tadka Butter Milk", "103"); own("Lassi", "60"); own("Bottled Water", "98"); own("Strawberry Ice Tea", "105"); own("Ice Tea (Lemon / Peach)", "54");
+    expect(first("Gobhi Gajar Matar", "veg")).toBe("none"); expect(first("Mushroom Matar", "veg")).toBe("none"); expect(first("Aloo Lasooni", "veg")).toBe("none"); // no paneer, so no paneer photo
+    own("Paneer Do Pyaza", "26"); own("Matar Paneer", "26");
     own("Sweet Corn", "130"); own("Crispy Corn", "131"); own("Aloo Patties", "123"); own("Veg Seekh Kebab", "121"); own("Hot Chocolate", "55");
   });
 
