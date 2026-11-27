@@ -12,9 +12,9 @@ const M = manifest as Record<string, Entry>;
 
 /** Which photo slot (see docs/PHOTOS.md) stands in for which kind of dish. Missing slots fall back to the pixel illustration. */
 const SLOT_FOR_ART: Record<string, string[]> = {
-  biryani: ["04", "23"], sabzi: ["26"], dal: ["27"], roti: ["29"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["02", "21"],
+  biryani: ["04", "23"], sabzi: ["26"], dal: ["27", "17"], roti: ["29"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["02", "21"],
   pizza: ["01", "24"], drink: ["13", "35", "34", "36", "05"], dosa: ["07", "22"], roll: ["08", "20", "21"], noodles: ["09", "25"], snack: ["11", "16", "38"],
-  dessert: ["32", "33"], sandwich: ["12"], pasta: ["14"], rice: ["28", "17"], tandoori: ["31"], plate: [],
+  dessert: ["32", "33"], sandwich: ["12"], pasta: ["14"], rice: ["17", "28"], tandoori: ["31"], plate: [],
 };
 const ART_TILE: Record<string, string> = {
   burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink", dessert: "egg-gold",
@@ -25,6 +25,8 @@ const ART_TILE: Record<string, string> = {
 /** Best available image for a dish: a real photo when one is listed in the manifest, otherwise a pixel illustration. */
 /** Dish names that deserve their own photo before the generic category photo is used. */
 const NAME_SLOTS: [RegExp, string[]][] = [
+  [/cappuccino|latte|espresso|americano|hot coffee|filter coffee/i, ["05"]],
+  [/dal.*rice|rice.*dal|jeera rice/i, ["17"]],
   [/spring\s*roll|cigar/i, ["41"]],
   [/nachos/i, ["38"]],
   [/samosa|kachori/i, ["11"]],

@@ -10,6 +10,7 @@ for (const f of readdirSync("photos-source").filter((f) => /\.(jpe?g|png|webp|av
   const base = path.parse(f).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const m = /^(\d+)-(.+)$/.exec(base);
   if (!m) { console.log("skip (name must start with a slot number):", f); continue; }
+  if (Number(m[1]) >= 90) { console.log("skip (reference only, slot 90+):", f); continue; }
   const src = path.join("photos-source", f);
   // never enlarge: low-resolution sources keep their natural size (crop ratios stay 4:5 and 16:9)
   const { width: W0, height: H0 } = await sharp(src).rotate().metadata();

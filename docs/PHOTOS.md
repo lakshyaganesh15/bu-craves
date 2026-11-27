@@ -45,7 +45,12 @@ All photos are labelled "illustrative photo" in the app (alt text) unless marked
 
 | 41 | 41-spring-roll | Spring rolls (extra slot) | _to be filled in_ | no |
 | 38 | 38-nachos | Loaded nachos (contains meat) | _to be filled in_ | no |
-| 12 | 12-sandwich | Deli sandwich with ham (not suitable for veg items) | _to be filled in_ | no |
+| 12 | 12-veg-sandwich | Grilled veg sandwich (chutney, tomato, beetroot) | _to be filled in_ | no |
+| 05 | 05-coffee | Latte art coffee (cropped from the sandwich photo) | _to be filled in_ | no |
+| 17 | 17-dal-rice | Dal with jeera rice | _to be filled in_ | no |
+| 06 | 06-thali | North Indian thali with naan and papad | _to be filled in_ | no |
+| 19 | 19-mess-thali | Home-style thali (roti, sabzi, raita) | _to be filled in_ | no |
+| — | 90-deli-sandwich-ham | Deli sandwich with ham | not used (contains ham; kept for reference) | no |
 | 11 | 11-samosa | Samosas | _to be filled in_ | no |
 | 10 | 10-chai | Masala chai | _to be filled in_ | no |
 

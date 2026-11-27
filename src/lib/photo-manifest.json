@@ -29,6 +29,16 @@
   "portrait": "/photos/15-paratha-p.webp",
   "landscape": "/photos/15-paratha-l.webp"
  },
+ "17": {
+  "name": "dal-rice",
+  "portrait": "/photos/17-dal-rice-p.webp",
+  "landscape": "/photos/17-dal-rice-l.webp"
+ },
+ "19": {
+  "name": "mess-thali",
+  "portrait": "/photos/19-mess-thali-p.webp",
+  "landscape": "/photos/19-mess-thali-l.webp"
+ },
  "21": {
   "name": "paneer-wrap",
   "portrait": "/photos/21-paneer-wrap-p.webp",
@@ -109,11 +119,6 @@
   "portrait": "/photos/41-spring-roll-p.webp",
   "landscape": "/photos/41-spring-roll-l.webp"
  },
- "90": {
-  "name": "deli-sandwich-ham",
-  "portrait": "/photos/90-deli-sandwich-ham-p.webp",
-  "landscape": "/photos/90-deli-sandwich-ham-l.webp"
- },
  "01": {
   "name": "pizza",
   "portrait": "/photos/01-pizza-p.webp",
@@ -133,6 +138,16 @@
   "name": "biryani",
   "portrait": "/photos/04-biryani-p.webp",
   "landscape": "/photos/04-biryani-l.webp"
+ },
+ "05": {
+  "name": "coffee",
+  "portrait": "/photos/05-coffee-p.webp",
+  "landscape": "/photos/05-coffee-l.webp"
+ },
+ "06": {
+  "name": "thali",
+  "portrait": "/photos/06-thali-p.webp",
+  "landscape": "/photos/06-thali-l.webp"
  },
  "07": {
   "name": "masala-dosa",
