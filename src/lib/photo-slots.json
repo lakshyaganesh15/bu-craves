@@ -667,6 +667,174 @@
    "diet": "veg",
    "desc": "a cream roll / cream horn pastry dessert",
    "query": "cream roll pastry|cream horn"
+  },
+  "133": {
+   "name": "poha",
+   "diet": "veg",
+   "desc": "poha: flattened rice breakfast dish with peanuts, onions and curry leaves",
+   "query": "poha indian breakfast|kanda poha|poha dish"
+  },
+  "134": {
+   "name": "watermelon",
+   "diet": "veg",
+   "desc": "slices of fresh watermelon",
+   "query": "watermelon slices|sliced watermelon"
+  },
+  "135": {
+   "name": "banana",
+   "diet": "veg",
+   "desc": "a banana or bunch of bananas",
+   "query": "banana fruit|bananas bunch"
+  },
+  "136": {
+   "name": "mixed-fruit",
+   "diet": "veg",
+   "desc": "a plate or bowl of mixed cut fruit / fruit salad",
+   "query": "fruit salad bowl|mixed fruit plate|sliced fruit platter"
+  },
+  "137": {
+   "name": "cornflakes",
+   "diet": "veg",
+   "desc": "a bowl of cornflakes / breakfast cereal with milk",
+   "query": "cornflakes bowl|breakfast cereal bowl|corn flakes milk"
+  },
+  "138": {
+   "name": "daliya",
+   "diet": "veg",
+   "desc": "daliya / broken wheat porridge in a bowl",
+   "query": "daliya porridge|broken wheat porridge|dalia"
+  },
+  "139": {
+   "name": "milk",
+   "diet": "veg",
+   "desc": "a glass of milk",
+   "query": "glass of milk|milk glass"
+  },
+  "140": {
+   "name": "bread-jam",
+   "diet": "veg",
+   "desc": "bread slices or toast with jam",
+   "query": "bread and jam|toast with jam|bread jam butter"
+  },
+  "141": {
+   "name": "boiled-egg",
+   "diet": "any",
+   "desc": "boiled eggs, whole or halved",
+   "query": "boiled eggs|hard boiled egg|boiled egg halved"
+  },
+  "142": {
+   "name": "egg-bhurji",
+   "diet": "any",
+   "desc": "egg bhurji / Indian scrambled eggs with onions and spices",
+   "query": "egg bhurji|anda bhurji|indian scrambled eggs"
+  },
+  "143": {
+   "name": "roti",
+   "diet": "any",
+   "desc": "roti / chapati: round Indian flatbread, plain",
+   "query": "roti chapati|chapati flatbread|indian roti"
+  },
+  "144": {
+   "name": "jhalmuri",
+   "diet": "veg",
+   "desc": "jhalmuri: spicy puffed rice street snack from Kolkata",
+   "query": "jhalmuri|jhal muri|puffed rice snack"
+  },
+  "145": {
+   "name": "paani-poori",
+   "diet": "veg",
+   "desc": "pani puri / golgappa: crisp hollow puris with spiced water",
+   "query": "pani puri|golgappa|puchka"
+  },
+  "146": {
+   "name": "sprouts-chaat",
+   "diet": "veg",
+   "desc": "sprouts chaat / sprouts salad with onion, tomato and lemon",
+   "query": "sprouts chaat|sprouts salad|moong sprouts"
+  },
+  "147": {
+   "name": "laddoo",
+   "diet": "veg",
+   "desc": "besan laddoo: golden round Indian sweet balls",
+   "query": "besan ladoo|besan laddu|laddu sweet"
+  },
+  "148": {
+   "name": "kheer",
+   "diet": "veg",
+   "desc": "rice kheer: creamy rice pudding in a bowl",
+   "query": "rice kheer|kheer bowl|rice pudding indian"
+  },
+  "149": {
+   "name": "halwa",
+   "diet": "veg",
+   "desc": "halwa: suji (semolina) or pineapple halwa, an Indian pudding",
+   "query": "suji halwa|sooji halwa|semolina halwa"
+  },
+  "150": {
+   "name": "shahi-tukda",
+   "diet": "veg",
+   "desc": "shahi tukda: fried bread dessert in creamy rabri with nuts",
+   "query": "shahi tukda|shahi tukra"
+  },
+  "151": {
+   "name": "sarso-saag",
+   "diet": "veg",
+   "desc": "sarson ka saag: green mustard greens curry, Punjabi",
+   "query": "sarson ka saag|sarson da saag|sarso saag"
+  },
+  "152": {
+   "name": "aam-panna",
+   "diet": "veg",
+   "desc": "aam panna: green raw-mango summer drink in a glass",
+   "query": "aam panna|raw mango drink|aam panna glass"
+  },
+  "153": {
+   "name": "chole",
+   "diet": "veg",
+   "desc": "chole / chana masala: chickpea curry",
+   "query": "chole masala|chana masala|chickpea curry indian"
+  },
+  "154": {
+   "name": "rajma",
+   "diet": "veg",
+   "desc": "rajma: red kidney bean curry, usually with rice",
+   "query": "rajma chawal|rajma masala|rajma curry"
+  },
+  "155": {
+   "name": "kadhi-pakoda",
+   "diet": "veg",
+   "desc": "kadhi pakora: yellow yogurt curry with fritters",
+   "query": "kadhi pakora|kadhi pakoda|punjabi kadhi"
+  },
+  "156": {
+   "name": "aloo-sabzi",
+   "diet": "veg",
+   "desc": "aloo sabzi: a dry or gravy potato curry (jeera aloo, aloo tamatar)",
+   "query": "aloo sabzi|jeera aloo|aloo curry|dum aloo"
+  },
+  "157": {
+   "name": "mixed-veg",
+   "diet": "veg",
+   "desc": "mixed vegetable curry / sabzi",
+   "query": "mixed vegetable curry|mix veg sabzi|vegetable korma"
+  },
+  "158": {
+   "name": "papad",
+   "diet": "veg",
+   "desc": "fried or roasted papad / papadum",
+   "query": "papad|papadum|masala papad"
+  },
+  "159": {
+   "name": "steamed-rice",
+   "diet": "any",
+   "desc": "a bowl or plate of plain steamed or jeera rice",
+   "query": "steamed rice bowl|jeera rice|cooked white rice"
+  },
+  "160": {
+   "name": "veg-pulao",
+   "diet": "veg",
+   "desc": "vegetable pulao / pulav rice with vegetables, no meat",
+   "query": "vegetable pulao|veg pulao|peas pulao"
   }
  },
  "rules": [
@@ -819,6 +987,12 @@
    ]
   ],
   [
+   "poha",
+   [
+    "133"
+   ]
+  ],
+  [
    "garlic (toast|bread)",
    [
     "64"
@@ -853,6 +1027,18 @@
    [
     "115",
     "52"
+   ]
+  ],
+  [
+   "bread (&|and) jam|bread jam|\\btoast\\b",
+   [
+    "140"
+   ]
+  ],
+  [
+   "^(masala )?roti$|chapati|phulka",
+   [
+    "143"
    ]
   ],
   [
@@ -962,7 +1148,25 @@
    ]
   ],
   [
-   "\\bdal\\b|daal|rajma|kadhi|chole\\s*masala|choley|chana masala|panchmel",
+   "chole|choley|chana masala",
+   [
+    "153"
+   ]
+  ],
+  [
+   "rajma",
+   [
+    "154"
+   ]
+  ],
+  [
+   "kadhi",
+   [
+    "155"
+   ]
+  ],
+  [
+   "\\bdal\\b|daal|panchmel",
    [
     "27"
    ]
@@ -1007,6 +1211,18 @@
    ]
   ],
   [
+   "mix veg|kolhapuri|navratan|assorted veg",
+   [
+    "157"
+   ]
+  ],
+  [
+   "\\baloo\\b|\\baalu\\b",
+   [
+    "156"
+   ]
+  ],
+  [
    "pink sauce|mix sauce|mix pasta",
    [
     "126",
@@ -1028,7 +1244,19 @@
    ]
   ],
   [
-   "omelette|bhurji|egg curry|boiled egg|^egg\\b",
+   "boiled egg",
+   [
+    "141"
+   ]
+  ],
+  [
+   "bhurji",
+   [
+    "142"
+   ]
+  ],
+  [
+   "omelette|egg curry|^egg\\b",
    [
     "37"
    ]
@@ -1040,9 +1268,45 @@
    ]
   ],
   [
+   "steamed rice|jeera rice|onion rice",
+   [
+    "159"
+   ]
+  ],
+  [
+   "pulao",
+   [
+    "160"
+   ]
+  ],
+  [
    "\\brice\\b|pulao",
    [
     "17"
+   ]
+  ],
+  [
+   "laddoo|laddu",
+   [
+    "147"
+   ]
+  ],
+  [
+   "kheer",
+   [
+    "148"
+   ]
+  ],
+  [
+   "halwa",
+   [
+    "149"
+   ]
+  ],
+  [
+   "shahi tukda",
+   [
+    "150"
    ]
   ],
   [
@@ -1055,6 +1319,48 @@
    "waffle",
    [
     "33"
+   ]
+  ],
+  [
+   "jhalmuri|jhal muri",
+   [
+    "144"
+   ]
+  ],
+  [
+   "pa+ni\\s*pu+ri|golgappa|puchka",
+   [
+    "145"
+   ]
+  ],
+  [
+   "sprouts",
+   [
+    "146"
+   ]
+  ],
+  [
+   "sars?o+ saag|sarson",
+   [
+    "151"
+   ]
+  ],
+  [
+   "aam panna",
+   [
+    "152"
+   ]
+  ],
+  [
+   "^milk$",
+   [
+    "139"
+   ]
+  ],
+  [
+   "^coffee$",
+   [
+    "05"
    ]
   ],
   [
@@ -1253,6 +1559,54 @@
    "salad",
    [
     "129"
+   ]
+  ],
+  [
+   "^watermelon$",
+   [
+    "134"
+   ]
+  ],
+  [
+   "^banana$",
+   [
+    "135"
+   ]
+  ],
+  [
+   "^(mixed fruit|sweet lime|sharda)$",
+   [
+    "136"
+   ]
+  ],
+  [
+   "corn ?flakes|chocos|cereal",
+   [
+    "137"
+   ]
+  ],
+  [
+   "daliya|dalia",
+   [
+    "138"
+   ]
+  ],
+  [
+   "papad|fryums",
+   [
+    "158"
+   ]
+  ],
+  [
+   "orange tang",
+   [
+    "99"
+   ]
+  ],
+  [
+   "mango tang",
+   [
+    "95"
    ]
   ],
   [

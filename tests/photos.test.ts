@@ -32,8 +32,18 @@ describe("photo rules (checked by slot, independent of which photos are fetched 
     own("Garlic Naan", "29"); own("Chicken Curry (2 Pcs.) with Rice / Parantha / Naan", "115", "non_veg");
     own("Paneer Fried Rice", "49"); own("Paneer Paratha", "15"); own("Paneer Butter Masala", "26"); own("Kala Khatta", "96"); own("Roohafza", "97");
     own("Tadka Butter Milk", "103"); own("Lassi", "60"); own("Bottled Water", "98"); own("Strawberry Ice Tea", "105"); own("Ice Tea (Lemon / Peach)", "54");
-    expect(first("Gobhi Gajar Matar", "veg")).toBe("none"); expect(first("Mushroom Matar", "veg")).toBe("none"); expect(first("Aloo Lasooni", "veg")).toBe("none"); // no paneer, so no paneer photo
+    expect(first("Gobhi Gajar Matar", "veg")).toBe("none"); expect(first("Mushroom Matar", "veg")).toBe("none"); expect(first("Aloo Lasooni", "veg")).toBe("156"); // a potato curry: aloo-sabzi photo, never the paneer one
     own("Paneer Do Pyaza", "26"); own("Matar Paneer", "26");
+    // Gobble Mess food: every kind of dish has its own photo type
+    own("Gujrati Poha", "133"); own("Watermelon", "134"); own("Banana", "135"); own("Mixed Fruit", "136"); own("Corn Flakes", "137"); own("Chocos", "137");
+    own("Veg Daliya", "138"); own("Sweet Milk Daliya", "138"); own("Milk", "139"); own("Coffee", "05"); own("Tea", "10"); own("Bread & Jam", "140");
+    own("Boiled Egg", "141", "egg"); own("Egg Bhurji", "142", "egg"); own("Roti", "143"); own("Masala Roti", "143"); own("Garlic Naan", "29");
+    own("Jhalmuri", "144"); own("Paani Poori", "145"); own("Sprouts Chaat", "146"); own("Besan Laddoo", "147"); own("Rice Kheer", "148");
+    own("Suji Halwa", "149"); own("Pineapple Halwa", "149"); own("Shahi Tukda", "150"); own("Sarso Saag", "151"); own("Aam Panna", "152");
+    own("Pindi Chole", "153"); own("Amritsari Chole", "153"); own("Rajma Raseela", "154"); own("Kadhi Pakoda", "155"); own("Jeera Aloo", "156");
+    own("Achari Aloo", "156"); own("Kolhapuri Veg", "157"); own("Navratan Korma", "157"); own("Fryums & Papad", "158");
+    own("Steamed Rice", "159"); own("Jeera Rice", "159"); own("Veg Pulao", "160"); own("Dal Maharaja", "27"); own("Lobiya Dal", "27");
+    own("Orange Tang", "99"); own("Mango Tang", "95"); own("Aloo Sandwich", "12"); own("Aloo Paratha", "15"); own("Chole Bhature", "39");
     own("Sweet Corn", "130"); own("Crispy Corn", "131"); own("Aloo Patties", "123"); own("Veg Seekh Kebab", "121"); own("Hot Chocolate", "55");
   });
 
