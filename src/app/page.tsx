@@ -2,9 +2,8 @@ import Link from "next/link";
 import { config } from "@/lib/config";
 import { getCampusPulse, getLatestComments, getPlaces, getTodayMenuCards, getTopRatedThisWeek } from "@/lib/queries";
 import { MEAL_LABEL, nextMealIST, weekdayIST } from "@/lib/menu";
-import { CATEGORY_TILES, FOOD_TILES } from "@/lib/photos";
+import { CATEGORY_TILES, FOOD_TILES, imageFor } from "@/lib/photos";
 import type { PlaceType } from "@/lib/types";
-import { artKey } from "@/components/art/DishArt";
 import { HeroGrid } from "@/components/home/HeroGrid";
 import { SplitReveal } from "@/components/home/SplitReveal";
 import { MagneticLink } from "@/components/home/MagneticLink";
@@ -15,13 +14,6 @@ import { CountUp } from "@/components/home/CountUp";
 import { StudentVoices } from "@/components/home/StudentVoices";
 import { ChefFlipping, CoffeeScene, PixelSprite } from "@/components/pixel/PixelSprite";
 import { IconArrow } from "@/components/art/icons";
-
-// Pixel tile used for a trending dish, chosen from its category (illustration, not a photo of the actual dish).
-const TILE_FOR: Record<string, string> = {
-  burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink",
-  dessert: "egg-gold", sandwich: "burger-ink", roll: "samosa-gold", biryani: "noodles-gold", dosa: "samosa-gold", roti: "chai-sand",
-  thali: "noodles-gold", dal: "noodles-cream", rice: "noodles-gold", sabzi: "noodles-cream", soup: "chai-olive", tandoori: "samosa-ink", pasta: "noodles-gold", plate: "noodles-cream",
-};
 
 export default async function Home() {
   const min = config.minReviewsForRating;
@@ -34,10 +26,10 @@ export default async function Home() {
     { href: "/places?type=food_point", index: "02", title: "Campus Food Outlets", blurb: "Burgers, momos, dosas, rolls and shakes on campus", count: countBy("food_point"), tiles: CATEGORY_TILES.food_point },
     { href: "/places?type=restaurant", index: "03", title: "Outside Restaurants", blurb: "Delivered to the gate, with food and delivery rated apart", count: countBy("restaurant"), tiles: CATEGORY_TILES.restaurant },
   ];
-  const trending: TrendingItem[] = top.map((t) => ({
-    id: t.dish.id, href: `/places/${t.place.slug}`, dish: t.dish.name, place: t.place.name, rating: t.stats.avg_quality ?? 0, reviews: t.stats.review_count,
-    image: `/photos/tiles/${TILE_FOR[artKey(t.dish.category, t.dish.name)] ?? "noodles-cream"}.webp`, imageLabel: `${t.dish.name} (illustration)`,
-  }));
+  const trending: TrendingItem[] = top.map((t) => {
+    const img = imageFor(t.dish.category, t.dish.name);
+    return { id: t.dish.id, href: `/places/${t.place.slug}`, dish: t.dish.name, place: t.place.name, rating: t.stats.avg_quality ?? 0, reviews: t.stats.review_count, image: img.src, imageLabel: img.label };
+  });
   const stats = [
     { n: pulse.reviews, label: "Student reviews" }, { n: pulse.places, label: "Places listed" },
     { n: pulse.dishes, label: "Dishes on the menu" }, { n: pulse.dishesReviewed, label: "Dishes reviewed" },

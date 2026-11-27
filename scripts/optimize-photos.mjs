@@ -1,11 +1,20 @@
-// Usage: put your original food photos in photos-source/ then run  node scripts/optimize-photos.mjs
-// Writes 1200px-wide WebP files (quality 78) into public/photos/. Then list them in src/lib/photos.ts.
+// Usage: put original food photos in photos-source/ named  NN-name.ext  (NN = slot number from the photo list),
+// then run  node scripts/optimize-photos.mjs   -> writes public/photos/NN-name-p.webp (4:5 portrait) and -l.webp (16:9),
+// both smart-cropped around the food, plus src/lib/photo-manifest.json. photos-source/ is git-ignored (originals stay on your machine).
 import sharp from "sharp";
-import { readdirSync, mkdirSync } from "node:fs";
+import { readdirSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 mkdirSync("public/photos", { recursive: true });
-for (const f of readdirSync("photos-source").filter((f) => /\.(jpe?g|png|webp|heic)$/i.test(f))) {
-  const out = path.join("public/photos", path.parse(f).name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".webp");
-  await sharp(path.join("photos-source", f)).rotate().resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 78 }).toFile(out);
-  console.log("wrote", out);
+const manifest = {};
+for (const f of readdirSync("photos-source").filter((f) => /\.(jpe?g|png|webp|avif|heic)$/i.test(f)).sort()) {
+  const base = path.parse(f).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const m = /^(\d+)-(.+)$/.exec(base);
+  if (!m) { console.log("skip (name must start with a slot number):", f); continue; }
+  const src = path.join("photos-source", f);
+  await sharp(src).rotate().resize(800, 1000, { fit: "cover", position: "attention" }).webp({ quality: 76 }).toFile(`public/photos/${base}-p.webp`);
+  await sharp(src).rotate().resize(1200, 675, { fit: "cover", position: "attention" }).webp({ quality: 76 }).toFile(`public/photos/${base}-l.webp`);
+  manifest[m[1]] = { name: m[2], portrait: `/photos/${base}-p.webp`, landscape: `/photos/${base}-l.webp` };
+  console.log("wrote", base);
 }
+writeFileSync("src/lib/photo-manifest.json", JSON.stringify(manifest, null, 1));
+console.log(Object.keys(manifest).length, "photos in manifest");

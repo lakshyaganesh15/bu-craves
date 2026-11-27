@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { FeaturedCard } from "./FeaturedCard";
-import { artKey } from "./art/DishArt";
+import { imageFor } from "@/lib/photos";
 import { LovedBadge, FoodPrefMark, NeverAgainBadge } from "./RatingLine";
 import { ScoreRing } from "./ScoreRing";
 import { DishArt } from "./art/DishArt";
@@ -13,11 +13,6 @@ import { filterAndSort, matchesQuery, type ExploreRow } from "@/lib/explore";
 import { FOOD_PREF_LABEL, PLACE_TYPE_LABEL, type FoodPref, type PlaceType } from "@/lib/types";
 export type { ExploreRow };
 
-const FEATURED_TILE: Record<string, string> = {
-  burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink", dessert: "egg-gold",
-  sandwich: "burger-ink", roll: "samosa-gold", biryani: "noodles-gold", dosa: "samosa-gold", roti: "chai-sand", thali: "noodles-gold",
-  dal: "noodles-cream", rice: "noodles-gold", sabzi: "noodles-cream", soup: "chai-olive", tandoori: "samosa-ink", pasta: "noodles-gold", plate: "noodles-cream",
-};
 const SORTS: { key: SortKey; label: string; crown: string }[] = [
   { key: "quality", label: "Best quality", crown: "Best food" },
   { key: "delivery", label: "Best delivery", crown: "Fastest rated" },
@@ -145,8 +140,8 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                 )}
                 {featured && (
                   <div className="mb-3">
-                    <FeaturedCard href={`/places/${r.placeSlug}`} image={`/photos/tiles/${FEATURED_TILE[artKey(r.category, r.dishName)] ?? "noodles-cream"}.webp`}
-                      imageLabel={`${r.dishName} (illustration)`} category={r.category} name={r.dishName}>{null}</FeaturedCard>
+                    <FeaturedCard href={`/places/${r.placeSlug}`} image={imageFor(r.category, r.dishName, "landscape").src}
+                      imageLabel={imageFor(r.category, r.dishName, "landscape").label} category={r.category} name={r.dishName}>{null}</FeaturedCard>
                   </div>
                 )}
                 <div className="flex items-start gap-4">

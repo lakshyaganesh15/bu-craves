@@ -1,0 +1,27 @@
+{
+ "26": {
+  "name": "paneer-curry",
+  "portrait": "/photos/26-paneer-curry-p.webp",
+  "landscape": "/photos/26-paneer-curry-l.webp"
+ },
+ "27": {
+  "name": "dal",
+  "portrait": "/photos/27-dal-p.webp",
+  "landscape": "/photos/27-dal-l.webp"
+ },
+ "29": {
+  "name": "garlic-naan",
+  "portrait": "/photos/29-garlic-naan-p.webp",
+  "landscape": "/photos/29-garlic-naan-l.webp"
+ },
+ "30": {
+  "name": "soup",
+  "portrait": "/photos/30-soup-p.webp",
+  "landscape": "/photos/30-soup-l.webp"
+ },
+ "04": {
+  "name": "biryani",
+  "portrait": "/photos/04-biryani-p.webp",
+  "landscape": "/photos/04-biryani-l.webp"
+ }
+}
