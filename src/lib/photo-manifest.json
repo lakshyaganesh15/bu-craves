@@ -29,6 +29,11 @@
   "portrait": "/photos/15-paratha-p.webp",
   "landscape": "/photos/15-paratha-l.webp"
  },
+ "16": {
+  "name": "fries",
+  "portrait": "/photos/16-fries-p.webp",
+  "landscape": "/photos/16-fries-l.webp"
+ },
  "17": {
   "name": "dal-rice",
   "portrait": "/photos/17-dal-rice-p.webp",
@@ -53,6 +58,11 @@
   "name": "biryani-pan",
   "portrait": "/photos/23-biryani-pan-p.webp",
   "landscape": "/photos/23-biryani-pan-l.webp"
+ },
+ "25": {
+  "name": "bento-box",
+  "portrait": "/photos/25-bento-box-p.webp",
+  "landscape": "/photos/25-bento-box-l.webp"
  },
  "26": {
   "name": "paneer-curry",
@@ -98,6 +108,11 @@
   "name": "cold-coffee",
   "portrait": "/photos/35-cold-coffee-p.webp",
   "landscape": "/photos/35-cold-coffee-l.webp"
+ },
+ "37": {
+  "name": "fried-egg",
+  "portrait": "/photos/37-fried-egg-p.webp",
+  "landscape": "/photos/37-fried-egg-l.webp"
  },
  "38": {
   "name": "nachos",

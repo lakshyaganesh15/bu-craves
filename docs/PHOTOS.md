@@ -10,48 +10,52 @@ Slot numbers come from the photo list shared with the team (01 pizza … 40 pav 
 
 ## Attribution
 
-All photos are labelled "illustrative photo" in the app (alt text) unless marked as taken at Bennett.
+All stock photos come from **Pexels** (https://www.pexels.com), used under the Pexels licence (free to use, attribution not required). Photos that did not come from Pexels are marked in the table. All photos are labelled "illustrative photo" in the app (alt text) unless marked as taken at Bennett.
 
 | Slot | File | Dish | Source / licence | Taken at Bennett? |
 | --- | --- | --- | --- | --- |
-| 04 | 04-biryani | Biryani | _to be filled in_ | no |
-| 26 | 26-paneer-curry | Kadai paneer | _to be filled in_ | no |
-| 27 | 27-dal | Dal tadka | _to be filled in_ | no |
-| 29 | 29-garlic-naan | Garlic naan | _to be filled in_ | no |
-| 30 | 30-soup | Soup | _to be filled in_ | no |
-| 08 | 08-paneer-roll | Paneer tikka roll | _to be filled in_ (looks AI-generated: label as illustrative) | no |
-| 35 | 35-cold-coffee | Iced coffee | _to be filled in_ (low resolution, 431 px wide) | no |
+| 04 | 04-biryani | Biryani | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 26 | 26-paneer-curry | Kadai paneer | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 27 | 27-dal | Dal tadka | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 29 | 29-garlic-naan | Garlic naan | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 30 | 30-soup | Soup | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 08 | 08-paneer-roll | Paneer tikka roll | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) (looks AI-generated: label as illustrative) | no |
+| 35 | 35-cold-coffee | Iced coffee | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) (low resolution, 431 px wide) | no |
 
-| 07 | 07-masala-dosa | Masala dosa | _to be filled in_ | no |
-| 02 | 02-burger | Bacon cheeseburger | _to be filled in_ (contains bacon: consider a veg or chicken burger) | no |
-| 01 | 01-pizza | Margherita pizza | _to be filled in_ | no |
-| 32 | 32-gulab-jamun | Gulab jamun | _to be filled in_ | no |
-| 33 | 33-waffle | Waffles with berries | _to be filled in_ (small website text on the honey dipper) | no |
+| 07 | 07-masala-dosa | Masala dosa | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 02 | 02-burger | Bacon cheeseburger | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) (contains bacon: consider a veg or chicken burger) | no |
+| 01 | 01-pizza | Margherita pizza | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 32 | 32-gulab-jamun | Gulab jamun | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 33 | 33-waffle | Waffles with berries | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) (small website text on the honey dipper) | no |
 
-| 15 | 15-paratha | Lachha paratha | _to be filled in_ | no |
-| 14 | 14-pasta | Creamy penne pasta | _to be filled in_ (contains meat pieces) | no |
-| 13 | 13-milkshake | Freakshakes | _to be filled in_ | no |
+| 15 | 15-paratha | Lachha paratha | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 14 | 14-pasta | Creamy penne pasta | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) (contains meat pieces) | no |
+| 13 | 13-milkshake | Freakshakes | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
 
-| 40 | 40-pav-bhaji | Pav bhaji | _to be filled in_ | no |
-| 39 | 39-chole-bhature | Chole kulche | _to be filled in_ (shows Amul butter packets) | no |
-| 21 | 21-paneer-wrap | Paneer wrap | _to be filled in_ | no |
-| 23 | 23-biryani-pan | Mutton biryani in a kadhai | _to be filled in_ (contains meat) | no |
+| 40 | 40-pav-bhaji | Pav bhaji | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 39 | 39-chole-bhature | Chole kulche | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) (shows Amul butter packets) | no |
+| 21 | 21-paneer-wrap | Paneer wrap | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 23 | 23-biryani-pan | Mutton biryani in a kadhai | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) (contains meat) | no |
 
-| 09 | 09-hakka-noodles | Hakka noodles | _to be filled in_ | no |
-| 34 | 34-iced-mocha | Iced mocha (stand-in for mocktails; swap for a mojito) | _to be filled in_ | no |
-| 22 | 22-idli-sambar | Idli with sambar and chutneys | _to be filled in_ | no |
-| 31 | 31-kebab | Kebab on flatbread (meat) | _to be filled in_ | no |
-| 03 | 03-momos | Steamed momos | _to be filled in_ | no |
+| 09 | 09-hakka-noodles | Hakka noodles | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 34 | 34-iced-mocha | Iced mocha (stand-in for mocktails; swap for a mojito) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 22 | 22-idli-sambar | Idli with sambar and chutneys | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 31 | 31-kebab | Kebab on flatbread (meat) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 03 | 03-momos | Steamed momos | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
 
-| 41 | 41-spring-roll | Spring rolls (extra slot) | _to be filled in_ | no |
-| 38 | 38-nachos | Loaded nachos (contains meat) | _to be filled in_ | no |
-| 12 | 12-veg-sandwich | Grilled veg sandwich (chutney, tomato, beetroot) | _to be filled in_ | no |
-| 05 | 05-coffee | Latte art coffee (cropped from the sandwich photo) | _to be filled in_ | no |
-| 17 | 17-dal-rice | Dal with jeera rice | _to be filled in_ | no |
-| 06 | 06-thali | North Indian thali with naan and papad | _to be filled in_ | no |
-| 19 | 19-mess-thali | Home-style thali (roti, sabzi, raita) | _to be filled in_ | no |
+| 41 | 41-spring-roll | Spring rolls (extra slot) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 38 | 38-nachos | Loaded nachos (contains meat) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 12 | 12-veg-sandwich | Grilled veg sandwich (chutney, tomato, beetroot) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 05 | 05-coffee | Latte art coffee (cropped from the sandwich photo) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 17 | 17-dal-rice | Dal with jeera rice | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 06 | 06-thali | North Indian thali with naan and papad | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 19 | 19-mess-thali | Home-style thali (roti, sabzi, raita) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
 | — | 90-deli-sandwich-ham | Deli sandwich with ham | not used (contains ham; kept for reference) | no |
-| 11 | 11-samosa | Samosas | _to be filled in_ | no |
-| 10 | 10-chai | Masala chai | _to be filled in_ | no |
+| 11 | 11-samosa | Samosas | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+| 10 | 10-chai | Masala chai | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
+
+| 16 | 16-fries | French fries | Pexels | no |
+| 25 | 25-bento-box | Bento box with meat (Chinese / rice bowl stand-in) | Pexels | no |
+| 37 | 37-fried-egg | Quail egg dish | Pexels | no |
 
 Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).
