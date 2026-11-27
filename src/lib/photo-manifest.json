@@ -14,6 +14,16 @@
   "portrait": "/photos/15-paratha-p.webp",
   "landscape": "/photos/15-paratha-l.webp"
  },
+ "21": {
+  "name": "paneer-wrap",
+  "portrait": "/photos/21-paneer-wrap-p.webp",
+  "landscape": "/photos/21-paneer-wrap-l.webp"
+ },
+ "23": {
+  "name": "biryani-pan",
+  "portrait": "/photos/23-biryani-pan-p.webp",
+  "landscape": "/photos/23-biryani-pan-l.webp"
+ },
  "26": {
   "name": "paneer-curry",
   "portrait": "/photos/26-paneer-curry-p.webp",
@@ -48,6 +58,16 @@
   "name": "cold-coffee",
   "portrait": "/photos/35-cold-coffee-p.webp",
   "landscape": "/photos/35-cold-coffee-l.webp"
+ },
+ "39": {
+  "name": "chole-bhature",
+  "portrait": "/photos/39-chole-bhature-p.webp",
+  "landscape": "/photos/39-chole-bhature-l.webp"
+ },
+ "40": {
+  "name": "pav-bhaji",
+  "portrait": "/photos/40-pav-bhaji-p.webp",
+  "landscape": "/photos/40-pav-bhaji-l.webp"
  },
  "01": {
   "name": "pizza",

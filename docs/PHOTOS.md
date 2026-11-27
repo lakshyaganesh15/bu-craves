@@ -32,4 +32,9 @@ All photos are labelled "illustrative photo" in the app (alt text) unless marked
 | 14 | 14-pasta | Creamy penne pasta | _to be filled in_ (contains meat pieces) | no |
 | 13 | 13-milkshake | Freakshakes | _to be filled in_ | no |
 
+| 40 | 40-pav-bhaji | Pav bhaji | _to be filled in_ | no |
+| 39 | 39-chole-bhature | Chole kulche | _to be filled in_ (shows Amul butter packets) | no |
+| 21 | 21-paneer-wrap | Paneer wrap | _to be filled in_ | no |
+| 23 | 23-biryani-pan | Mutton biryani in a kadhai | _to be filled in_ (contains meat) | no |
+
 Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).

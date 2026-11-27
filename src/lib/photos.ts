@@ -13,7 +13,7 @@ const M = manifest as Record<string, Entry>;
 /** Which photo slot (see docs/PHOTOS.md) stands in for which kind of dish. Missing slots fall back to the pixel illustration. */
 const SLOT_FOR_ART: Record<string, string[]> = {
   biryani: ["04", "23"], sabzi: ["26"], dal: ["27"], roti: ["29"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["02", "21"],
-  pizza: ["01", "24"], drink: ["05", "13", "35", "34", "36"], dosa: ["07", "22"], roll: ["08", "20"], noodles: ["09", "25"], snack: ["11", "16", "38"],
+  pizza: ["01", "24"], drink: ["05", "13", "35", "34", "36"], dosa: ["07", "22"], roll: ["08", "20", "21"], noodles: ["09", "25"], snack: ["11", "16", "38"],
   dessert: ["32", "33"], sandwich: ["12"], pasta: ["14"], rice: ["28", "17"], tandoori: ["31"], plate: [],
 };
 const ART_TILE: Record<string, string> = {
@@ -23,9 +23,18 @@ const ART_TILE: Record<string, string> = {
 };
 
 /** Best available image for a dish: a real photo when one is listed in the manifest, otherwise a pixel illustration. */
+/** Dish names that deserve their own photo before the generic category photo is used. */
+const NAME_SLOTS: [RegExp, string[]][] = [
+  [/pav\s*bh?aa?ji|pao\s*bh?aa?ji/i, ["40"]],
+  [/chol[ey]\s*(bhature|kulche|kulcha)|chole\s*bhature|kulcha/i, ["39"]],
+  [/wrap/i, ["21"]],
+  [/paneer.*roll|roll.*paneer/i, ["08"]],
+];
+
 export function imageFor(category: string, name: string, shape: "portrait" | "landscape" = "portrait"): FoodTile {
   const key = artKey(category, name);
-  for (const slot of SLOT_FOR_ART[key] ?? []) {
+  const named = NAME_SLOTS.find(([re]) => re.test(name))?.[1] ?? [];
+  for (const slot of [...named, ...(SLOT_FOR_ART[key] ?? [])]) {
     const e = M[slot];
     if (e) return { src: shape === "portrait" ? e.portrait : e.landscape, label: `${name} (illustrative photo)`, kind: "photo" };
   }
