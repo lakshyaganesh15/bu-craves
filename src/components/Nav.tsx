@@ -3,12 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Logo } from "./Logo";
-import { IconCompass, IconHome, IconStar, IconUser } from "./art/icons";
+import { IconCompass, IconHome, IconSpark, IconStar, IconUser } from "./art/icons";
 
 const LINKS = [
   { href: "/", label: "Home", Icon: IconHome },
   { href: "/explore", label: "Explore", Icon: IconCompass },
   { href: "/rate", label: "Rate", Icon: IconStar },
+  { href: "/ask", label: "Ask AI", Icon: IconSpark },
   { href: "/profile", label: "Profile", Icon: IconUser },
 ];
 const active = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
@@ -46,7 +47,7 @@ export function BottomNav() {
   const path = usePathname();
   return (
     <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-      <ul className="mx-auto grid max-w-md grid-cols-4">
+      <ul className="mx-auto grid max-w-md grid-cols-5">
         {LINKS.map(({ href, label, Icon }) => {
           const on = active(path, href);
           return (

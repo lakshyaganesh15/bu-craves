@@ -60,7 +60,7 @@ export class GeminiError extends Error {
 }
 
 /** Server-side call to the Gemini REST API with structured JSON output. Returns the parsed JSON. */
-export async function callGemini(opts: { apiKey: string; model: string; prompt: string; timeoutMs?: number }): Promise<unknown> {
+export async function callGemini(opts: { apiKey: string; model: string; prompt: string; timeoutMs?: number; systemInstruction?: string; responseSchema?: unknown }): Promise<unknown> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(opts.model)}:generateContent`;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? 40_000);
@@ -70,12 +70,12 @@ export async function callGemini(opts: { apiKey: string; model: string; prompt: 
       headers: { "Content-Type": "application/json", "x-goog-api-key": opts.apiKey },
       signal: ctrl.signal,
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        systemInstruction: { parts: [{ text: opts.systemInstruction ?? SYSTEM_INSTRUCTION }] },
         contents: [{ role: "user", parts: [{ text: opts.prompt }] }],
         generationConfig: {
           temperature: 0.2,
           responseMimeType: "application/json",
-          responseSchema: GEMINI_RESPONSE_SCHEMA,
+          responseSchema: opts.responseSchema ?? GEMINI_RESPONSE_SCHEMA,
         },
       }),
     });
