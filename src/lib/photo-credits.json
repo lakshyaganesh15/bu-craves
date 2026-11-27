@@ -1,1 +1,686 @@
-{}
+{
+ "46": {
+  "name": "chicken-roll",
+  "query": "chicken kathi roll|kathi roll|chicken frankie roll",
+  "source": "Wikimedia Commons",
+  "photographer": "Vivekpat30",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken-kathi-roll-recipe.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken-kathi-roll-recipe.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "47": {
+  "name": "chocolate-cake",
+  "query": "chocolate cake slice|slice of chocolate cake",
+  "source": "Wikimedia Commons",
+  "photographer": "JIP",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Slice_of_chocolate_cake_at_the_office.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Slice_of_chocolate_cake_at_the_office.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "48": {
+  "name": "brownie-sundae",
+  "query": "brownie ice cream|brownie sundae|chocolate sundae",
+  "source": "Wikimedia Commons",
+  "photographer": "Alexjj0110",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Brownie_with_ice_cream.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Brownie_with_ice_cream.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "49": {
+  "name": "veg-fried-rice",
+  "query": "vegetable fried rice|veg fried rice",
+  "source": "Wikimedia Commons",
+  "photographer": "Ganesh Mohan T",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Kerala_vegetable_fried_rice_2.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Kerala_vegetable_fried_rice_2.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "50": {
+  "name": "veg-manchurian",
+  "query": "gobi manchurian|vegetable manchurian",
+  "source": "Wikimedia Commons",
+  "photographer": "Yakshitha",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:%E0%B2%97%E0%B3%8B%E0%B2%AC%E0%B2%BF_%E0%B2%AE%E0%B2%82%E0%B2%9A%E0%B3%81%E0%B2%B0%E0%B2%BF.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:%E0%B2%97%E0%B3%8B%E0%B2%AC%E0%B2%BF_%E0%B2%AE%E0%B2%82%E0%B2%9A%E0%B3%81%E0%B2%B0%E0%B2%BF.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "51": {
+  "name": "white-sauce-pasta",
+  "query": "penne white sauce pasta|penne alfredo|creamy pasta",
+  "source": "Wikimedia Commons",
+  "photographer": "Contrapunctus-1",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Creamy_sauce_pasta_veg_at_Chin_Lung_Resto_Bar,_Majestic_Gandhinagar,_Bangalore_(2025-09-22).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Creamy_sauce_pasta_veg_at_Chin_Lung_Resto_Bar,_Majestic_Gandhinagar,_Bangalore_(2025-09-22).jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "52": {
+  "name": "butter-chicken",
+  "query": "butter chicken|murgh makhani",
+  "source": "Wikimedia Commons",
+  "photographer": "stu_spivack",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg",
+  "license": "CC BY-SA 2.0"
+ },
+ "54": {
+  "name": "iced-tea",
+  "query": "iced tea glass|iced tea lemon",
+  "source": "Wikimedia Commons",
+  "photographer": "Renee Comet (photographer)",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:NCI_iced_tea.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:NCI_iced_tea.jpg",
+  "license": "Public domain"
+ },
+ "55": {
+  "name": "hot-chocolate",
+  "query": "hot chocolate cup|hot chocolate mug",
+  "source": "Wikimedia Commons",
+  "photographer": "KR Chrutti",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Hot_Chocolate.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Hot_Chocolate.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "56": {
+  "name": "chilli-potato",
+  "query": "chilli potato|honey chilli potato|potato fingers",
+  "source": "Wikimedia Commons",
+  "photographer": "Minaxibose1992",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chilli_Potato.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chilli_Potato.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "57": {
+  "name": "veg-nachos",
+  "query": "nachos cheese|nachos salsa",
+  "source": "Wikimedia Commons",
+  "photographer": "chee.hong from Kuala Lumpur, Malaysia",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Nachos-cheese_(cropped).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Nachos-cheese_(cropped).jpg",
+  "license": "CC BY 2.0"
+ },
+ "58": {
+  "name": "chilli-chicken",
+  "query": "chilli chicken|dry chilli chicken",
+  "source": "Wikimedia Commons",
+  "photographer": "Vis M",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chilli_chicken_Kerala.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chilli_chicken_Kerala.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "59": {
+  "name": "bhel-puri",
+  "query": "bhel puri|bhelpuri",
+  "source": "Wikimedia Commons",
+  "photographer": "Manoj2095",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:BHEL_PURI_PUNE_050.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:BHEL_PURI_PUNE_050.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "61": {
+  "name": "pizza-box",
+  "query": "pizza box|pizza in box",
+  "source": "Wikimedia Commons",
+  "photographer": "Missvain",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:PizzaLeah_-_2021-10-23_-_Sarah_Stierch_07.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:PizzaLeah_-_2021-10-23_-_Sarah_Stierch_07.jpg",
+  "license": "CC BY 4.0"
+ },
+ "62": {
+  "name": "poori-sabji",
+  "query": "poori bhaji|puri sabzi|poori aloo",
+  "source": "Wikimedia Commons",
+  "photographer": "Yummy O Yummy",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Poori_-_Bhaji_Potato_Bhaji_(15727506678).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Poori_-_Bhaji_Potato_Bhaji_(15727506678).jpg",
+  "license": "CC BY 2.0"
+ },
+ "70": {
+  "name": "egg-roll",
+  "query": "egg roll kolkata|kathi roll egg|egg roll india",
+  "source": "Wikimedia Commons",
+  "photographer": "Satadaldas1966",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:EGG_ROLL.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:EGG_ROLL.JPG",
+  "license": "CC BY-SA 4.0"
+ },
+ "71": {
+  "name": "shawarma",
+  "query": "chicken shawarma|shawarma wrap",
+  "source": "Wikimedia Commons",
+  "photographer": "Andy Li",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg",
+  "license": "CC0"
+ },
+ "72": {
+  "name": "kebab-roll",
+  "query": "seekh kebab roll|chicken tikka roll|kebab roll",
+  "source": "Wikimedia Commons",
+  "photographer": "Contrapunctus-1",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Galouti_kabab_frankie_at_Marksmen,_Hazratganj,_Lucknow_(2025-08-02).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Galouti_kabab_frankie_at_Marksmen,_Hazratganj,_Lucknow_(2025-08-02).jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "73": {
+  "name": "black-forest-cake",
+  "query": "black forest cake|black forest gateau",
+  "source": "Wikimedia Commons",
+  "photographer": "Mikelo",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Black_Forest_gateau.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_Forest_gateau.jpg",
+  "license": "CC BY-SA 2.0"
+ },
+ "74": {
+  "name": "red-velvet-cake",
+  "query": "red velvet cake",
+  "source": "Wikimedia Commons",
+  "photographer": "Misharim",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Red_velvet_cake_at_Cafe_Funicular.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_velvet_cake_at_Cafe_Funicular.jpg",
+  "license": "CC BY 4.0"
+ },
+ "75": {
+  "name": "pineapple-cake",
+  "query": "pineapple cake|pineapple pastry",
+  "source": "Wikimedia Commons",
+  "photographer": "Ocdp",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Taiwanese_Pineapple_Cake_001.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Taiwanese_Pineapple_Cake_001.jpg",
+  "license": "CC0"
+ },
+ "76": {
+  "name": "blueberry-cake",
+  "query": "blueberry cheesecake|blueberry cake",
+  "source": "Wikimedia Commons",
+  "photographer": "Chris Gladis",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Cheesecake_with_blueberry_topping.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Cheesecake_with_blueberry_topping.jpg",
+  "license": "CC BY 2.0"
+ },
+ "77": {
+  "name": "butterscotch-cake",
+  "query": "butterscotch cake|caramel cake slice",
+  "source": "Wikimedia Commons",
+  "photographer": "Rupa sree E",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Ice_cream_cake_butterscotch.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Ice_cream_cake_butterscotch.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "78": {
+  "name": "pastry",
+  "query": "pastry cake slice|cream pastry",
+  "source": "Wikimedia Commons",
+  "photographer": "Daria YakovlevaMinor edits made by Subsidiary account",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg",
+  "license": "CC0"
+ },
+ "79": {
+  "name": "muffin-cupcake",
+  "query": "chocolate muffin|cupcake",
+  "source": "Wikimedia Commons",
+  "photographer": "Andy Li",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_muffin_-_Cosy_Cottage_2025-04-21.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chocolate_muffin_-_Cosy_Cottage_2025-04-21.jpg",
+  "license": "CC0"
+ },
+ "80": {
+  "name": "donut",
+  "query": "chocolate donut|doughnut",
+  "source": "Wikimedia Commons",
+  "photographer": "Evan-Amos",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Dunkin-Donuts-Chocolate-Glazed.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Dunkin-Donuts-Chocolate-Glazed.jpg",
+  "license": "Public domain"
+ },
+ "81": {
+  "name": "chocolate-pudding",
+  "query": "chocolate pudding|chocolate mousse",
+  "source": "Wikimedia Commons",
+  "photographer": "E4024",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_pudding_with_a_butterfly.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chocolate_pudding_with_a_butterfly.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "82": {
+  "name": "brownie",
+  "query": "chocolate brownie|fudge brownie",
+  "source": "Wikimedia Commons",
+  "photographer": "Unknown",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ "83": {
+  "name": "ice-cream-scoops",
+  "query": "ice cream scoops|vanilla ice cream cup|chocolate ice cream",
+  "source": "Wikimedia Commons",
+  "photographer": "Missvain",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Sweet_Scoops_Ice_Cream_-_July_2023_-_Sarah_Stierch.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Sweet_Scoops_Ice_Cream_-_July_2023_-_Sarah_Stierch.jpg",
+  "license": "CC BY 4.0"
+ },
+ "84": {
+  "name": "kulfi",
+  "query": "kulfi|pista kulfi",
+  "source": "Wikimedia Commons",
+  "photographer": "Francesc Fort",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Kulfi_de_pistatxo.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Kulfi_de_pistatxo.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "85": {
+  "name": "falooda",
+  "query": "falooda|kulfi falooda",
+  "source": "Wikimedia Commons",
+  "photographer": "Kanchana Bose",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:%E0%A6%98%E0%A6%B0%E0%A7%87_%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF_%E0%A6%AB%E0%A6%BE%E0%A6%B2%E0%A7%81%E0%A6%A6%E0%A6%BE.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%98%E0%A6%B0%E0%A7%87_%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF_%E0%A6%AB%E0%A6%BE%E0%A6%B2%E0%A7%81%E0%A6%A6%E0%A6%BE.JPG",
+  "license": "CC BY-SA 4.0"
+ },
+ "86": {
+  "name": "softy-cone",
+  "query": "soft serve ice cream cone|ice cream cone",
+  "source": "Wikimedia Commons",
+  "photographer": "Famartin",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:2018-12-02_17_22_25_A_large_soft-serve_chocolate_ice_cream_cone_at_the_Dairy_Queen_along_Metrotech_Drive_in_Chantilly,_Fairfax_County,_Virginia.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2018-12-02_17_22_25_A_large_soft-serve_chocolate_ice_cream_cone_at_the_Dairy_Queen_along_Metrotech_Drive_in_Chantilly,_Fairfax_County,_Virginia.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "88": {
+  "name": "blackcurrant-mojito",
+  "query": "blackcurrant drink|blackcurrant mojito|blackcurrant juice glass",
+  "source": "Wikimedia Commons",
+  "photographer": "Mx. Granger",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Ribena_blackcurrant_juice_drink.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Ribena_blackcurrant_juice_drink.jpg",
+  "license": "CC0"
+ },
+ "89": {
+  "name": "strawberry-drink",
+  "query": "strawberry mojito|strawberry lemonade|strawberry drink glass",
+  "source": "Wikimedia Commons",
+  "photographer": "Neha Deshmukh nehadeshmukh",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Strawberry_Mojito_(Unsplash).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Strawberry_Mojito_(Unsplash).jpg",
+  "license": "CC0"
+ },
+ "90": {
+  "name": "watermelon-drink",
+  "query": "watermelon juice glass|watermelon mojito|watermelon drink",
+  "source": "Wikimedia Commons",
+  "photographer": "Fawaz.tairou",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Un_verre_de_jus_de_past%C3%A8que.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Un_verre_de_jus_de_past%C3%A8que.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "92": {
+  "name": "peach-drink",
+  "query": "peach iced tea|peach drink|peach mojito",
+  "source": "Wikimedia Commons",
+  "photographer": "Rahul Nadgauda",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Peach_Ice_Tea.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Peach_Ice_Tea.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "93": {
+  "name": "passion-fruit-drink",
+  "query": "passion fruit drink|passion fruit juice glass|passion fruit mojito",
+  "source": "Wikimedia Commons",
+  "photographer": "Acabashi",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:J2O_orange_and_passion_fruit_soft_drink_at_Matching_Green,_Essex,_England.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:J2O_orange_and_passion_fruit_soft_drink_at_Matching_Green,_Essex,_England.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "94": {
+  "name": "blue-lagoon",
+  "query": "blue lagoon cocktail|blue curacao drink|blue lagoon mocktail",
+  "source": "Wikimedia Commons",
+  "photographer": "Franzarthurmacelhone",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:BlueLagoon_copier.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:BlueLagoon_copier.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "95": {
+  "name": "mango-drink",
+  "query": "mango juice glass|mango drink|mango mojito",
+  "source": "Wikimedia Commons",
+  "photographer": "Lisa Pinehill",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg",
+  "license": "CC BY-SA 2.0"
+ },
+ "96": {
+  "name": "kala-khatta",
+  "query": "kala khatta gola|ice gola|kala khatta",
+  "source": "Wikimedia Commons",
+  "photographer": "Divyeshdhedhi",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Dryfruit-malai_ice_gola.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Dryfruit-malai_ice_gola.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "97": {
+  "name": "rose-sharbat",
+  "query": "rooh afza|rose sharbat|rose milk drink",
+  "source": "Wikimedia Commons",
+  "photographer": "Pshahma",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Rooh_afza.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Rooh_afza.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "98": {
+  "name": "bottled-water",
+  "query": "bottled water|drinking water bottle",
+  "source": "Wikimedia Commons",
+  "photographer": "Edithobayaa1",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Bottled_water_in_Ghana.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bottled_water_in_Ghana.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "99": {
+  "name": "orange-drink",
+  "query": "orange juice glass|orange drink",
+  "source": "Wikimedia Commons",
+  "photographer": "Agency of the United States Department of Agriculture Edited Version by: Arad",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+  "license": "Public domain"
+ },
+ "100": {
+  "name": "guava-drink",
+  "query": "guava juice|guava drink",
+  "source": "Wikimedia Commons",
+  "photographer": "Zeel Patel",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Fresh_Gvava_Juice.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:Fresh_Gvava_Juice.JPG",
+  "license": "CC BY-SA 4.0"
+ },
+ "101": {
+  "name": "lychee-drink",
+  "query": "lychee juice|lychee drink",
+  "source": "Wikimedia Commons",
+  "photographer": "slgckgc",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Lychee_cocktail.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Lychee_cocktail.jpg",
+  "license": "CC BY 2.0"
+ },
+ "102": {
+  "name": "mocktail",
+  "query": "mocktail|virgin cocktail|colourful mocktails",
+  "source": "Wikimedia Commons",
+  "photographer": "Paul Lowry",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Passionola_Spritz_-_Mocktail_at_High_Hat_Cafe,_New_Orleans.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Passionola_Spritz_-_Mocktail_at_High_Hat_Cafe,_New_Orleans.jpg",
+  "license": "CC BY 4.0"
+ },
+ "103": {
+  "name": "chaas",
+  "query": "chaas buttermilk|masala chaas|buttermilk glass",
+  "source": "Wikimedia Commons",
+  "photographer": "Nithyasrm",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Mint_masala_chaas.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:Mint_masala_chaas.JPG",
+  "license": "CC BY-SA 4.0"
+ },
+ "104": {
+  "name": "lemonade",
+  "query": "lemonade glass|fresh lime soda|nimbu pani",
+  "source": "Wikimedia Commons",
+  "photographer": "Grandmaster Huon",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Lemonade_pitcher_and_glass.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Lemonade_pitcher_and_glass.jpg",
+  "license": "CC0"
+ },
+ "105": {
+  "name": "fruit-iced-tea",
+  "query": "strawberry iced tea|fruit iced tea",
+  "source": "Wikimedia Commons",
+  "photographer": "쿄쿄",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:%EB%85%B8%ED%8B%B0%EB%93%9C_%EB%B6%80%EC%82%B0%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90_%EC%8A%A4%ED%8A%B8%EB%A1%9C%EB%B2%A0%EB%A6%AC_%EC%9E%90%EC%8A%A4%EB%AF%BC_%ED%8B%B0_%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:%EB%85%B8%ED%8B%B0%EB%93%9C_%EB%B6%80%EC%82%B0%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90_%EC%8A%A4%ED%8A%B8%EB%A1%9C%EB%B2%A0%EB%A6%AC_%EC%9E%90%EC%8A%A4%EB%AF%BC_%ED%8B%B0_%EC%8A%A4%ED%8C%8C%ED%81%B4%EB%A7%81.jpg",
+  "license": "CC BY-SA 2.0 kr"
+ },
+ "106": {
+  "name": "vada-pav",
+  "query": "vada pav|vada pao",
+  "source": "Wikimedia Commons",
+  "photographer": "Sharvarism",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Crunchy_Crispy_Vada_pav.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Crunchy_Crispy_Vada_pav.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "107": {
+  "name": "chicken-manchurian",
+  "query": "chicken manchurian",
+  "source": "Wikimedia Commons",
+  "photographer": "Fatimahope",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Manchurian_With_a_Kasuri_Methi.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_Manchurian_With_a_Kasuri_Methi.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "108": {
+  "name": "veg-thai-green-curry",
+  "query": "vegetable thai green curry|thai green curry tofu",
+  "source": "Wikimedia Commons",
+  "photographer": "Biswarup Ganguly",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Vegetable_In_Thai_Green_Curry_-_Hyatt_Hyderabad_Gachibowli_-_Hyderabad_2023-04-28_7810.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Vegetable_In_Thai_Green_Curry_-_Hyatt_Hyderabad_Gachibowli_-_Hyderabad_2023-04-28_7810.jpg",
+  "license": "CC BY 3.0"
+ },
+ "109": {
+  "name": "veg-thai-red-curry",
+  "query": "vegetable thai red curry|thai red curry tofu",
+  "source": "Wikimedia Commons",
+  "photographer": "spurekar",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Thai_red_curry_(49692016398).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Thai_red_curry_(49692016398).jpg",
+  "license": "CC BY 2.0"
+ },
+ "110": {
+  "name": "chicken-thai-green-curry",
+  "query": "thai green curry chicken|thai green curry",
+  "source": "Wikimedia Commons",
+  "photographer": "JIP",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Thai_green_curry_with_chicken_at_restaurant_Thai_Street_Food_in_Porvoo.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Thai_green_curry_with_chicken_at_restaurant_Thai_Street_Food_in_Porvoo.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "111": {
+  "name": "chicken-thai-red-curry",
+  "query": "thai red curry chicken|thai red curry",
+  "source": "Wikimedia Commons",
+  "photographer": "Guilhem Vellut from Paris, France",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Red_chicken_curry,_Aiyara_Thai_restaurant,_Paris_001.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_chicken_curry,_Aiyara_Thai_restaurant,_Paris_001.jpg",
+  "license": "CC BY 2.0"
+ },
+ "112": {
+  "name": "chicken-tikka-masala",
+  "query": "chicken tikka masala",
+  "source": "Wikimedia Commons",
+  "photographer": "Michael Hays",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala.jpg",
+  "license": "CC BY 2.0"
+ },
+ "113": {
+  "name": "chicken-korma",
+  "query": "chicken korma|korma curry",
+  "source": "Wikimedia Commons",
+  "photographer": "TheCulinaryGeek",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Korma_1.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_Korma_1.jpg",
+  "license": "CC BY 2.0"
+ },
+ "114": {
+  "name": "kadai-chicken",
+  "query": "kadai chicken|kadhai chicken",
+  "source": "Wikimedia Commons",
+  "photographer": "Keerthi93",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Kadai_chicken.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Kadai_chicken.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "115": {
+  "name": "chicken-curry",
+  "query": "chicken curry indian|home style chicken curry|chicken curry bowl",
+  "source": "Wikimedia Commons",
+  "photographer": "Michael Hays",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala.jpg",
+  "license": "CC BY 2.0"
+ },
+ "116": {
+  "name": "chicken-65",
+  "query": "chicken 65",
+  "source": "Wikimedia Commons",
+  "photographer": "Amiyashrivastava",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_65_(Dish).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_65_(Dish).jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ "117": {
+  "name": "fried-chicken",
+  "query": "fried chicken|crispy fried chicken|chicken drumsticks",
+  "source": "Wikimedia Commons",
+  "photographer": "T.Tseng",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Fried_chicken_(25163375255).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Fried_chicken_(25163375255).jpg",
+  "license": "CC BY 2.0"
+ },
+ "118": {
+  "name": "tandoori-chicken",
+  "query": "tandoori chicken|tangdi kebab",
+  "source": "Wikimedia Commons",
+  "photographer": "pelican",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_Indian.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_Indian.jpg",
+  "license": "CC BY-SA 2.0"
+ },
+ "119": {
+  "name": "chicken-tikka",
+  "query": "chicken tikka|chicken malai tikka",
+  "source": "Wikimedia Commons",
+  "photographer": "ReshmaNazeerhussain",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Line_tikka.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Line_tikka.jpg",
+  "license": "CC0"
+ },
+ "120": {
+  "name": "chicken-lollipop",
+  "query": "chicken lollipop|chicken wings",
+  "source": "Wikimedia Commons",
+  "photographer": "Peiling Tan from Singapore, Singapore",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Chicken_lollipop_in_Goa.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_lollipop_in_Goa.jpg",
+  "license": "CC BY 2.0"
+ },
+ "121": {
+  "name": "veg-seekh-kebab",
+  "query": "veg seekh kebab|hara bhara kebab|soya kebab",
+  "source": "Wikimedia Commons",
+  "photographer": "Meghana Mohanty",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Veg_Seekh_kebab.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Veg_Seekh_kebab.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "122": {
+  "name": "chilli-paneer",
+  "query": "chilli paneer|paneer chilli",
+  "source": "Wikimedia Commons",
+  "photographer": "Gpkp",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Paneer_Chilli,_Bengaluru_(2026)_02.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Paneer_Chilli,_Bengaluru_(2026)_02.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "123": {
+  "name": "veg-patty",
+  "query": "aloo tikki|veg patty|potato cutlet",
+  "source": "Wikimedia Commons",
+  "photographer": "Raveesh Vyas from [Ahmedabad, Noida], India",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Aloo_Tikki_served_with_chutneys.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Aloo_Tikki_served_with_chutneys.jpg",
+  "license": "CC BY-SA 2.0"
+ },
+ "124": {
+  "name": "bread-pakora",
+  "query": "bread pakora|paneer bread pakora",
+  "source": "Wikimedia Commons",
+  "photographer": "Mdsmds0",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Bread_Pakora_(Stuffed_with_Mashed-Spicy_Potatoes).JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:Bread_Pakora_(Stuffed_with_Mashed-Spicy_Potatoes).JPG",
+  "license": "CC BY-SA 4.0"
+ },
+ "125": {
+  "name": "egg-fried-rice",
+  "query": "egg fried rice",
+  "source": "Wikimedia Commons",
+  "photographer": "ProjectManhattan",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Fried_rice_with_egg.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Fried_rice_with_egg.jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ "126": {
+  "name": "pink-sauce-pasta",
+  "query": "pink sauce pasta|rose sauce pasta|penne rosa",
+  "source": "Wikimedia Commons",
+  "photographer": "Ritzyyy",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Pasta_with_mustard_sauce.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Pasta_with_mustard_sauce.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "127": {
+  "name": "red-sauce-pasta",
+  "query": "penne arrabbiata|spaghetti tomato sauce|red sauce pasta",
+  "source": "Wikimedia Commons",
+  "photographer": "Petar Milošević",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Penne_Arrabbiata.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Penne_Arrabbiata.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "128": {
+  "name": "raita",
+  "query": "raita|boondi raita|vegetable raita",
+  "source": "Wikimedia Commons",
+  "photographer": "Ravi Talwar",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Raita_Pakori.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:Raita_Pakori.JPG",
+  "license": "CC BY-SA 4.0"
+ },
+ "129": {
+  "name": "veg-salad",
+  "query": "vegetable salad|cucumber tomato salad|indian salad",
+  "source": "Wikimedia Commons",
+  "photographer": "Lisettejoe",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Vegetable_Salad_Cuisine.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Vegetable_Salad_Cuisine.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "130": {
+  "name": "sweet-corn",
+  "query": "sweet corn cup|masala corn|corn chaat",
+  "source": "Wikimedia Commons",
+  "photographer": "Wilfredor",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Cups_of_shelled_corn_with_grated_cheese_for_sale,_Maracaibo.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Cups_of_shelled_corn_with_grated_cheese_for_sale,_Maracaibo.jpg",
+  "license": "CC0"
+ },
+ "131": {
+  "name": "crispy-corn",
+  "query": "crispy corn|corn fritters snack",
+  "source": "Wikimedia Commons",
+  "photographer": "Dikshita Bairagi",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Crispy_chilli_baby_corn.....jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Crispy_chilli_baby_corn.....jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "132": {
+  "name": "cream-roll",
+  "query": "cream roll pastry|cream horn",
+  "source": "Wikimedia Commons",
+  "photographer": "Gaurav Dhwaj Khadka",
+  "photographerUrl": "https://commons.wikimedia.org/wiki/File:Cream_Roll.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Cream_Roll.jpg",
+  "license": "CC BY-SA 4.0"
+ }
+}
