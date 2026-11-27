@@ -1,4 +1,19 @@
 {
+ "13": {
+  "name": "milkshake",
+  "portrait": "/photos/13-milkshake-p.webp",
+  "landscape": "/photos/13-milkshake-l.webp"
+ },
+ "14": {
+  "name": "pasta",
+  "portrait": "/photos/14-pasta-p.webp",
+  "landscape": "/photos/14-pasta-l.webp"
+ },
+ "15": {
+  "name": "paratha",
+  "portrait": "/photos/15-paratha-p.webp",
+  "landscape": "/photos/15-paratha-l.webp"
+ },
  "26": {
   "name": "paneer-curry",
   "portrait": "/photos/26-paneer-curry-p.webp",

@@ -28,4 +28,8 @@ All photos are labelled "illustrative photo" in the app (alt text) unless marked
 | 32 | 32-gulab-jamun | Gulab jamun | _to be filled in_ | no |
 | 33 | 33-waffle | Waffles with berries | _to be filled in_ (small website text on the honey dipper) | no |
 
+| 15 | 15-paratha | Lachha paratha | _to be filled in_ | no |
+| 14 | 14-pasta | Creamy penne pasta | _to be filled in_ (contains meat pieces) | no |
+| 13 | 13-milkshake | Freakshakes | _to be filled in_ | no |
+
 Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).
