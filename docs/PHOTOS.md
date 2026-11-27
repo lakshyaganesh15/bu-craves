@@ -37,4 +37,10 @@ All photos are labelled "illustrative photo" in the app (alt text) unless marked
 | 21 | 21-paneer-wrap | Paneer wrap | _to be filled in_ | no |
 | 23 | 23-biryani-pan | Mutton biryani in a kadhai | _to be filled in_ (contains meat) | no |
 
+| 09 | 09-hakka-noodles | Hakka noodles | _to be filled in_ | no |
+| 34 | 34-iced-mocha | Iced mocha (stand-in for mocktails; swap for a mojito) | _to be filled in_ | no |
+| 22 | 22-idli-sambar | Idli with sambar and chutneys | _to be filled in_ | no |
+| 31 | 31-kebab | Kebab on flatbread (meat) | _to be filled in_ | no |
+| 03 | 03-momos | Steamed momos | _to be filled in_ | no |
+
 Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).

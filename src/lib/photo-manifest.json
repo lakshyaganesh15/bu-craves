@@ -19,6 +19,11 @@
   "portrait": "/photos/21-paneer-wrap-p.webp",
   "landscape": "/photos/21-paneer-wrap-l.webp"
  },
+ "22": {
+  "name": "idli-sambar",
+  "portrait": "/photos/22-idli-sambar-p.webp",
+  "landscape": "/photos/22-idli-sambar-l.webp"
+ },
  "23": {
   "name": "biryani-pan",
   "portrait": "/photos/23-biryani-pan-p.webp",
@@ -44,6 +49,11 @@
   "portrait": "/photos/30-soup-p.webp",
   "landscape": "/photos/30-soup-l.webp"
  },
+ "31": {
+  "name": "kebab",
+  "portrait": "/photos/31-kebab-p.webp",
+  "landscape": "/photos/31-kebab-l.webp"
+ },
  "32": {
   "name": "gulab-jamun",
   "portrait": "/photos/32-gulab-jamun-p.webp",
@@ -53,6 +63,11 @@
   "name": "waffle",
   "portrait": "/photos/33-waffle-p.webp",
   "landscape": "/photos/33-waffle-l.webp"
+ },
+ "34": {
+  "name": "iced-mocha",
+  "portrait": "/photos/34-iced-mocha-p.webp",
+  "landscape": "/photos/34-iced-mocha-l.webp"
  },
  "35": {
   "name": "cold-coffee",
@@ -79,6 +94,11 @@
   "portrait": "/photos/02-burger-p.webp",
   "landscape": "/photos/02-burger-l.webp"
  },
+ "03": {
+  "name": "momos",
+  "portrait": "/photos/03-momos-p.webp",
+  "landscape": "/photos/03-momos-l.webp"
+ },
  "04": {
   "name": "biryani",
   "portrait": "/photos/04-biryani-p.webp",
@@ -93,5 +113,10 @@
   "name": "paneer-roll",
   "portrait": "/photos/08-paneer-roll-p.webp",
   "landscape": "/photos/08-paneer-roll-l.webp"
+ },
+ "09": {
+  "name": "hakka-noodles",
+  "portrait": "/photos/09-hakka-noodles-p.webp",
+  "landscape": "/photos/09-hakka-noodles-l.webp"
  }
 }

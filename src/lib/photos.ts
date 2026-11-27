@@ -25,6 +25,8 @@ const ART_TILE: Record<string, string> = {
 /** Best available image for a dish: a real photo when one is listed in the manifest, otherwise a pixel illustration. */
 /** Dish names that deserve their own photo before the generic category photo is used. */
 const NAME_SLOTS: [RegExp, string[]][] = [
+  [/idli|vada\s*sambh?ar/i, ["22"]],
+  [/mocha|iced coffee|cold coffee|latte/i, ["35", "34"]],
   [/pav\s*bh?aa?ji|pao\s*bh?aa?ji/i, ["40"]],
   [/chol[ey]\s*(bhature|kulche|kulcha)|chole\s*bhature|kulcha/i, ["39"]],
   [/wrap/i, ["21"]],
