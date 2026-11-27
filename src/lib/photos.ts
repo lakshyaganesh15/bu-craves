@@ -14,51 +14,73 @@ const M = manifest as Record<string, Entry>;
 /** Photos that show meat. They are used for non-veg dishes (and as decoration in the hero), never for veg or egg dishes. */
 const MEAT_SLOTS = new Set(["02", "14", "23", "25", "31", "38", "44"]);
 
-/** Which photo slot (see docs/PHOTOS.md) stands in for which kind of dish. Missing slots fall back to the pixel illustration. */
-const SLOT_FOR_ART: Record<string, string[]> = {
-  biryani: ["04", "23"], sabzi: ["26", "19"], dal: ["27", "17"], roti: ["29", "19"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["45", "02", "21"],
-  pizza: ["01", "24"], drink: ["13", "35", "34", "36", "05"], dosa: ["07", "22"], roll: ["08", "20", "21"], noodles: ["09", "25"], snack: ["11", "16", "38"],
-  dessert: ["32", "33"], sandwich: ["12", "44"], pasta: ["14"], rice: ["17", "28"], tandoori: ["43", "31"], plate: [],
-};
 const ART_TILE: Record<string, string> = {
   burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink", dessert: "egg-gold",
   sandwich: "burger-ink", roll: "samosa-gold", biryani: "noodles-gold", dosa: "samosa-gold", roti: "chai-sand", thali: "noodles-gold",
   dal: "noodles-cream", rice: "noodles-gold", sabzi: "noodles-cream", soup: "chai-olive", tandoori: "samosa-ink", pasta: "noodles-gold", plate: "noodles-cream",
 };
 
-/** Best available image for a dish: a real photo when one is listed in the manifest, otherwise a pixel illustration. */
-/** Dish names that deserve their own photo before the generic category photo is used. */
-const NAME_SLOTS: [RegExp, string[]][] = [
-  [/paneer.*(tikka|malai|achari)|(tikka|malai|achari).*paneer|paneer\s*kebab/i, ["43"]],
-  [/juice|mosambi|pomegranate|watermelon(?!.*(mojito|tea))|pineapple(?!.*shake)/i, ["36"]],
-  [/mojito|mocktail|lemonade|lime|soda|blue lagoon|curacao|banta|khatta|cooler|crusher/i, ["42"]],
-  [/fries|wedges/i, ["16"]],
-  [/\begg|omelette|bhurji/i, ["37"]],
-  [/bento|chow box|rice bowl|fried rice/i, ["25"]],
-  [/cappuccino|latte|espresso|americano|hot coffee|filter coffee/i, ["05"]],
-  [/dal.*rice|rice.*dal|jeera rice/i, ["17"]],
+/** Photos of vegetarian-only dishes: never used for non-veg or egg dishes. */
+const VEG_ONLY_SLOTS = new Set(["08", "09", "12", "21", "22", "26", "27", "43"]);
+
+/**
+ * Ordered rules: the FIRST rule whose pattern matches the dish name decides which photo slots may be used.
+ * If the rule matches but no listed photo suits the dish's diet, the dish gets a pixel illustration rather than a wrong photo.
+ * Nothing matches by category alone, so a photo only appears when it really shows that kind of dish.
+ */
+const RULES: [RegExp, string[]][] = [
+  [/pa+[ov]\s*bh?aa?ji/i, ["40"]],
+  [/chol[ey]y?\s*(bhature|kulche|kulcha)|kulcha|bhature|channa kulcha/i, ["39"]],
   [/spring\s*roll|cigar/i, ["41"]],
+  [/momo/i, ["03"]],
   [/nachos/i, ["38"]],
+  [/fries|wedges/i, ["16"]],
   [/samosa|kachori/i, ["11"]],
+  [/sandwich|\bsub\b/i, ["12", "44"]],
+  [/burger/i, ["45", "02"]],
+  [/pizza/i, ["01"]],
+  [/\bwrap\b/i, ["21"]],
+  [/\broll\b|kathi/i, ["08"]],
+  [/biryani/i, ["04", "23"]],
+  [/idli|vada\s*sambh?ar|sambh?ar/i, ["22"]],
+  [/dosa|uttapam/i, ["07"]],
+  [/soup/i, ["30"]],
+  [/naan|roti|chapati|bread(?!.*(omelette|pakora))/i, ["29"]],
+  [/paneer.*(tikka|malai|achari|kebab)|(tikka|malai).*paneer|chaap|chap\b|tandoori mushroom|hara bhara|dahi kebab/i, ["43", "31"]],
+  [/tikka|tandoori|afgh?ani|kebab|kabab|tangdi|tangri|seekh|wings|lollypop|lollipop|drumstick|k2fc/i, ["31"]],
+  [/chil+[iy]\s*paneer|paneer\s*chil+[iy]/i, ["43"]],
+  [/\bdal\b|daal|rajma|kadhi|chole\s*masala|choley|chana masala|panchmel/i, ["27"]],
+  [/paneer|korma|lababdar|makhani|kolhapuri|dhania|kadhai|matar|mushroom|assorted veg|aalu gobhi|aloo gobhi/i, ["26"]],
+  [/parantha|paratha/i, ["15"]],
+  [/thali|combo|mini meal|\bmeal\b/i, ["06", "19"]],
+  [/bento|chow box|fried rice|hakka.*gravy|chicken (hakka|chowmein|singapore|chopsuey|fried rice|manchurian)|chilly chicken|chilli chicken/i, ["25"]],
+  [/noodle|chowmein|hakka|singapo+re|chopsuey/i, ["09", "25"]],
+  [/pasta|macron?i/i, ["14"]],
+  [/omelette|bhurji|egg curry|boiled egg|^egg\b/i, ["37"]],
+  [/\brice\b|pulao/i, ["17"]],
+  [/gulab\s*jamun|gulaab|jamun/i, ["32"]],
+  [/waffle/i, ["33"]],
+  [/cold coffee|iced|\bice latte\b|ice mocha|americano|coffee with ice/i, ["35"]],
+  [/mocha|frappe/i, ["34"]],
+  [/cappuccino|\blatte\b|espresso|hot coffee|filter coffee|black coffee|hot.*coffee|irish hot|tiramisu hot/i, ["05"]],
+  [/shake|smoothie/i, ["13"]],
+  [/juice/i, ["36"]],
+  [/ice(d)?\s*tea|green iced tea/i, []],
   [/\bchai\b|\btea\b/i, ["10"]],
-  [/idli|vada\s*sambh?ar/i, ["22"]],
-  [/mocha|iced coffee|cold coffee|latte/i, ["35", "34"]],
-  [/pav\s*bh?aa?ji|pao\s*bh?aa?ji/i, ["40"]],
-  [/chol[ey]\s*(bhature|kulche|kulcha)|chole\s*bhature|kulcha/i, ["39"]],
-  [/wrap/i, ["21"]],
-  [/paneer.*roll|roll.*paneer/i, ["08"]],
+  [/classic mint mojito|mint mojito|green apple|fresh lime|lime soda|lime water|lime twist|lemonade|lemon soda|lemon water|blue lagoon|\bsoda\b/i, ["42"]],
 ];
 
+/** Best photo for a dish, or a pixel illustration when no photo fits. `pref` keeps meat photos off veg dishes and veg-only photos off non-veg ones. */
 export function imageFor(category: string, name: string, shape: "portrait" | "landscape" = "portrait", pref: FoodPref = "unspecified"): FoodTile {
-  const key = artKey(category, name);
-  const named = NAME_SLOTS.find(([re]) => re.test(name))?.[1] ?? [];
-  let slots = [...named, ...(SLOT_FOR_ART[key] ?? [])];
+  let slots = RULES.find(([re]) => re.test(name))?.[1] ?? [];
   if (pref === "veg" || pref === "egg") slots = slots.filter((x) => !MEAT_SLOTS.has(x));
-  else if (pref === "non_veg") slots = [...slots.filter((x) => MEAT_SLOTS.has(x)), ...slots.filter((x) => !MEAT_SLOTS.has(x))];
+  if (pref === "non_veg" || pref === "egg") slots = slots.filter((x) => !VEG_ONLY_SLOTS.has(x));
+  if (pref === "non_veg") slots = [...slots.filter((x) => MEAT_SLOTS.has(x)), ...slots.filter((x) => !MEAT_SLOTS.has(x))];
   for (const slot of slots) {
     const e = M[slot];
     if (e) return { src: shape === "portrait" ? e.portrait : e.landscape, label: `${name} (illustrative photo)`, kind: "photo" };
   }
+  const key = artKey(category, name);
   return { src: `/photos/tiles/${ART_TILE[key] ?? "noodles-cream"}.webp`, label: `${name} (illustration)`, kind: "illustration" };
 }
 

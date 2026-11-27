@@ -1,22 +1,50 @@
 import { describe, expect, it } from "vitest";
 import { imageFor } from "@/lib/photos";
 
-describe("photo matching respects diet", () => {
+const slot = (c: string, n: string, pref: any = "unspecified") => {
+  const i = imageFor(c, n, "portrait", pref);
+  return i.kind === "photo" ? /\/(\d+)-/.exec(i.src)![1] : "illustration";
+};
+
+describe("photo matching is strict and diet-aware", () => {
   it("never shows a meat photo for veg or egg dishes", () => {
+    const meat = new Set(["02", "14", "23", "25", "31", "38", "44"]);
     for (const pref of ["veg", "egg"] as const)
-      for (const [c, n] of [["Biryani", "Veg Biryani"], ["Sandwich", "Veg Sandwich"], ["Snacks", "Nachos"], ["Pasta", "White Pasta"], ["Burger", "Veg Burger"], ["Tandoori", "Paneer Tikka"]]) {
-        const src = imageFor(c, n, "portrait", pref).src;
-        expect(src, `${n} (${pref})`).not.toMatch(/\/(02-burger|14-pasta|23-biryani-pan|25-bento-box|31-kebab|38-nachos|44-deli-sandwich-ham)-/);
-      }
+      for (const [c, n] of [["Biryani", "Veg Biryani"], ["Sandwich", "Veg Sandwich"], ["Snacks", "Nachos"], ["Pasta", "White Pasta"], ["Burger", "Veg Burger"], ["Tandoori", "Paneer Tikka"], ["Chinese", "Veg Fried Rice"]])
+        expect(meat.has(slot(c, n, pref)), `${n} (${pref})`).toBe(false);
   });
-  it("prefers meat photos for non-veg dishes", () => {
-    expect(imageFor("Burger", "Chicken Burger", "portrait", "non_veg").src).toContain("02-burger");
-    expect(imageFor("Burger", "Veg Burger", "portrait", "veg").src).toContain("45-burger");
-    expect(imageFor("Sandwich", "Chicken Tikka Sandwich", "portrait", "non_veg").src).toContain("44-deli");
-    expect(imageFor("Biryani", "Chicken Biryani", "portrait", "non_veg").src).toContain("23-biryani");
+  it("never shows a veg-only photo for non-veg or egg dishes", () => {
+    const veg = new Set(["08", "09", "12", "21", "22", "26", "27", "43"]);
+    for (const [c, n, p] of [["Rolls", "Chicken Tikka Roll", "non_veg"], ["Rolls", "Egg Roll", "egg"], ["Main Course", "Butter Chicken", "non_veg"], ["Chinese", "Chicken Hakka Noodles", "non_veg"], ["Rolls", "Chicken Shawarma Wrap", "non_veg"]] as const)
+      expect(veg.has(slot(c, n, p)), n).toBe(false);
   });
-  it("uses named photos and falls back to an illustration", () => {
-    expect(imageFor("Sabzi", "Pav Bhaji", "portrait", "veg").src).toContain("40-pav-bhaji");
-    expect(imageFor("Other", "Sample item", "portrait", "unspecified").kind).toBe("illustration");
+  it("fixes the wrong matches found in the audit", () => {
+    expect(slot("Drinks", "Black Currant Mojito", "veg")).toBe("illustration");
+    expect(slot("Drinks", "Classic Mint Mojito", "veg")).toBe("42");
+    expect(slot("Cakes", "Black Forest Cake")).toBe("illustration");
+    expect(slot("Desserts", "Gulab Jamun", "veg")).toBe("32");
+    expect(slot("Drinks", "Strawberry Ice Tea", "veg")).toBe("illustration");
+    expect(slot("Drinks", "Masala Chai", "veg")).toBe("10");
+    expect(slot("Chinese", "Chinese Platter - Veg / Non Veg")).not.toBe("05");
+    expect(slot("Cakes", "Pineapple Cake")).toBe("illustration");
+    expect(slot("Street Food", "Vada Pao", "veg")).not.toBe("07");
+    expect(slot("Main Course", "Dal Makhani", "veg")).toBe("27");
+    expect(slot("Roti", "Aloo Pyaz Parantha with Curd & Pickle", "veg")).toBe("15");
+    expect(slot("Drinks", "Hot Chocolate", "veg")).toBe("illustration");
+    expect(slot("Drinks", "Bottled Water", "veg")).toBe("illustration");
+    expect(slot("Burger", "Egg & Mayo Burger", "egg")).toBe("45");
+  });
+  it("matches the clear cases", () => {
+    expect(slot("Burger", "Chicken Burger", "non_veg")).toBe("02");
+    expect(slot("Burger", "Veg Burger", "veg")).toBe("45");
+    expect(slot("Sandwich", "Chicken Tikka Sandwich", "non_veg")).toBe("44");
+    expect(slot("Biryani", "Chicken Biryani", "non_veg")).toBe("23");
+    expect(slot("Sabzi", "Pav Bhaji", "veg")).toBe("40");
+    expect(slot("Main Course", "Paneer Lababdar", "veg")).toBe("26");
+    expect(slot("Tandoori", "Chicken Tikka", "non_veg")).toBe("31");
+    expect(slot("Tandoori", "Paneer Tikka", "veg")).toBe("43");
+    expect(slot("Drinks", "Cold Coffee", "veg")).toBe("35");
+    expect(slot("Drinks", "Mango Shake", "veg")).toBe("13");
+    expect(slot("Other", "Sample item - edit me")).toBe("illustration");
   });
 });
