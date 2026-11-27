@@ -19,9 +19,19 @@
   "portrait": "/photos/30-soup-p.webp",
   "landscape": "/photos/30-soup-l.webp"
  },
+ "35": {
+  "name": "cold-coffee",
+  "portrait": "/photos/35-cold-coffee-p.webp",
+  "landscape": "/photos/35-cold-coffee-l.webp"
+ },
  "04": {
   "name": "biryani",
   "portrait": "/photos/04-biryani-p.webp",
   "landscape": "/photos/04-biryani-l.webp"
+ },
+ "08": {
+  "name": "paneer-roll",
+  "portrait": "/photos/08-paneer-roll-p.webp",
+  "landscape": "/photos/08-paneer-roll-l.webp"
  }
 }

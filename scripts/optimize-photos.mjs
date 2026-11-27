@@ -11,8 +11,12 @@ for (const f of readdirSync("photos-source").filter((f) => /\.(jpe?g|png|webp|av
   const m = /^(\d+)-(.+)$/.exec(base);
   if (!m) { console.log("skip (name must start with a slot number):", f); continue; }
   const src = path.join("photos-source", f);
-  await sharp(src).rotate().resize(800, 1000, { fit: "cover", position: "attention" }).webp({ quality: 76 }).toFile(`public/photos/${base}-p.webp`);
-  await sharp(src).rotate().resize(1200, 675, { fit: "cover", position: "attention" }).webp({ quality: 76 }).toFile(`public/photos/${base}-l.webp`);
+  // never enlarge: low-resolution sources keep their natural size (crop ratios stay 4:5 and 16:9)
+  const { width: W0, height: H0 } = await sharp(src).rotate().metadata();
+  const fit = (ratio, maxW) => { let w = Math.min(maxW, W0), h = Math.round(w / ratio); if (h > H0) { h = H0; w = Math.round(h * ratio); } return [w, h]; };
+  const [pw, ph] = fit(0.8, 800), [lw, lh] = fit(16 / 9, 1200);
+  await sharp(src).rotate().resize(pw, ph, { fit: "cover", position: "attention" }).webp({ quality: 76 }).toFile(`public/photos/${base}-p.webp`);
+  await sharp(src).rotate().resize(lw, lh, { fit: "cover", position: "attention" }).webp({ quality: 76 }).toFile(`public/photos/${base}-l.webp`);
   manifest[m[1]] = { name: m[2], portrait: `/photos/${base}-p.webp`, landscape: `/photos/${base}-l.webp` };
   console.log("wrote", base);
 }

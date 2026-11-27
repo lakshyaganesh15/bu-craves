@@ -19,3 +19,7 @@ All photos are labelled "illustrative photo" in the app (alt text) unless marked
 | 27 | 27-dal | Dal tadka | _to be filled in_ | no |
 | 29 | 29-garlic-naan | Garlic naan | _to be filled in_ | no |
 | 30 | 30-soup | Soup | _to be filled in_ | no |
+| 08 | 08-paneer-roll | Paneer tikka roll | _to be filled in_ (looks AI-generated: label as illustrative) | no |
+| 35 | 35-cold-coffee | Iced coffee | _to be filled in_ (low resolution, 431 px wide) | no |
+
+Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).
