@@ -4,17 +4,21 @@
 // change `kind` to "photo" and point `src` at them. Nothing else in the app needs to change.
 import manifest from "./photo-manifest.json";
 import { artKey } from "@/components/art/DishArt";
+import type { FoodPref } from "./types";
 
 export interface FoodTile { src: string; label: string; kind: "illustration" | "photo" }
 
 type Entry = { name: string; portrait: string; landscape: string };
 const M = manifest as Record<string, Entry>;
 
+/** Photos that show meat. They are used for non-veg dishes (and as decoration in the hero), never for veg or egg dishes. */
+const MEAT_SLOTS = new Set(["02", "14", "23", "25", "31", "38", "44"]);
+
 /** Which photo slot (see docs/PHOTOS.md) stands in for which kind of dish. Missing slots fall back to the pixel illustration. */
 const SLOT_FOR_ART: Record<string, string[]> = {
   biryani: ["04", "23"], sabzi: ["26", "19"], dal: ["27", "17"], roti: ["29", "19"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["02", "21"],
   pizza: ["01", "24"], drink: ["13", "35", "34", "36", "05"], dosa: ["07", "22"], roll: ["08", "20", "21"], noodles: ["09", "25"], snack: ["11", "16", "38"],
-  dessert: ["32", "33"], sandwich: ["12"], pasta: ["14"], rice: ["17", "28"], tandoori: ["43", "31"], plate: [],
+  dessert: ["32", "33"], sandwich: ["12", "44"], pasta: ["14"], rice: ["17", "28"], tandoori: ["43", "31"], plate: [],
 };
 const ART_TILE: Record<string, string> = {
   burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink", dessert: "egg-gold",
@@ -45,10 +49,13 @@ const NAME_SLOTS: [RegExp, string[]][] = [
   [/paneer.*roll|roll.*paneer/i, ["08"]],
 ];
 
-export function imageFor(category: string, name: string, shape: "portrait" | "landscape" = "portrait"): FoodTile {
+export function imageFor(category: string, name: string, shape: "portrait" | "landscape" = "portrait", pref: FoodPref = "unspecified"): FoodTile {
   const key = artKey(category, name);
   const named = NAME_SLOTS.find(([re]) => re.test(name))?.[1] ?? [];
-  for (const slot of [...named, ...(SLOT_FOR_ART[key] ?? [])]) {
+  let slots = [...named, ...(SLOT_FOR_ART[key] ?? [])];
+  if (pref === "veg" || pref === "egg") slots = slots.filter((x) => !MEAT_SLOTS.has(x));
+  else if (pref === "non_veg") slots = [...slots.filter((x) => MEAT_SLOTS.has(x)), ...slots.filter((x) => !MEAT_SLOTS.has(x))];
+  for (const slot of slots) {
     const e = M[slot];
     if (e) return { src: shape === "portrait" ? e.portrait : e.landscape, label: `${name} (illustrative photo)`, kind: "photo" };
   }

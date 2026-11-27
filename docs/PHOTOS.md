@@ -50,7 +50,7 @@ All stock photos come from **Pexels** (https://www.pexels.com), used under the P
 | 17 | 17-dal-rice | Dal with jeera rice | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
 | 06 | 06-thali | North Indian thali with naan and papad | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
 | 19 | 19-mess-thali | Home-style thali (roti, sabzi, raita) | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
-| — | 90-deli-sandwich-ham | Deli sandwich with ham | not used (contains ham; kept for reference) | no |
+| 44 | 44-deli-sandwich-ham | Deli sandwich with ham | Pexels | no (non-veg dishes only) |
 | 11 | 11-samosa | Samosas | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
 | 10 | 10-chai | Masala chai | Pexels (assumed; the sender said all photos are from Pexels except some, still to be listed) | no |
 
@@ -61,6 +61,8 @@ All stock photos come from **Pexels** (https://www.pexels.com), used under the P
 | 36 | 36-juice | Fresh juices | Pexels | no |
 | 42 | 42-mojito | Mint mojito (extra slot) | Pexels | no |
 | 43 | 43-paneer-tikka | Paneer tikka skewers (extra slot) | Pexels | no |
+
+Diet matching: photos showing meat (slots 02, 14, 23, 25, 31, 38, 44) are used only for non-veg dishes or as hero decoration, never for veg or egg dishes (`MEAT_SLOTS` in `src/lib/photos.ts`).
 
 Not used: two duplicate files (fries, bento box) sent again.
  a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).

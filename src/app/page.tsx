@@ -27,7 +27,7 @@ export default async function Home() {
     { href: "/places?type=restaurant", index: "03", title: "Outside Restaurants", blurb: "Delivered to the gate, with food and delivery rated apart", count: countBy("restaurant"), tiles: CATEGORY_TILES.restaurant },
   ];
   const trending: TrendingItem[] = top.map((t) => {
-    const img = imageFor(t.dish.category, t.dish.name);
+    const img = imageFor(t.dish.category, t.dish.name, "portrait", t.dish.food_pref);
     return { id: t.dish.id, href: `/places/${t.place.slug}`, dish: t.dish.name, place: t.place.name, rating: t.stats.avg_quality ?? 0, reviews: t.stats.review_count, image: img.src, imageLabel: img.label };
   });
   const stats = [

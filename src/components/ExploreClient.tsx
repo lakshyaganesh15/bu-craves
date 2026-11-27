@@ -140,8 +140,8 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                 )}
                 {featured && (
                   <div className="mb-3">
-                    <FeaturedCard href={`/places/${r.placeSlug}`} image={imageFor(r.category, r.dishName, "landscape").src}
-                      imageLabel={imageFor(r.category, r.dishName, "landscape").label} category={r.category} name={r.dishName}>{null}</FeaturedCard>
+                    <FeaturedCard href={`/places/${r.placeSlug}`} image={imageFor(r.category, r.dishName, "landscape", r.foodPref).src}
+                      imageLabel={imageFor(r.category, r.dishName, "landscape", r.foodPref).label} category={r.category} name={r.dishName}>{null}</FeaturedCard>
                   </div>
                 )}
                 <div className="flex items-start gap-4">

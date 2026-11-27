@@ -120,7 +120,7 @@ Push to GitHub → import in Vercel → add the env vars → deploy. Details in 
 
 ## Test cases
 
-Run the automated suite with `npm test` (61 tests) and the build with `npm run build`.
+Run the automated suite with `npm test` (64 tests) and the build with `npm run build`.
 
 | # | Case | How it is checked |
 | --- | --- | --- |
