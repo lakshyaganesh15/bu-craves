@@ -1268,24 +1268,6 @@
    ]
   ],
   [
-   "steamed rice|jeera rice|onion rice",
-   [
-    "159"
-   ]
-  ],
-  [
-   "pulao",
-   [
-    "160"
-   ]
-  ],
-  [
-   "\\brice\\b|pulao",
-   [
-    "17"
-   ]
-  ],
-  [
    "laddoo|laddu",
    [
     "147"
@@ -1310,6 +1292,24 @@
    ]
   ],
   [
+   "steamed rice|jeera rice|onion rice",
+   [
+    "159"
+   ]
+  ],
+  [
+   "pulao",
+   [
+    "160"
+   ]
+  ],
+  [
+   "\\brice\\b|pulao",
+   [
+    "17"
+   ]
+  ],
+  [
    "gulab\\s*jamun|gulaab|jamun",
    [
     "32"
@@ -1328,7 +1328,7 @@
    ]
   ],
   [
-   "pa+ni\\s*pu+ri|golgappa|puchka",
+   "pa+ni\\s*(pu+ri|po+ri)|golgappa|puchka",
    [
     "145"
    ]
