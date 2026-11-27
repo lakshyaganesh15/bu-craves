@@ -4,7 +4,7 @@ import { saveDish, savePlace } from "@/actions/admin";
 import { FOOD_PREF_LABEL, PLACE_TYPE_LABEL, type FoodPref, type PlaceType } from "@/lib/types";
 
 export interface AdminPlace { id: string; name: string; type: PlaceType; description: string; active: boolean }
-export interface AdminDish { id: string; placeId: string; name: string; category: string; price: number | null; foodPref: FoodPref; verified: boolean; active: boolean }
+export interface AdminDish { id: string; placeId: string; name: string; category: string; price: number | null; priceNote: string | null; foodPref: FoodPref; verified: boolean; active: boolean }
 
 function Notice({ r }: { r: { ok: boolean; text: string } | null }) {
   if (!r) return null;
@@ -61,7 +61,7 @@ function DishForm({ places, dishes }: { places: AdminPlace[]; dishes: AdminDish[
       const f = new FormData(e.currentTarget);
       start(async () => {
         const r = await saveDish({
-          id: id || undefined, placeId, name: f.get("name"), category: f.get("category"), price: f.get("price"),
+          id: id || undefined, placeId, name: f.get("name"), category: f.get("category"), price: f.get("price"), priceNote: f.get("priceNote"),
           foodPref: f.get("foodPref"), verified: f.get("verified") === "on", active: f.get("active") === "on",
         });
         setMsg({ ok: r.ok, text: r.ok ? r.message ?? "Saved." : r.error ?? "Failed." });
@@ -85,6 +85,8 @@ function DishForm({ places, dishes }: { places: AdminPlace[]; dishes: AdminDish[
         <div><label htmlFor="d-price" className="mb-1 block text-sm font-semibold">Price (₹, optional)</label>
           <input id="d-price" name="price" type="number" inputMode="decimal" min={0} max={100000} step="0.5" defaultValue={cur?.price ?? ""} className="input" /></div>
       </div>
+      <div><label htmlFor="d-note" className="mb-1 block text-sm font-semibold">Price note <span className="font-normal text-ink/45">(optional, e.g. Half ₹140)</span></label>
+        <input id="d-note" name="priceNote" maxLength={80} defaultValue={cur?.priceNote ?? ""} className="input" /></div>
       <div><label htmlFor="d-pref" className="mb-1 block text-sm font-semibold">Food preference</label>
         <select id="d-pref" name="foodPref" defaultValue={cur?.foodPref ?? "unspecified"} className="input">
           {(Object.keys(FOOD_PREF_LABEL) as FoodPref[]).map((p) => <option key={p} value={p}>{FOOD_PREF_LABEL[p]}</option>)}

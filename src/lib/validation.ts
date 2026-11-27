@@ -97,9 +97,11 @@ export function validateDishInput(raw: Record<string, unknown>) {
     if (!Number.isFinite(p) || p < 0 || p > 100000) return { error: "Price must be a number between 0 and 100000." } as const;
     price = Math.round(p * 100) / 100;
   }
+  const priceNote = typeof raw.priceNote === "string" ? raw.priceNote.trim() : "";
+  if (priceNote.length > 80) return { error: "Price note must be 80 characters or fewer." } as const;
   return {
     value: {
-      placeId: raw.placeId, name, category, price, foodPref: raw.foodPref as FoodPref,
+      placeId: raw.placeId, name, category, price, priceNote: priceNote || null, foodPref: raw.foodPref as FoodPref,
       verified: raw.verified === true || raw.verified === "on",
       active: raw.active === true || raw.active === "on",
     },

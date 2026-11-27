@@ -1,6 +1,6 @@
 # BU Craves — hand-off / resume notes
 
-Read this first when resuming work (new session or new person). Last updated at the end of day 1.
+Read this first when resuming work (new session or new person). Last updated on day 2 (outlet menus imported).
 Repo: `github.com/lakshyaganesh15/bu-craves` (private, branch `main`). Submission deadline: ~30 hours after this note was written.
 
 ## 1. What BU Craves is
@@ -16,7 +16,7 @@ Stack: Next.js 15 (App Router) · TypeScript · Tailwind 4 · Supabase (Postgres
 - Feature 1 (done): weekly menu by day and meal with real mess timings (Breakfast 7:30–9:30, Lunch 12–3, Evening Snacks 5–6, Dinner 8–10 PM IST), "Serving now", "On the menu today" on Home, quick problem/praise tags (24 tags, `src/lib/tags.ts`, kept in sync with a DB constraint by a test), tags and meal feed the AI report.
 - AI report: `/api/report`, Gemini via REST, schema-validated, rejects invented numbers, falls back to real DB stats, rate-limited, min 3 reviews, exact friendly message when too few. Model via `AI_MODEL` (default `gemini-flash-latest`).
 - Design v1: Fraunces + Plus Jakarta Sans (npm fontsource), cream/burnt-orange system, illustrated dish/place tiles in `src/components/art/`, arch hero with slow crossfade (`src/lib/hero.ts`, images in `public/hero/` are **self-generated illustrations**).
-- Tests: `npm test` → 55 tests passing. `npm run build` and `npm run typecheck` clean.
+- Tests: `npm test` → 61 tests passing. `npm run build` and `npm run typecheck` clean.
 
 ## 3. Where the owner (user) is
 Done by the user: Supabase project created (Mumbai), `schema.sql` + `seed.sql` run (15 places visible), keys in `.env.local`, app runs on localhost:3000, GitHub repo connected, VS Code clone working.
@@ -33,10 +33,18 @@ Nothing has been tested against the real Supabase/Gemini yet; all automated test
 
 How the user updates: `git pull` → (re-run schema.sql if the SQL changed) → `npm run dev`. Their local clone has nested folders `Desktop/bu-craves/bu-craves` (inner one has package.json). If `git pull` complains about `package-lock.json`: `git checkout package-lock.json` first.
 
+## 3b. Day 2 update — outlet menus imported
+- User sent a 15-page PDF of menu boards. Mapping used: Snapeats = Snapeats; **Kathi = Infinity Kitchens** (incl. the drinks sheet and cakes); **Paid Mess = Calcutta's Chef**; B2B = Bukhara 2 Beijing (only the Bukhara half is legible; **Beijing cuisine pages 11-12 are washed out by glare — ask for a re-photo**); **Quench = the cafe menu (shakes, mocktails, juices, waffles, wraps, subs)** (assumed; confirm); Southern = dosa menu. **House of Chow: no menu was in the PDF.**
+- Data lives in `supabase/data/outlet_menus.txt` → `python3 scripts/gen-outlet-menus.py` → `supabase/seed_outlet_menus.sql` (idempotent upsert, retires the first seed's placeholder dishes, sets descriptions). 588 dishes; 10 have no price (not legible). `price_inr` = standard/full portion; other sizes go in the new `dishes.price_note` column.
+- Quench cafe menu: burgers, pastas, fries and some sandwiches are partly hidden by reflections, so they are NOT imported (listed in the text file's header comment only). Re-photo would complete them.
+- Mess menu: user cannot supply the other days (portal updates daily), so the demo weekly menu for Gobble Mess stays (only Friday official).
+- New UI for big menus: Explore "Show more", place-page dish search + category chips (`PlaceDishes`), rate-screen dish search; new DishArt illustrations (momos, burger, sandwich, pasta, drink, dessert, soup, tandoori, snack).
+- User must (on Supabase): re-run `schema.sql` (adds `price_note`), then run `seed_outlet_menus.sql`.
+
 ## 4. NEXT (priority order for the remaining ~30 h)
 The user also has limited AI usage credits, so keep batches efficient.
 
-1. **Food-joint menus.** The user will send exact menus for campus food points (Quench, Southern, Snapeatz, House of Chow, Kathi, B2B) and nearby/outside restaurants. Load them as seed SQL (like `seed_mess_menu_demo.sql`: dishes with category, veg/non-veg/egg, **price**, unverified) via a small generator script. Leave anything missing blank — never invent. Remember the existing seed has placeholder dishes ("Sample item - edit me") to deactivate/replace, and one Biryani per restaurant.
+1. ~~Food-joint menus~~ (DONE on day 2, see 3b). Remaining: House of Chow menu, B2B Beijing cuisine, Quench burgers/pastas/fries, outside restaurants' menus (for recommendations). Original note: The user will send exact menus for campus food points (Quench, Southern, Snapeatz, House of Chow, Kathi, B2B) and nearby/outside restaurants. Load them as seed SQL (like `seed_mess_menu_demo.sql`: dishes with category, veg/non-veg/egg, **price**, unverified) via a small generator script. Leave anything missing blank — never invent. Remember the existing seed has placeholder dishes ("Sample item - edit me") to deactivate/replace, and one Biryani per restaurant.
 2. **Feature 2 — manager logins/dashboards.** New role `manager` tied to specific place(s). Plan agreed with the user: admin pre-approves a manager email + place (table e.g. `manager_invites`); the manager signs up normally; DB trigger lets approved non-Bennett emails register and sets role/place; RLS limits a manager to their own place(s); managers can edit their own menu/prices, see tag counts, per-meal and weekly trend, the AI report; they never see reviewer identity; cannot remove reviews. Advise turning email confirmation ON for real use.
 3. **Feature 3 — "Ask Food AI" recommendations** ("I want pizza" → ranked places with reasons from real ratings, delivery, price, review count; "not enough reviews yet" when empty; Gemini only parses intent, ranking comes from the DB).
 4. **Design v2 + real photos.** The user will send reference screenshots and real food photos (biryani, momos, thali, etc.). Replace `public/hero/*` and `src/lib/hero.ts`, rebuild the layout to match references (borrow layout ideas only, no brand assets). Photos arrive as chat attachments (readable from the session's `images/` folder); compress with `sharp`.
@@ -57,7 +65,7 @@ The user also has limited AI usage credits, so keep batches efficient.
 ```bash
 npm install            # once
 npm run dev            # http://localhost:3000
-npm test               # 55 tests (PGlite + mocks)
+npm test               # 61 tests (PGlite + mocks)
 npm run typecheck
 npm run build          # needs NEXT_PUBLIC_SUPABASE_URL / _ANON_KEY (dummy values are fine for a build)
 ```

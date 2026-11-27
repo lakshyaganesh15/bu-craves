@@ -28,6 +28,7 @@ Food is a daily pain point on campus. Complaints about the mess live in WhatsApp
 - Place pages: ratings, review count, dishes, best / lowest rated dishes, most "Never Again" dishes, recent reviews with **Report**, **Rate** and **Generate AI Report**.
 - **Weekly menu by day and meal** (breakfast, lunch, evening snacks, dinner) for the mess and food points, edited by admins; "On the menu today" on Home; a day switcher on place pages; ratings remember which meal they are about. Meal windows follow the mess timings (breakfast 7:30–9:30, lunch 12–3, snacks 5–6, dinner 8–10 PM, India time) and drive the "Serving now" tag.
 - **Quick problem tags** ("Too spicy", "Served cold", "Cheap quality", "Artificial taste", …; delivery tags for restaurants) next to stars and comment. Tag counts are shown on place pages and fed to the AI report, so managers see exactly what was wrong with which dish and at which meal.
+- **Real outlet menus and prices** for six campus outlets (about 590 dishes; sizes such as Half/Full are shown as a price note), with search, category filters and "show more" so 170-dish menus stay easy to use; new illustrated tiles for burgers, momos, drinks, desserts and more.
 - Quick rating screen; same-day second rating edits instead of duplicating (unique per user + dish + India calendar day, enforced in the DB).
 - Profile: my reviews (edit / delete), logout. Admin: add/edit places & dishes (with prices), moderate reported reviews (Remove / Dismiss).
 - Honest ratings: "Not Yet Rated" (never 0 stars), review counts, "Limited Reviews" below the minimum (default 3) and excluded from Top Rated, "Loved by students" badge, no invented data. Seed data has **no fake reviews**.
@@ -102,7 +103,7 @@ Push to GitHub → import in Vercel → add the env vars → deploy. Details in 
 
 ## Test cases
 
-Run the automated suite with `npm test` (55 tests) and the build with `npm run build`.
+Run the automated suite with `npm test` (61 tests) and the build with `npm run build`.
 
 | # | Case | How it is checked |
 | --- | --- | --- |

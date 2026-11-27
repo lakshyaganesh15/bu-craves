@@ -19,7 +19,7 @@ export default async function AdminPage() {
   const supabase = await createClient();
   const [{ data: places }, { data: dishes }, { data: reports }, { data: menuRows }] = await Promise.all([
     supabase.from("places").select("id, name, type, description, active").order("name"),
-    supabase.from("dishes").select("id, place_id, name, category, price_inr, food_pref, verified, active").order("name").limit(2000),
+    supabase.from("dishes").select("id, place_id, name, category, price_inr, price_note, food_pref, verified, active").order("name").limit(2000),
     supabase.from("review_reports")
       .select("id, reason, created_at, reviews(quality_rating, delivery_rating, comment, dishes(name), places(name))")
       .eq("status", "pending").order("created_at", { ascending: false }).limit(100),
@@ -28,7 +28,7 @@ export default async function AdminPage() {
 
   const ap: AdminPlace[] = (places ?? []).map((p) => ({ id: p.id, name: p.name, type: p.type, description: p.description, active: p.active }));
   const ad: AdminDish[] = (dishes ?? []).map((d) => ({
-    id: d.id, placeId: d.place_id, name: d.name, category: d.category, price: toNum(d.price_inr), foodPref: d.food_pref, verified: d.verified, active: d.active,
+    id: d.id, placeId: d.place_id, name: d.name, category: d.category, price: toNum(d.price_inr), priceNote: d.price_note ?? null, foodPref: d.food_pref, verified: d.verified, active: d.active,
   }));
   const menuItems: AdminMenuItem[] = (menuRows ?? []).map((m) => ({ id: m.id, placeId: m.place_id, dishId: m.dish_id, weekday: Number(m.weekday), meal: m.meal as Meal }));
   const items: ReportItem[] = (reports ?? []).flatMap((r) => {

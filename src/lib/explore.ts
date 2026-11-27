@@ -6,6 +6,7 @@ export interface ExploreRow {
   dishName: string;
   category: string;
   price: number | null;
+  priceNote: string | null;
   foodPref: FoodPref;
   verified: boolean;
   placeSlug: string;

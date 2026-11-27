@@ -41,6 +41,8 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
     return fallback;
   };
   const [meal, setMeal] = useState<Meal>(() => (initialMeal ?? (initialDishId ? mealFor(initialDishId, clockMeal) : clockMeal)));
+  const [dishQuery, setDishQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ mode: "created" | "updated"; slug: string } | null>(null);
   const [pending, start] = useTransition();
@@ -50,11 +52,17 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
     .filter((d) => d.placeId === placeId)
     .sort((a, b) => Number(menuByDish.has(b.id)) - Number(menuByDish.has(a.id)) || a.name.localeCompare(b.name));
   const isRestaurant = place?.type === "restaurant";
+  const dq = dishQuery.trim().toLowerCase();
+  const matching = dq ? placeDishes.filter((d) => d.name.toLowerCase().includes(dq) || d.category.toLowerCase().includes(dq)) : placeDishes;
+  const LIMIT = 12;
+  let listed = dq || showAll ? matching : matching.slice(0, LIMIT);
+  const picked = placeDishes.find((d) => d.id === dishId);
+  if (picked && !listed.some((d) => d.id === picked.id)) listed = [picked, ...listed];
   const existing = dishId ? todayMap.get(dishId) : undefined;
   const step = !place ? 1 : !dishId ? 2 : 3;
 
   function pickPlace(id: string) {
-    setPlaceId(id); setError("");
+    setPlaceId(id); setError(""); setDishQuery(""); setShowAll(false);
     const ds = dishes.filter((d) => d.placeId === id);
     const first = ds.length === 1 ? ds[0].id : "";
     setDishId(first); setDraft(draftFor(first));
@@ -127,8 +135,16 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
           {placeDishes.length === 0 ? (
             <p className="text-sm text-ink/60">No dishes listed here yet. An admin can add some.</p>
           ) : (
+            <>
+            {placeDishes.length > 8 && (
+              <div className="mb-3">
+                <label htmlFor="dish-search" className="sr-only">Search dishes</label>
+                <input id="dish-search" type="search" className="input" value={dishQuery} onChange={(e) => setDishQuery(e.target.value)} placeholder={`Search ${placeDishes.length} dishes…`} autoComplete="off" />
+              </div>
+            )}
+            {matching.length === 0 && <p className="text-sm text-ink/55">No dish matches “{dishQuery}”.</p>}
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Dish">
-              {placeDishes.map((d) => {
+              {listed.map((d) => {
                 const on = dishId === d.id;
                 return (
                   <button type="button" key={d.id} role="radio" aria-checked={on} onClick={() => pickDish(d.id)}
@@ -142,6 +158,10 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
                 );
               })}
             </div>
+            {!dq && !showAll && matching.length > LIMIT && (
+              <button type="button" className="btn btn-ghost mt-3 w-full" onClick={() => setShowAll(true)}>Show all {matching.length} dishes</button>
+            )}
+            </>
           )}
         </div>
       )}

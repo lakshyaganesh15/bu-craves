@@ -51,7 +51,7 @@ export async function saveDish(raw: Record<string, unknown>): Promise<AdminResul
   const v = checked.value;
   const supabase = await createClient();
   const row = {
-    place_id: v.placeId, name: v.name, category: v.category, price_inr: v.price,
+    place_id: v.placeId, name: v.name, category: v.category, price_inr: v.price, price_note: v.priceNote,
     food_pref: v.foodPref, verified: v.verified, active: v.active,
   };
   if (raw.id) {

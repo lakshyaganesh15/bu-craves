@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LovedBadge, FoodPrefMark, NeverAgainBadge } from "./RatingLine";
 import { ScoreRing } from "./ScoreRing";
 import { DishArt } from "./art/DishArt";
@@ -33,6 +33,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
   const [pref, setPref] = useState<"all" | FoodPref>("all");
   const [ptype, setPtype] = useState<PlaceType | "all">(initialType ?? "all");
 
+  const [visible, setVisible] = useState(24);
   const needle = q.trim();
   const matched = useMemo(() => rows.filter((r) => matchesQuery(r, q)), [rows, q]);
   const categories = useMemo(() => {
@@ -44,6 +45,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
     () => filterAndSort(rows, q, { category, pref, ptype }, sort, min),
     [rows, q, category, pref, ptype, sort, min],
   );
+  useEffect(() => setVisible(24), [q, category, pref, ptype, sort]);
   const placesCount = new Set(shown.map((r) => r.placeSlug)).size;
 
   // "Top pick" ribbon: only when the leader really has data for the chosen sort.
@@ -116,7 +118,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
         </div>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
-          {shown.map((r, idx) => {
+          {shown.slice(0, visible).map((r, idx) => {
             const loved = lovedByStudents({ review_count: r.reviewCount, avg_quality: r.avgQuality, avg_delivery: r.avgDelivery }, min);
             const isRest = r.placeType === "restaurant";
             const top = leaderOk && idx === 0;
@@ -142,7 +144,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   {isRest && <ScoreRing value={r.avgDelivery} count={r.deliveryCount} min={min} size={60} label="Delivery" />}
                   <div className="ml-auto text-right">
                     <p className="font-display text-xl font-bold leading-none">{fmtPrice(r.price).replace("Price not listed", "—")}</p>
-                    <p className="mt-1 text-[11px] text-ink/45">{r.price == null ? "price not listed" : "per serving"}</p>
+                    <p className="mt-1 max-w-[9rem] text-[11px] leading-tight text-ink/45">{r.price == null ? "price not listed" : r.priceNote ?? "per serving"}</p>
                     <p className="mt-2 text-xs font-semibold text-ink/60">{r.reviewCount} review{r.reviewCount === 1 ? "" : "s"}</p>
                   </div>
                 </div>
@@ -157,6 +159,9 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
             );
           })}
         </ul>
+      )}
+      {shown.length > visible && (
+        <div className="pt-2 text-center"><button className="btn btn-ghost" onClick={() => setVisible((v) => v + 24)}>Show more ({shown.length - visible} left)</button></div>
       )}
     </div>
   );

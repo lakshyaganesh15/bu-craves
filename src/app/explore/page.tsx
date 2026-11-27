@@ -10,7 +10,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   const { q, type } = await searchParams;
   const items = await getExploreItems();
   const rows: ExploreRow[] = items.map((d) => ({
-    dishId: d.id, dishName: d.name, category: d.category, price: d.price_inr, foodPref: d.food_pref, verified: d.verified,
+    dishId: d.id, dishName: d.name, category: d.category, price: d.price_inr, priceNote: d.price_note ?? null, foodPref: d.food_pref, verified: d.verified,
     placeSlug: d.place.slug, placeName: d.place.name, placeType: d.place.type,
     reviewCount: d.stats.review_count, avgQuality: d.stats.avg_quality, avgDelivery: d.stats.avg_delivery,
     deliveryCount: d.stats.delivery_count ?? 0, neverAgainCount: d.stats.never_again_count ?? 0,

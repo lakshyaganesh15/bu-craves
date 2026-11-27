@@ -142,6 +142,10 @@ create table if not exists public.dishes (
   created_at timestamptz not null default now(),
   unique (place_id, name)
 );
+-- Other sizes / portions shown on the menu board, e.g. 'Half ₹140 · Full ₹240'. price_inr is the standard/full price.
+alter table public.dishes add column if not exists price_note text;
+alter table public.dishes drop constraint if exists dishes_price_note_len;
+alter table public.dishes add constraint dishes_price_note_len check (price_note is null or char_length(price_note) <= 80);
 create index if not exists dishes_place_idx on public.dishes (place_id);
 create index if not exists dishes_category_idx on public.dishes (lower(category));
 

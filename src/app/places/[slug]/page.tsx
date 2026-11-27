@@ -6,6 +6,7 @@ import { getDishesForPlace, getPlaceBySlug, getRecentReviews, getTagStats, getWe
 import { servingNowIST, weekdayIST } from "@/lib/menu";
 import { isNegativeTag, tagLabel } from "@/lib/tags";
 import { MenuByDay } from "@/components/MenuByDay";
+import { PlaceDishes } from "@/components/PlaceDishes";
 import { lovedByStudents, fmtPrice, ratingState } from "@/lib/rating";
 import { PLACE_TYPE_LABEL } from "@/lib/types";
 import { timeAgo } from "@/lib/dates";
@@ -134,7 +135,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
-      {!isRestaurant && (
+      {(place.type === "mess" || menu.length > 0) && (
         <section aria-labelledby="menu-h">
           <div className="mb-4"><p className="kicker">Menu</p><h2 id="menu-h" className="h-section mt-1">Menu by day</h2></div>
           {menu.length > 0 ? (
@@ -151,39 +152,13 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
 
       {/* Dishes */}
       <section aria-labelledby="dishes">
-        <div className="mb-4"><p className="kicker">Menu</p><h2 id="dishes" className="h-section mt-1">Dishes</h2></div>
-        {dishes.length === 0 ? <p className="card p-5 text-ink/60">No dishes listed yet.</p> : (
-          <ul className="grid gap-4 md:grid-cols-2">
-            {dishes.map((d, i) => (
-              <li key={d.id} className="reveal card card-hover p-4" style={{ ["--i" as string]: Math.min(i, 8) }}>
-                <div className="flex items-start gap-4">
-                  <DishArt category={d.category} name={d.name} className="h-[4.25rem] w-[4.25rem]" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2"><FoodPrefMark pref={d.food_pref} /><h3 className="truncate text-lg font-bold">{d.name}</h3></div>
-                    <p className="text-xs text-ink/50">{d.category}{!d.verified && " · unverified, editable"}</p>
-                    <p className="mt-1 text-sm font-bold">{fmtPrice(d.price_inr)}</p>
-                  </div>
-                </div>
-                {(dishTags.get(d.id)?.length ?? 0) > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {[...(dishTags.get(d.id) ?? [])].sort((a, b) => b.uses - a.uses).slice(0, 3).map((t) => (
-                      <span key={t.tag} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t.tag) ? "bg-red-50 text-red-700" : "bg-emerald-50 text-leaf"}`}>{tagLabel(t.tag)} ×{t.uses}</span>
-                    ))}
-                  </div>
-                )}
-                <div className="mt-3 flex items-center gap-2 rounded-2xl bg-cream/80 p-3 ring-1 ring-line/70">
-                  <ScoreRing value={d.stats.avg_quality} count={d.stats.review_count} min={min} size={52} label="Food" />
-                  {isRestaurant && <ScoreRing value={d.stats.avg_delivery} count={d.stats.delivery_count ?? 0} min={min} size={52} label="Delivery" />}
-                  <div className="ml-auto flex flex-col items-end gap-1.5">
-                    {lovedByStudents(d.stats, min) && <LovedBadge />}
-                    {(d.stats.never_again_count ?? 0) > 0 && !isRestaurant && <NeverAgainBadge count={d.stats.never_again_count} />}
-                    <Link href={`/rate?place=${place.slug}&dish=${d.id}`} className="btn btn-ghost !min-h-9 !px-4 text-sm">Rate <IconArrow size={15} /></Link>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="mb-4"><p className="kicker">Full list</p><h2 id="dishes" className="h-section mt-1">Dishes &amp; prices</h2></div>
+        <PlaceDishes placeSlug={place.slug} isRestaurant={isRestaurant} min={min}
+          dishes={dishes.map((d) => ({
+            id: d.id, name: d.name, category: d.category, foodPref: d.food_pref, verified: d.verified, price: d.price_inr, priceNote: d.price_note ?? null,
+            reviewCount: d.stats.review_count, avgQuality: d.stats.avg_quality, avgDelivery: d.stats.avg_delivery,
+            deliveryCount: d.stats.delivery_count ?? 0, neverAgainCount: d.stats.never_again_count ?? 0, tags: dishTags.get(d.id) ?? [],
+          }))} />
       </section>
 
       {/* Recent reviews */}

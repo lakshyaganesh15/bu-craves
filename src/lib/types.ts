@@ -17,6 +17,7 @@ export interface Dish {
   name: string;
   category: string;
   price_inr: number | null;
+  price_note: string | null;
   food_pref: FoodPref;
   verified: boolean;
   active: boolean;

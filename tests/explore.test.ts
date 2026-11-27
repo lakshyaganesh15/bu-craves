@@ -37,7 +37,7 @@ beforeAll(async () => {
            s.review_count, s.avg_quality, s.avg_delivery, s.delivery_count, s.never_again_count
       from dishes d join places p on p.id=d.place_id join dish_stats s on s.dish_id=d.id`);
   rows = res.rows.map((r) => ({
-    dishId: r.id, dishName: r.name, category: r.category, price: r.price_inr == null ? null : Number(r.price_inr), foodPref: r.food_pref, verified: r.verified,
+    dishId: r.id, dishName: r.name, category: r.category, price: r.price_inr == null ? null : Number(r.price_inr), priceNote: null, foodPref: r.food_pref, verified: r.verified,
     placeSlug: r.slug, placeName: r.pname, placeType: r.type, reviewCount: r.review_count,
     avgQuality: r.avg_quality == null ? null : Number(r.avg_quality), avgDelivery: r.avg_delivery == null ? null : Number(r.avg_delivery),
     deliveryCount: r.delivery_count, neverAgainCount: r.never_again_count,

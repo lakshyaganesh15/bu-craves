@@ -1,0 +1,686 @@
+# Outlet menus, transcribed from photos of the menu boards (27 Nov 2026).
+# Format:  "@ slug | Section | Category | pref"  starts a section; then one "Dish | price | note" per line.
+#   pref = veg | non_veg | egg | auto (auto = decided from the dish name, otherwise "not specified")
+#   price = the standard / full portion price in INR; "-" = not shown or not legible. note = other sizes (optional).
+# Anything marked "-" was hidden by glare or not printed: it is left empty on purpose, never guessed.
+
+# ================= Snapeats (page 1) =================
+@ snapeatz | Hot Beverages | Drinks | veg
+Cappuccino | 49
+Hot Coffee | 49
+Hot Chocolate | 59
+@ snapeatz | Chai Nagri | Drinks | veg
+Adrak Chai | 10 | Cup ₹10 · Kulhar ₹20
+Masala Chai | 10 | Cup ₹10 · Kulhar ₹20
+@ snapeatz | Sandwiches | Sandwich | auto
+Veg Sandwich | 69
+Cheese Sandwich | 99
+Paneer Tikka Sandwich | 99
+Chicken Tikka Sandwich | 129
+Seekh Kebab Sandwich | 129
+@ snapeatz | Burgers | Burger | auto
+Veg Burger | 59
+Cheese Burger | 69
+Peppy Paneer Burger | 109
+Egg & Mayo Burger | 99
+Chicken Burger | 129
+@ snapeatz | Dil Se Tandoori | Tandoori | auto
+Malai Paneer Tikka | 249 | 8 pcs
+Malai Soya Chap | 199 | 8 pcs
+Tandoori Mushroom | 199 | 8 pcs
+Chicken Tikka | 299 | 8 pcs
+Seekh Kebab-Chicken | 299 | 8 pcs
+Seekh Kebab-Mutton | 349 | 8 pcs
+Tandoori Chicken Half | 199 | 4 pcs
+Tandoori Chicken Full | 349 | 8 pcs
+Lachha Parantha | 59 | 1 pc
+Garlic Naan | 59
+Butter Naan | 59
+Chicken Keema Naan | 139
+Mutton Keema Naan | 199
+Chicken Tangdi | 249 | 4 pcs
+@ snapeatz | Crispy Snacks | Snacks | auto
+Classic Salted Fries | 80
+Peri Peri Fries | 99
+Potato Wedges | 99
+Sweet Corn | 99
+Crispy Corn | 129
+Crispy Chicken | 159
+Macroni - Veg & Chicken | 99 | Veg ₹99 · Chicken ₹199
+Pasta - Veg & Chicken | 99 | Veg ₹99 · Chicken ₹199
+Honey Chilly Potato | 129
+Veg Manchurian Dry | 129
+Chicken Manchurian Dry | 249
+Chilly Paneer Dry | 159
+Chilly Chicken Dry | 249
+Mushroom Chilly Dry | 249
+@ snapeatz | Soups (Winter Edition) | Soup | auto
+Tomato Soup | 79
+Vegetable Soup | 79
+Manchow Soup | 99
+Chicken Soup | 119
+@ snapeatz | Drinks | Drinks | veg
+Canned Beverages | -
+Bottled Water | -
+@ snapeatz | Dimsums & Cigar Spring Rolls | Momos | auto
+Veg Momos | 99 | 8 pcs: Steamed ₹99 · Fried ₹119
+Paneer Momos | 119 | 8 pcs: Steamed ₹119 · Fried ₹129
+Chicken Momos | 129 | 8 pcs: Steamed ₹129 · Fried ₹139
+@ snapeatz | Cigar Spring Rolls | Snacks | auto
+Veg Cigar Rolls | 119
+Chicken Cigar Rolls | 139
+@ snapeatz | Street Flavours | Street Food | auto
+Pao Bhaji | 70
+Chole Bhature | 89
+Paneer Bread Pakora | 49
+Classic Bread Omelette | 79
+Cheese Bread Omelette | 99
+Chicken Bread Omelette | 129
+Vada Pao | 49
+Boiled Chicken | 199
+Chicken Salad | 249
+@ snapeatz | Cold Beverages | Drinks | veg
+Cold Coffee | 85
+Iced Americano | 85
+Iced Cappuccino | 85
+Coffee Frappe | 85
+Mocha Frappe | 85
+Hazel Frappe | 85
+Oreo Frappe | 85
+Fresh Lime Soda | 85
+Green Apple Soda | 85
+Green Iced Tea | 85
+Masala Lemonade | 85
+Mint Mojito | 85
+Blue Lagoon | 85
+Imli Banta | 85
+Kala Khatta | 85
+Guava Chilli | 85
+Pineapple Shake | 85
+Strawberry Shake | 85
+Choco Shake | 85
+Rich Mango Shake | 85
+Oreo Shake | 85
+Butter Scotch Shake | 85
+Kitkat Shake | 85
+Chocolate Almond Shake | 85
+Brownie Blast Shake | 85
+@ snapeatz | Veg Kathi Rolls | Rolls | veg
+Veg Kathi Roll | 99
+Paneer Kathi Roll | 119
+Paneer Makhani Roll | 139
+Paneer Schezwan Roll | 129
+Paneer Shwarma Roll | 99
+Noodle Roll | 89
+Soya Chap Roll | 89
+Creamy Soya Roll | 99
+@ snapeatz | Non Veg Kathi Rolls | Rolls | auto
+Egg Roll | 89
+Chicken Tikka Roll | 149
+Chicken Achari Roll | 129
+Chicken Egg Roll | 169
+Chicken Shawarma Roll | 159
+Chicken Kebab Roll | 129
+Mutton Kebab Roll | 189
+Noodle Egg Roll | 109
+@ snapeatz | Continental | Pasta | auto
+White Pasta | 99
+Red Pasta | 99
+Mix Pasta | 99
+Cheese Pasta | 139
+Chicken Pasta | 149
+@ snapeatz | Classic Indian Combos | Combo | auto
+Aloo Pyaz Parantha with Curd & Pickle | 90
+Paneer Parantha with Curd & Pickle | 99
+Egg Parantha with Curd & Pickle | 119
+Chicken Keema Parantha with Curd & Pickle | 139
+Veg Combo with Rice - Rajma / Chole / Kadhi / Soya Chap | 89
+Rice & Egg Curry Combo | 149
+Rice & Paneer Combo | 149
+Chicken Curry (2 Pcs.) with Rice / Parantha / Naan | 159
+Mutton Curry (2 Pcs.) with Rice / Parantha / Naan | 259
+Chicken Biryani with Sallan (Serves 2) | 299
+Premium Thali - Veg | 199
+Premium Thali - Non Veg | 299
+Hakka Noodles + Chilly Paneer Gravy | 249
+Hakka Noodles + Veg Manchurian Gravy | 249
+Hakka Noodles + Chilly Chicken Gravy | 299
+Hakka Noodles + Chicken Manchurian Gravy | 299
+Fried Rice + Chilly Paneer Gravy | 249
+Fried Rice + Veg Manchurian Gravy | 249
+Fried Rice + Chilly Chicken Gravy | 299
+Fried Rice + Chicken Manchurian Gravy | 299
+Fried Rice - Veg / Chicken | 149 | Veg ₹149 · Chicken ₹249
+Hakka Noodles - Veg / Chicken | 149 | Veg ₹149 · Chicken ₹249
+Schezwan Fried Rice + Hot Garlic Paneer | 249
+Schezwan Fried Rice + Chilly Chicken Gravy | 299
+Schezwan Fried Rice + Chicken Manchurian | 299
+Chicken Lollipop (4) | 299
+Chinese Platter - Veg / Non Veg | 249 | Veg ₹249 · Non-veg ₹349
+
+# ================= Kathi = Infinity Kitchens (pages 2-5) =================
+@ kathi | Crunch N Munch | Snacks | veg
+Veg Patty | 32
+Paneer Patty | 42
+Aloo Samosa | 20
+Kachori Sabji | 50
+Samosa Chhole | 50
+@ kathi | Burger | Burger | veg
+Veg Burger | 63
+Cheese Burger | 74
+Crispy Paneer Burger | 116
+Maharaja Burger | 140
+@ kathi | Pasta | Pasta | veg
+White Sauce Pasta | 105
+Red Sauce Pasta | 105
+Mix Sauce Pasta | 126
+@ kathi | Fries | Snacks | veg
+Cheese Fries | 120
+Tandoori Fries | 120
+Cheese Baked Fries | 157
+Salted Fries | 130 | Half ₹74 · Full ₹130
+Peri Peri Fries | 145 | Half ₹90 · Full ₹145
+@ kathi | Sandwich | Sandwich | veg
+Aloo Tikki Sandwich | 95
+Cheese Grilled Sandwich | 95
+Cheese Pizza Grilled Sandwich | 126
+Cheese Corn Sandwich | 126
+Tandoori Soya Sandwich | 126
+Paneer Masala Sandwich | 126
+Paneer Makhani Sandwich | 147
+@ kathi | Multigrain | Sandwich | veg
+Veg Grilled Sandwich | 73
+Crispy Veg Sandwich | 94
+Jungle Paneer Sandwich | 94
+Crispy Paneer Sandwich | 94
+@ kathi | Toast N More | Snacks | veg
+Garlic Toast with Cheese | 68 | 2 pc ₹68 · 4 pc ₹120
+Exotic Garlic Toast | 79 | 2 pc ₹79 · 4 pc ₹140
+@ kathi | Veg Wraps | Rolls | veg
+Soya Chap Wrap | 116
+Paneer Tikka Wrap | 137
+Paneer Bhuji Wrap | 137
+Paneer Shawarma Wrap | 137
+Paneer Makhani Wrap | 152
+Paneer Schezwan Wrap | 152
+@ kathi | Non Veg Wraps | Rolls | auto
+Egg Wrap (2 Egg) | 95
+Paneer Egg Wrap | 152
+Chicken Kabab Wrap | 180
+Chicken Tikka Wrap | 180
+Chicken Makhani Wrap | 180
+Chicken Shawarma Wrap | 180
+Chicken Achari Wrap | 180
+@ kathi | Sandwiches & Burgers (Non Veg) | Sandwich | non_veg
+Chicken Burger | 90
+Chicken Tikka Burger | 120
+Chicken Makhni Burger | 120
+Chicken Tikka Sandwich | 158
+Chicken Keema Sandwich | 158
+Chicken Schezwan Sandwich | 158
+Chicken Makhni Sandwich | 158
+Chicken Kebab Sandwich | 179
+Chicken Salami Sandwich | 179
+Tandoori Tikka Sandwich | 179
+@ kathi | Paratha | Roti | auto
+Aloo Paratha | 75
+Aloo Pyaz Paratha | 75
+Pyaz Paratha | 75
+Mix Paratha | 75
+Paneer Paratha | 95
+Egg Paratha | 95
+Aloo Paneer Paratha | 95
+Paneer Pyaz Paratha | 95
+Gobhi Paratha | 75
+Choly Bhature | 90
+Poori Sabji | 60
+@ kathi | Omelette | Eggs | egg
+Bread Omelette | 63
+Masala Omelette | 58
+Plain Omelette | 58
+Cheese Omelette | 93
+@ kathi | Sip and Savor | Drinks | veg
+Adrak Chai | 16 | Small ₹11 · Regular ₹16 · Large ₹21
+Masala Chai | 21 | Regular ₹21 · Large ₹26
+Kadak Elaichi Chai | 21 | Regular ₹21 · Large ₹26
+Lemon Tea | 21 | Regular ₹21 · Large ₹26
+Hot / Black Coffee | 45 | Regular ₹45 · Large ₹55
+@ kathi | Hot Coffee | Drinks | veg
+Cappuccino | 60
+Latte | 70
+Mocha | 80
+White Mocha | 80
+Hazelnut Hot Coffee | 80
+Irish Hot Coffee | 80
+Caramel Hot Coffee | 80
+Classic Mocha | 80
+Tiramisu Hot Coffee | 80
+@ kathi | Hot Desserts | Desserts | veg
+Hot Brownie | 110
+Hot Chocolate Fudge | 158
+Hot Brownie With Icecream | 158
+@ kathi | Cold Coffee | Drinks | veg
+Cold Coffee | 69 | Regular ₹69 · Large ₹95
+Caramel / Hazelnut Cold Coffee | 104 | Regular ₹104 · Large ₹136
+Irish / Brownie Cold Coffee | 104 | Regular ₹104 · Large ₹199
+Hot Chocolate | 126
+@ kathi | Cold Coffee (With Icecream) | Drinks | veg
+Ice Latte | 116
+Ice Mocha | 116
+Cold Coffee with Ice Cream | 116
+Hazelnut Cold Coffee with Ice Cream | 147
+Caramel Frappe | 147
+Irish Frappe | 147
+Brownie Frappe | 158
+White Mocha Frappe | 158
+Nutella Frappe | 158
+Tiramisu Frappe | 158
+@ kathi | Exotic Shakes (with Icecream) | Drinks | veg
+Oreo Exotic Shake | 147
+Kit Kat Exotic Shake | 147
+Peanut Butter Shake | 147
+Classic Blueberry Shake | 147
+Brownie Cookie Shake | 158
+Red Velvet Shake | 158
+Caramel Crunch Shake | 168
+Nutella Crunch Shake | 168
+Lotus Biscoff Shake | 168
+@ kathi | Shakes | Drinks | veg
+Vanilla Shake | 104
+Chocolate Shake | 104
+Strawberry Shake | 104
+Butter Scotch Shake | 104
+Pineapple Shake | 104
+Kiwi Shake | 104
+Black Currant Shake | 104
+@ kathi | Mojitos | Drinks | veg
+Classic Mint Mojito | 105
+Kiwi Mojito | 105
+Peach Mojito | 105
+Green Apple Mojito | 105
+Strawberry Mojito | 105
+Black Currant Mojito | 105
+Passion Fruit Mojito | 105
+Watermelon Mojito | 105
+Blueberry Mojito | 105
+@ kathi | Coolers | Drinks | veg
+Ice Tea (Lemon/Peach) | 55 | Regular ₹55 · Large ₹69
+Watermelon Ice Tea | 75
+Strawberry Ice Tea | 73
+Blue Lagoon | 62
+Fruit Beer | 75
+Lime Soda | 55
+Lime Water | 45
+Roohafza | 55
+Lime Twist | 55
+@ kathi | Ice Crusher | Drinks | veg
+Ice Strawberry | 84 | Regular ₹84 · Large ₹116
+Orange @ Ease | 84 | Regular ₹84 · Large ₹116
+Lychee Chills | 84 | Regular ₹84 · Large ₹116
+Kala Khatta | 84 | Regular ₹84 · Large ₹116
+Kiwi Chills | 84 | Regular ₹84 · Large ₹116
+@ kathi | Cakes | Cakes | auto
+Pineapple Cake | 350
+Black Forest Cake | 450
+Blue Berry Cake | 450
+Chocolate Chip Cake | 450
+Chocolate Glaze Cake | 450
+Butter Scotch Cake | 450
+Chocolate Truffles Cake | 470
+Chocolate Walnut Cake | 650
+Red Velvet Cake | 650
+@ kathi | Pastries | Desserts | auto
+Pineapple Pastry | 55
+Black Forest Pastry | 65
+Blue Berry Pastry | 65
+Chocolate Chip Pastry | 65
+Butter Scotch Pastry | 65
+Chocolate Truffle Pastry | 90
+Fudge Pastry | 90
+Fantasy Pastry | 90
+Walnut Pastry | 90
+Pyramid Pastry | 110
+Cheese Box Pastry | 110
+Oreo Cheese Pastry | 120
+Biscoff Cheese Pastry | 120
+@ kathi | Desserts | Desserts | auto
+Cream Roll | 20
+Chocolate Cream Roll | 30
+Cake Pop | 25
+Vanilla Muffin | 40 | 2 pc packing
+Chocolate Muffin | 50 | 2 pc packing
+Truffles Short | 60
+Chocolate Cup Cake | 70
+Dip Brownie | 110
+Dip Donut | 110
+Chocolate Pudding | 110
+Truffles Jar Cake | 150
+
+# ================= Paid Mess = Calcutta's Chef (pages 6-8) =================
+@ paid-mess | Fried Rice & Noodles | Chinese | auto
+Chicken Fried Rice / Noodles | 240 | Half ₹140
+Chicken Chilli Garlic Fried Rice / Noodles | 260 | Half ₹160
+Veg Fried Rice / Noodles | 210 | Half ₹120
+Veg Hakka Noodles | 220 | Half ₹140
+Veg Singapoori Fried Rice / Noodles | 220 | Half ₹140
+Veg Chilli Garlic Fried Rice / Noodles | 230 | Half ₹150 · 400 gm
+@ paid-mess | Chinese Delicacies | Chinese | auto
+K2FC Chicken Leg Piece | 400 | 3/6 pc · Half ₹250
+K2FC Chicken Piece | 400 | 3/6 pc · Half ₹250
+Chilli Chicken Dry / Gravy | 300 | Half ₹200
+Chicken Manchurian | 300 | Half ₹200
+Veg Manchurian Dry / Gravy | 220 | Half ₹120
+Veg Salt n Pepper Dry / Gravy | 250 | Half ₹150
+Chilli Paneer Dry / Gravy | 250 | Half ₹150
+Chilli Paneer Rice | 180
+Chilli Paneer Noodles | 180
+@ paid-mess | Biryani - Rice - Raita | Biryani | auto
+Handi Chicken Dum Biryani | 320 | Half ₹180
+Veg Biryani | 280 | Half ₹140
+Steamed Rice | 150 | Half ₹80
+Jeera Rice | 170 | Half ₹100
+Mix Veg Raita | 100
+Boondi Raita | 80
+@ paid-mess | Breads | Roti | veg
+Tandoori Roti | 15
+Butter Roti | 20
+Rumali Roti | 20
+Green Chilli Parantha | 50
+Laccha Parantha | 40
+Plain Naan | 30
+Butter Naan | 40
+Garlic Butter Naan | 60
+@ paid-mess | Rolls | Rolls | auto
+Crispy Chicken Roll | 190
+Chicken Tikka Roll | 190
+Chicken Seekh Roll | 190
+Chicken Kebab Roll | 190
+Paneer Tikka Roll | 170
+Veg Roll | 170
+Soya Chaap Roll | 170
+@ paid-mess | Dessert | Desserts | veg
+Gulab Jamun | 60 | 2 pcs
+@ paid-mess | Beverages - Hot / Cold | Drinks | veg
+Fresh Brewed Coffee | 100 | Half ₹80 · Cafe Italiano / Americano / Cappuccino
+Specially Brewed Coffee | 120 | Half ₹100 · Cafe Mocha / Latte / Caramel
+Cold Frappe | 110 | Half ₹90
+Virgin Cocktails | 70 | Cinderella / Virgin Mojito / Blue Lagoon / Watermelon
+Lemon Soda | 50
+Lemon Water | 40
+Lassi | 80 | Sweet ₹80 · Blueberry ₹100 · Mango ₹100
+Tadka Butter Milk | 40
+@ paid-mess | Non Veg Tandoori Snacks | Tandoori | non_veg
+Tandoori Chicken | 350 | 8/4 pc · Half ₹230
+Afgani Chicken | 350 | 8/4 pc · Half ₹230
+Chicken Tikka | 350 | 8/4 pc · Half ₹230
+Spl Chicken Malai Tikka | 350 | 8/4 pc · Half ₹230
+Chicken Tangdi | 400 | 8/4 pc · Half ₹230
+Chicken Seekh Kebab | 350 | 6 pc · Half ₹230
+@ paid-mess | Vegetarian Tandoori Snacks | Tandoori | veg
+Paneer Tikka | 360 | 10/5 pc · Half ₹250
+Achari Paneer Tikka | 360 | 10/5 pc · Half ₹250
+Afghani Chaap | 260 | 8/4 pc · Half ₹150
+Malai Chaap | 260 | 8/4 pc · Half ₹150
+Tandoori Chaap | 260 | 8/4 pc · Half ₹150
+@ paid-mess | Momos | Momos | auto
+Veg Momos - Steamed | 130 | 8 pcs ₹130 · 4 pcs ₹70
+Veg Momos - Tandoori / Kurkure | 150 | 8 pcs ₹150 · 4 pcs ₹80
+Veg Momos - Afghani | 160 | 8 pcs ₹160 · 4 pcs ₹90
+Paneer Momos - Steamed | 150 | 8 pcs ₹150 · 4 pcs ₹80
+Paneer Momos - Kurkure | 170 | 8 pcs ₹170 · 4 pcs ₹90
+Chicken Momos - Steamed | 150 | 8 pcs ₹150 · 4 pcs ₹80
+Chicken Momos - Tandoori / Kurkure | 170 | 8 pcs ₹170 · 4 pcs ₹90
+Chicken Momos - Afghani | 180 | 8 pcs ₹180 · 4 pcs ₹100
+@ paid-mess | Appetizers | Starters | auto
+Chicken Soup of the Day | 130
+Classic Chicken Wings | 350 | 8/4 pc · Half ₹220
+Chicken Lollypop | 350 | 8/4 pc · Half ₹220
+Honey Chilli Chicken Gravy | 390 | 8/4 pc · Half ₹240
+Chicken 65 | 370 | 8/4 pc · Half ₹240
+Veg Soup of the Day | 100 | 300 ml
+Veg Spring Roll | 120
+Chilli Potato / Honey Chilli Potato | 100 | Chilli ₹100 · Honey Chilli ₹130
+@ paid-mess | Amritsari Kulcha Combo | Roti | veg
+Aloo Kulcha Combo | 100 | Single ₹100 · Double ₹160 · with chole, butter, pickle, chutney, onion
+Paneer Kulcha Combo | 120 | Single ₹120 · Double ₹180 · with chole, butter, pickle, chutney, onion
+Mix Kulcha Combo | 120 | Single ₹120 · Double ₹180 · with chole, butter, pickle, chutney, onion
+@ paid-mess | Veg Rice & Noodle Bowl | Rice Bowl | veg
+Rajma Rice Bowl | 120
+Chole Rice Bowl | 120
+Kadhi Rice Bowl | 120
+Dal Tadka Rice Bowl | 120
+Dal Makhani Rice Bowl | 120
+Shahi Paneer Rice Bowl | 170
+Manchurian Rice Bowl | 150
+Manchurian Noodles Bowl | 150
+Chilli Paneer Rice Bowl | 170
+Chilli Paneer Noodles Bowl | 170
+@ paid-mess | Veg Mini Meal | Mini Meal | veg
+Dal Makhani (Mini Meal) | 140
+Shahi Paneer (Mini Meal) | 180
+Butter Paneer Masala (Mini Meal) | 180
+Muttar Paneer (Mini Meal) | 180
+Kadhai Paneer (Mini Meal) | 180
+Paneer Lababdar (Mini Meal) | 180
+Shahi Chaap (Mini Meal) | 180
+Tawa Chaap (Mini Meal) | 180
+@ paid-mess | Non Veg Rice & Noodles Bowl | Rice Bowl | non_veg
+Chicken Curry Rice Bowl | 210
+Butter Chicken Rice Bowl | 210
+Boneless Butter Chicken Rice Bowl | 210
+Chicken Manchurian Rice Bowl | 230
+Chicken Manchurian Noodles Bowl | 230
+Chilli Chicken Rice Bowl | 230
+Chilli Chicken Noodles Bowl | 230
+Egg Curry Rice Bowl | 150
+@ paid-mess | Non Veg Mini Meal | Mini Meal | non_veg
+Chicken Curry (Mini Meal) | 230 | with Butter Naan 1 / Butter Roti 2, chutney, onion
+Butter Chicken (Mini Meal) | 230
+Boneless Butter Chicken (Mini Meal) | 230
+Chicken Lababdar (Mini Meal) | 230
+Kadhai Chicken (Mini Meal) | 230
+Chicken Rara Punjabi (Mini Meal) | 230
+Chicken Seekh Masala (Mini Meal) | 230
+Chicken Dhania Adraki (Mini Meal) | 230
+@ paid-mess | Vegetarian Main Course | Main Course | veg
+Dal Makhani | 230 | 400 gm ₹230 · 250 gm ₹150
+Dal Tadka | 140 | 400 gm ₹140 · 250 gm ₹80
+Paneer Butter Masala | 250 | 400 gm ₹250 · 250 gm ₹150
+Paneer Lababdar | 250 | 400 gm ₹250 · 250 gm ₹150
+Shahi Paneer | 250 | 400 gm ₹250 · 250 gm ₹150
+Kadhai Paneer | 250 | 400 gm ₹250 · 250 gm ₹150
+Paneer Dhania Adraki | 250 | 400 gm ₹250 · 250 gm ₹150
+Muttar Mushroom | 250 | 400 gm ₹250 · 250 gm ₹150
+Muttar Paneer | 250 | 400 gm ₹250 · 250 gm ₹150
+Choley Masala | 220 | 400 gm ₹220 · 250 gm ₹140
+Rajma Masala | 220 | 400 gm ₹220 · 250 gm ₹140
+Shahi Chaap | 250 | 400 gm ₹250 · 250 gm ₹150
+Kadhai Chaap | 250 | 400 gm ₹250 · 250 gm ₹150
+Tawa Chaap | 250 | 400 gm ₹250 · 250 gm ₹150
+Rara Chaap | 250 | 400 gm ₹250 · 250 gm ₹150
+@ paid-mess | Non Vegetarian Main Course | Main Course | non_veg
+Chicken Tikka Masala | 300 | 400 gm ₹300 · 250 gm ₹190
+Chicken Curry | 300 | 400 gm ₹300 · 250 gm ₹190
+Chicken Rara Punjabi | 320 | 400 gm ₹320 · 250 gm ₹210
+Chicken Lababdar | 300 | 400 gm ₹300 · 250 gm ₹190
+Butter Chicken | 300 | 400 gm ₹300 · 250 gm ₹190
+Kadhai Chicken | 300 | 400 gm ₹300 · 250 gm ₹190
+Chicken Korma | 300 | 400 gm ₹300 · 250 gm ₹190
+Chicken Dhania Adraki | 300 | 400 gm ₹300 · 250 gm ₹190
+Chicken Seekh Masala | 300 | 400 gm ₹300 · 250 gm ₹190
+
+# ================= B2B = Bukhara 2 Beijing (pages 9-10 legible; 11-12 Beijing cuisine unreadable) =================
+@ b2b | Rolls | Rolls | auto
+Soya Roll | 129
+Soya Malai Roll | 149
+Soya Masala Roll | 149
+Paneer Roll | 149
+Paneer Malai Roll | 149
+Paneer Peri Peri Roll | 149
+Egg Roll | -
+Egg Masala Roll | -
+Egg Malai Roll | -
+Chicken Seekh Roll | -
+Chicken Malai Roll | -
+Double Egg Roll | -
+Double Chicken Roll | -
+@ b2b | Rice & Biryani | Biryani | auto
+Steam Rice | 79
+Jeera Rice | 89
+Peas Pulao | 99
+Veg Biryani | 229
+Egg Biryani | 229
+Chicken Biryani | 299
+Boondi Raita | 40
+Mix Veg Raita | 50
+@ b2b | Indian Main-Course (Non-Veg) | Main Course | non_veg
+Home Style Chicken Curry | 299
+Chicken Lababdar | 299
+Kadhai Chicken | 299
+Butter Chicken | 349
+@ b2b | Tandoori Veg | Tandoori | veg
+Paneer Tikka | 279
+Paneer Masala Tikka | 279
+Paneer Malai Tikka | 279
+Soya Chaap | 249
+Malai Chaap | 249
+Dahi Kebab | 249
+Hara Bhara Kebab | 249
+@ b2b | Tandoori Non-Veg | Tandoori | non_veg
+Chicken Tikka | 299
+Chicken Malai Tikka | 299
+Tandoori Chicken Full | 369
+Chicken Seekh Kebab | 299
+Tangri Kebab Half | 199
+Tangri Kebab | 349
+@ b2b | Indian Breads | Roti | veg
+Plain Roti | 15
+Rumali Roti | 15
+Butter Roti | 20
+Laccha Paratha | 40
+Pudina Paratha | 50
+Missi Paratha | 60
+Plain Naan | 40
+Butter Naan | 55
+Garlic Naan | 60
+Aalu Kulcha | 79
+Onion Kulcha | 79
+Paneer Kulcha | 99
+Mixed Kulcha | 99
+@ b2b | Paratha | Roti | auto
+Aloo Paratha | 79
+Onion Paratha | 79
+Paneer Paratha | 99
+Mix Paratha | 89
+Egg Paratha | 89
+Keema Paratha | 119
+@ b2b | Indian Main-Course (Veg) | Main Course | veg
+Paneer Makhani | 249 | 500 ml ₹249 · 300 ml ₹150
+Paneer Lababdaar | 249 | 500 ml ₹249 · 300 ml ₹150
+Kadhai Paneer | 249 | 500 ml ₹249 · 300 ml ₹150
+Paneer Kohlapuri | 249 | 500 ml ₹249 · 300 ml ₹150
+Matar Paneer | 249 | 500 ml ₹249 · 300 ml ₹150
+Special Daal Makhani | 229 | 500 ml ₹229 · 300 ml ₹150
+Yellow Dal Tadka | 199 | 500 ml
+Aalu Gobhi Adaraki | 149 | 500 ml
+Chana Masala | 199 | 500 ml
+Assorted Veg | 229 | 500 ml
+@ b2b | Snacks | Street Food | veg
+Chole Bhature | 99
+Chole Kulche | 99
+Paav Bhaaji | 99
+@ b2b | Desserts | Desserts | veg
+Gulaab Jamun | 79
+Rabri Falooda | 129
+Kulfi Falooda | 129
+Kulfi Pista | 99
+
+# ================= Quench (cafe menu, pages 13-14; only clearly legible items) =================
+@ quench | Thick Shakes | Drinks | veg
+Banana Shake | 60
+Mango Shake | 70
+Chocolate Shake | 70
+Cold Coffee Shake | 70
+Bubble Gum Shake | 70
+Choco Oreo Shake | 85
+Hazelnut Cold Coffee Shake | 85
+Irish Cold Coffee Shake | 85
+Crunchy Caramel Shake | 85
+@ quench | Mocktails | Drinks | veg
+Blue Curacao | 70
+Spicy Mango | 70
+Mint Mojito | 70
+Green Apple Mojito | 70
+Paan Mojito | 70
+Bloody Orange | 70
+@ quench | Juices | Drinks | veg
+Watermelon Juice | 60
+Mosambi Juice | 70
+Pineapple Juice | 70
+Apple Juice | 85
+Pomegranate Juice | 90
+Cocktail Juice | 80
+@ quench | Signature Wraps | Rolls | veg
+Aloo Wrap | 70
+Tandoori Veggie Wrap | 80
+Veg Paneer Wrap | 90
+Mexican Salsa Wrap | 90
+@ quench | Waffles | Desserts | veg
+Choco Waffle | 70
+Strawberry Waffle | 70
+Maple Waffle | 80
+Choco Oreo Waffle | 90
+Nutella Waffle | 95
+@ quench | Subs | Sandwich | veg
+Veg Delight Sub | 90
+Corn n Peas Sub | 90
+Hara Bhara Kebab Sub | 110
+Paneer Tikka Sub | 110
+@ quench | Sandwiches | Sandwich | veg
+Spicy Paneer & Jalapeno Sandwich | 90
+Paneer Korma Sandwich | 90
+Bombay Street Style Sandwich | 90
+
+# ================= Southern (page 15) =================
+@ southern | Dosas | South Indian | veg
+Plain Dosa | 70
+Masala Dosa | 80
+Rawa Dosa | 90
+Rawa Onion / Masala Dosa | 100
+Podi Butter Masala Dosa | 100
+Rawa Onion Masala Dosa | 110
+Mysore Masala Dosa | 110
+Ghee Roast Masala Dosa | 120
+Cheese Dosa / Paneer Dosa | 120
+Cheese Masala Dosa | 130
+Rawa Paneer Dosa | 140
+Paper Masala Dosa | 150
+@ southern | Uttapam | South Indian | veg
+Onion Uttapam | 80
+Tomato Onion Uttapam | 90
+Veg Uttapam | 100
+Paneer Uttapam | 120
+Mixed Uttapam | 130
+@ southern | Breads | Roti | veg
+Aloo Payaaz Paratha | 60 | 1 pc ₹60 · 2 pcs ₹110
+Mixed Veg Paratha | 65 | 1 pc ₹65 · 2 pcs ₹120
+Gobhi Paratha | 65 | 1 pc ₹65 · 2 pcs ₹120
+Paneer Paratha | 75 | 1 pc ₹75 · 2 pcs ₹140
+Paratha with Paneer Korma | 130
+@ southern | Sides / Snacks | South Indian | veg
+Idli Sambar | 70
+Vada Sambhar | 75
+Idli / Vada Combo | 75
+Pav Bhaji | 80
+Channa Kulcha | 100
+Rajma Rice Bowl | 120
+Chole Rice Bowl | 120
+Chole Bhature | 130
+@ southern | Beverages | Drinks | veg
+Filter Coffee | 40
+Classic Cold Coffee | 70
+Hazelnut / Irish / Caramel Cold Coffee | 85
+KitKat / Oreo Coffee Shake | 85
+Lassi | 65
+Curd / Aerated Drinks / Yogurt | -
+Softy Cone | 30
