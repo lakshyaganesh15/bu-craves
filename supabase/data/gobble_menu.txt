@@ -1,0 +1,232 @@
+# Gobble Mess menu sheet "23rd Nov - 29th Nov 2026" (photo of the notice board), transcribed by weekday.
+# Format:   "@ Mon" starts a weekday block;  "== meal" starts a meal;  then one dish per line:  Category | Dish | pref
+# pref: veg | egg   (red cells on the sheet = egg dishes). Sauces/chutneys/ketchup are not listed as dishes.
+# Categories decide the order on screen: main food first, Drinks always last.
+# The sheet's weekday columns are applied to real dates by scripts/gen-gobble-menu.py (see its START / END).
+
+@ Mon
+== breakfast
+Breakfast | Moong Dal Chilla | veg
+Fruits | Banana | veg
+Cereals | Corn Flakes | veg
+Bread | Bread & Jam | veg
+Drinks | Milk | veg
+Drinks | Tea | veg
+Drinks | Coffee | veg
+== lunch
+Main Course | Mirchi Salan | veg
+Main Course | Egg Biryani | egg
+Dal | Dal Tadka | veg
+Rice | Veg Biryani | veg
+Roti | Roti | veg
+Sides | Fryums & Papad | veg
+Raita | Mix Veg Raita | veg
+Sambar | Sambar | veg
+== snacks
+Snacks | Mint Cucumber Sandwich | veg
+Drinks | Tea | veg
+Drinks | Orange Tang | veg
+== dinner
+Main Course | Kundru Chana | veg
+Main Course | Mushroom Matar | veg
+Dal | Rajasthani Dal | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Onion Cucumber | veg
+Soup | Hot n Sour Soup | veg
+Desserts | Besan Laddoo | veg
+
+@ Tue
+== breakfast
+Breakfast | Methi Paratha | veg
+Breakfast | Aloo Jhol | veg
+Fruits | Sweet Lime | veg
+Cereals | Chocos | veg
+Bread | Bread & Jam | veg
+Drinks | Milk | veg
+Drinks | Tea | veg
+Drinks | Coffee | veg
+== lunch
+Main Course | Achari Aloo | veg
+Main Course | Kadhi Pakoda | veg
+Dal | Mix Dal | veg
+Rice | Jeera Rice | veg
+Roti | Roti | veg
+Salad | Green Salad | veg
+Sambar | Sambar | veg
+Desserts | Kada Prasad | veg
+== snacks
+Snacks | Paani Poori | veg
+Drinks | Tea | veg
+Drinks | Roohafza | veg
+== dinner
+Main Course | Corn Palak | veg
+Main Course | Kadhai Soya | veg
+Dal | Dhaba Dal | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Green Salad | veg
+Soup | Sweet Corn Soup | veg
+
+@ Wed
+== breakfast
+Breakfast | Kulcha Matar | veg
+Egg | Boiled Egg | egg
+Fruits | Watermelon | veg
+Cereals | Corn Flakes | veg
+Bread | Bread & Jam | veg
+Drinks | Milk | veg
+Drinks | Tea | veg
+Drinks | Coffee | veg
+== lunch
+Main Course | Jeera Aloo | veg
+Main Course | Kadhai Paneer | veg
+Dal | Black Masoor Dal | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Carrot Beetroot Salad | veg
+Raita | Boondi Raita | veg
+Sambar | Sambar | veg
+== snacks
+Snacks | Desi Chowmein | veg
+Drinks | Tea | veg
+Drinks | Iced Tea | veg
+== dinner
+Main Course | Kolhapuri Veg | veg
+Main Course | Sarso Saag | veg
+Dal | Dal Lasooni | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Carrot Beetroot Salad | veg
+Soup | Manchow Soup | veg
+Desserts | Rice Kheer | veg
+
+@ Thu
+== breakfast
+Breakfast | Vada Pav | veg
+Fruits | Sharda | veg
+Cereals | Veg Daliya | veg
+Bread | Bread & Jam | veg
+Drinks | Milk | veg
+Drinks | Tea | veg
+Drinks | Coffee | veg
+== lunch
+Main Course | Methi Aloo | veg
+Main Course | Lauki Chana Dal | veg
+Dal | Amritsari Chole | veg
+Rice | Onion Rice | veg
+Roti | Roti | veg
+Salad | Masala Onion | veg
+Sambar | Sambar | veg
+Drinks | Sweet Lassi | veg
+== snacks
+Snacks | Sprouts Chaat | veg
+Drinks | Coffee | veg
+Drinks | Aam Panna | veg
+== dinner
+Main Course | Khatta Meetha Sitafal | veg
+Main Course | Palak Paneer | veg
+Dal | Yellow Moong Dal | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Masala Onion | veg
+Soup | Manchow Soup | veg
+Desserts | Suji Halwa | veg
+
+@ Fri
+== breakfast
+Breakfast | Pav Bhaji | veg
+Egg | Egg Bhurji | egg
+Fruits | Mixed Fruit | veg
+Cereals | Corn Flakes | veg
+Bread | Bread & Jam | veg
+Drinks | Milk | veg
+Drinks | Tea | veg
+Drinks | Coffee | veg
+== lunch
+Main Course | Soya Chatpata | veg
+Main Course | Navratan Korma | veg
+Dal | Dal Makhani | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Sirka Onion | veg
+Raita | Curd | veg
+Sambar | Sambar | veg
+== snacks
+Snacks | Aloo Sandwich | veg
+Drinks | Tea | veg
+Drinks | Rooh Afza | veg
+== dinner
+Main Course | Mix Veg Dry | veg
+Main Course | Aloo Tamatar Rassa | veg
+Dal | Dal Bukhara | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Masala Beetroot | veg
+Soup | Tomato Shorba | veg
+Desserts | Shahi Tukda | veg
+
+@ Sat
+== breakfast
+Breakfast | Gujrati Poha | veg
+Fruits | Watermelon | veg
+Cereals | Sweet Milk Daliya | veg
+Bread | Bread & Jam | veg
+Drinks | Milk | veg
+Drinks | Tea | veg
+Drinks | Coffee | veg
+== lunch
+Main Course | Gobhi Gajar Matar | veg
+Main Course | Paneer Do Pyaza | veg
+Dal | Dal Maharaja | veg
+Rice | Veg Pulao | veg
+Roti | Masala Roti | veg
+Salad | Green Salad | veg
+Sambar | Sambar | veg
+Desserts | Gulab Jamun | veg
+Drinks | Masala Chaas | veg
+== snacks
+Snacks | Jhalmuri | veg
+Drinks | Coffee | veg
+Drinks | Glucon D | veg
+== dinner
+Main Course | Aloo Lasooni | veg
+Main Course | Ghiya Kofta | veg
+Dal | Lobiya Dal | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Green Salad | veg
+Soup | Veg Clear Soup | veg
+
+@ Sun
+== breakfast
+Breakfast | Aloo Onion Paratha | veg
+Raita | Curd | veg
+Fruits | Banana | veg
+Cereals | Chocos | veg
+Bread | Bread & Jam | veg
+Drinks | Milk | veg
+Drinks | Tea | veg
+Drinks | Coffee | veg
+== lunch
+Main Course | Beetroot Chana | veg
+Main Course | Kashmiri Dum Aloo | veg
+Dal | Rajma Raseela | veg
+Rice | Jeera Rice | veg
+Roti | Roti | veg
+Salad | Onion Cucumber | veg
+Sambar | Sambar | veg
+Drinks | Rose Lassi | veg
+== snacks
+Snacks | Pasta | veg
+Drinks | Coffee | veg
+Drinks | Mango Tang | veg
+== dinner
+Main Course | Soya Keema Matar | veg
+Main Course | Baigan Bharta | veg
+Dal | Pindi Chole | veg
+Rice | Steamed Rice | veg
+Roti | Roti | veg
+Salad | Sirka Onion | veg
+Soup | Spinach Soup | veg
+Desserts | Pineapple Halwa | veg

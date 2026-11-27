@@ -346,4 +346,4 @@ insert into public.menu_items (place_id, dish_id, weekday, meal)
 select p.id, di.id, m.weekday, m.meal
   from m cross join p
   join public.dishes di on di.place_id = p.id and di.name = m.dish
-on conflict (dish_id, weekday, meal) do nothing;
+on conflict (dish_id, weekday, meal) where menu_date is null do nothing;

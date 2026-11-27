@@ -54,3 +54,12 @@ export function nextMealIST(now: Date = new Date()): Meal {
 }
 
 export interface MenuEntry { id: string; dishId: string; weekday: number; meal: Meal }
+
+/** Order of food groups inside one meal on screen: main food first, drinks always last. */
+export const CATEGORY_ORDER = ["Breakfast", "Egg", "Snacks", "Main Course", "Dal", "Rice", "Roti", "Sambar", "Sides", "Raita", "Salad", "Soup", "Fruits", "Cereals", "Bread", "Desserts", "Drinks"];
+export const categoryRank = (c: string): number => { const i = CATEGORY_ORDER.indexOf(c); return i === -1 ? CATEGORY_ORDER.length - 1.5 : i; };
+export function sortForMeal<T extends { category: string; name: string }>(items: T[]): T[] {
+  return [...items].sort((a, b) => categoryRank(a.category) - categoryRank(b.category) || a.name.localeCompare(b.name));
+}
+/** Has this meal started yet (India time)? Dated mess menus can only be rated from then until the end of the day. */
+export const mealStarted = (meal: Meal, now: Date = new Date()): boolean => minutesIST(now) >= (MEALS.find((m) => m.key === meal)?.start ?? 0);

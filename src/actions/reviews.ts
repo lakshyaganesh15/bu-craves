@@ -14,6 +14,9 @@ export interface ActionResult {
 }
 
 function friendly(message: string): string {
+  if (/not on today/i.test(message)) return "That dish isn't on today's menu, so it can't be rated today.";
+  if (/not started/i.test(message)) return "That meal hasn't started yet. You can rate it once it starts.";
+  if (/choose the meal/i.test(message)) return "Please choose the meal.";
   if (/duplicate|unique/i.test(message)) return "You already rated this dish today. Reload to edit your review.";
   if (/belong/i.test(message)) return "That dish does not belong to the selected place.";
   if (/delivery/i.test(message)) return "Please check the delivery rating and tags.";

@@ -8,7 +8,7 @@ import { DishThumb } from "./DishThumb";
 import { IconCheck } from "./art/icons";
 import { ChefCelebrate } from "./pixel/PixelSprite";
 import { PLACE_TYPE_PLURAL, type FoodPref, type PlaceType } from "@/lib/types";
-import { MEALS, MEAL_LABEL, isMeal, type Meal } from "@/lib/menu";
+import { MEALS, MEAL_LABEL, isMeal, sortForMeal, type Meal } from "@/lib/menu";
 import { MealIcon } from "./MealIcon";
 
 export interface RatePlace { id: string; slug: string; name: string; type: PlaceType }
@@ -17,8 +17,10 @@ export interface TodayReview { dishId: string; quality: number; delivery: number
 export interface MenuToday { dishId: string; meal: Meal }
 
 
-export function RateForm({ places, dishes, today, menuToday, initialPlaceId, initialDishId, initialMeal, clockMeal }: {
+export function RateForm({ places, dishes, today, menuToday, initialPlaceId, initialDishId, initialMeal, clockMeal, datedPlaceIds = [], startedMeals = [] }: {
   places: RatePlace[]; dishes: RateDish[]; today: TodayReview[]; menuToday: MenuToday[]; initialPlaceId: string; initialDishId: string; initialMeal: Meal | null; clockMeal: Meal;
+  /** Places with a menu per date (Gobble Mess): only today's dishes are listed, in the meals they are served, once the meal has started. */
+  datedPlaceIds?: string[]; startedMeals?: Meal[];
 }) {
   const todayMap = useMemo(() => new Map(today.map((t) => [t.dishId, t])), [today]);
   const draftFor = (dishId: string): ReviewDraft => {
@@ -38,7 +40,10 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
     const t = todayMap.get(dishId);
     if (t?.meal && isMeal(t.meal)) return t.meal;
     const onMenu = menuByDish.get(dishId);
-    if (onMenu?.length) return onMenu.includes(fallback) ? fallback : onMenu[0];
+    if (onMenu?.length) {
+      const open = onMenu.filter((x) => startedMeals.includes(x));
+      return onMenu.includes(fallback) && (open.includes(fallback) || !open.length) ? fallback : (open[0] ?? onMenu[0]);
+    }
     return fallback;
   };
   const [meal, setMeal] = useState<Meal>(() => (initialMeal ?? (initialDishId ? mealFor(initialDishId, clockMeal) : clockMeal)));
@@ -49,14 +54,18 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
   const [pending, start] = useTransition();
 
   const place = places.find((p) => p.id === placeId);
-  const placeDishes = dishes
-    .filter((d) => d.placeId === placeId)
-    .sort((a, b) => Number(menuByDish.has(b.id)) - Number(menuByDish.has(a.id)) || a.name.localeCompare(b.name));
+  const dated = datedPlaceIds.includes(placeId);
+  const placeDishesRaw = dishes.filter((d) => d.placeId === placeId);
+  const placeDishes = dated
+    ? sortForMeal(placeDishesRaw) // today's food only (the server already filtered): main food first, drinks last
+    : placeDishesRaw.sort((a, b) => Number(menuByDish.has(b.id)) - Number(menuByDish.has(a.id)) || a.name.localeCompare(b.name));
+  const mealOptions = dated && dishId ? MEALS.filter((m) => menuByDish.get(dishId)?.includes(m.key)) : MEALS;
+  const mealClosed = dated && !!dishId && !startedMeals.includes(meal);
   const isRestaurant = place?.type === "restaurant";
   const dq = dishQuery.trim().toLowerCase();
   const matching = dq ? placeDishes.filter((d) => d.name.toLowerCase().includes(dq) || d.category.toLowerCase().includes(dq)) : placeDishes;
   const LIMIT = 12;
-  let listed = dq || showAll ? matching : matching.slice(0, LIMIT);
+  let listed = dq || showAll || dated ? matching : matching.slice(0, LIMIT);
   const picked = placeDishes.find((d) => d.id === dishId);
   if (picked && !listed.some((d) => d.id === picked.id)) listed = [picked, ...listed];
   const existing = dishId ? todayMap.get(dishId) : undefined;
@@ -76,6 +85,7 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
     if (!place || !dishId) return setError("Choose a place and a dish first.");
     if (!draft.quality) return setError("Tap the stars to rate the food.");
     if (isRestaurant && !draft.delivery) return setError("Please rate the delivery too.");
+    if (mealClosed) return setError(`${MEAL_LABEL[meal]} hasn't started yet. You can rate it from ${MEALS.find((m) => m.key === meal)?.time.split(" – ")[0]} ${MEALS.find((m) => m.key === meal)?.time.slice(-2)}.`);
     start(async () => {
       const res = await submitReview({
         placeId, dishId, quality: draft.quality, delivery: isRestaurant ? draft.delivery : null,
@@ -175,11 +185,15 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
             <div>
               <p className="mb-2 text-sm font-extrabold">Which meal?</p>
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Meal">
-                {MEALS.map((m) => (
-                  <button type="button" key={m.key} role="radio" aria-checked={meal === m.key} aria-pressed={meal === m.key} className="chip" onClick={() => setMeal(m.key)}><MealIcon meal={m.key} size={2} />{m.label}</button>
+                {mealOptions.map((m) => (
+                  <button type="button" key={m.key} role="radio" aria-checked={meal === m.key} aria-pressed={meal === m.key} className="chip" onClick={() => setMeal(m.key)}>
+                    <MealIcon meal={m.key} size={2} />{m.label}{dated && !startedMeals.includes(m.key) ? <span className="text-[10px] font-bold text-ink/45"> · opens {m.time.split(" – ")[0]} {m.time.slice(-2)}</span> : null}
+                  </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-xs text-ink/45">Shown to the kitchen as {MEAL_LABEL[meal].toLowerCase()} feedback.</p>
+              {mealClosed
+                ? <p className="mt-1.5 text-xs font-semibold text-amber-700">{MEAL_LABEL[meal]} hasn&apos;t started yet. You can rate it once it starts, until the end of the day.</p>
+                : <p className="mt-1.5 text-xs text-ink/45">Shown to the kitchen as {MEAL_LABEL[meal].toLowerCase()} feedback.</p>}
             </div>
           )}
           <ReviewFields draft={draft} onChange={setDraft} isRestaurant={!!isRestaurant} />
@@ -188,7 +202,7 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
 
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p>}
 
-      <button className="btn btn-primary w-full !min-h-14 text-base" disabled={pending || !dishId}>
+      <button className="btn btn-primary w-full !min-h-14 text-base" disabled={pending || !dishId || mealClosed}>
         {pending ? "Saving…" : existing ? "Update my rating" : "Submit rating"}
       </button>
     </form>

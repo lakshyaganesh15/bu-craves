@@ -312,6 +312,21 @@ begin
     if public.is_place_manager(new.place_id) then
       raise exception 'Outlet managers cannot rate their own outlet';
     end if;
+    -- A mess with a dated menu: only today's dishes, in the right meal, once that meal has started.
+    if p_type = 'mess' and exists (select 1 from public.menu_items m where m.place_id = new.place_id and m.menu_date is not null) then
+      if new.meal is null then
+        raise exception 'Please choose the meal';
+      end if;
+      if not exists (
+        select 1 from public.menu_items m
+         where m.place_id = new.place_id and m.dish_id = new.dish_id and m.meal = new.meal and m.menu_date = public.now_ist()::date
+      ) then
+        raise exception 'This dish is not on today''s menu';
+      end if;
+      if (extract(hour from public.now_ist()) * 60 + extract(minute from public.now_ist())) < public.meal_start_minutes(new.meal) then
+        raise exception 'This meal has not started yet';
+      end if;
+    end if;
     new.hidden      := false;
     new.review_date := (now() at time zone 'Asia/Kolkata')::date;
     new.created_at  := now();
@@ -508,6 +523,27 @@ create table if not exists public.menu_items (
 );
 create index if not exists menu_items_place_idx on public.menu_items (place_id, weekday);
 
+-- Dated menus: a mess whose menu changes every day (Gobble Mess) publishes one menu per DATE.
+-- menu_date NULL = the old weekly pattern. A place that has ANY dated rows is in "dated mode":
+-- only today's dated menu is shown and can be rated.
+alter table public.menu_items add column if not exists menu_date date;
+alter table public.menu_items drop constraint if exists menu_items_dish_id_weekday_meal_key;
+create unique index if not exists menu_items_weekly_uniq on public.menu_items (dish_id, weekday, meal) where menu_date is null;
+create unique index if not exists menu_items_dated_uniq  on public.menu_items (dish_id, menu_date, meal) where menu_date is not null;
+create index if not exists menu_items_date_idx on public.menu_items (place_id, menu_date);
+
+-- India time "now" in one place (tests replace it with a fixed time).
+create or replace function public.now_ist()
+returns timestamp
+language sql stable as $$ select now() at time zone 'Asia/Kolkata' $$;
+
+-- When each meal starts, in minutes after midnight (keep in sync with MEALS in src/lib/menu.ts; a test checks it).
+create or replace function public.meal_start_minutes(p_meal text)
+returns int
+language sql immutable as $$
+  select case p_meal when 'breakfast' then 450 when 'lunch' then 720 when 'snacks' then 1020 when 'dinner' then 1200 end
+$$;
+
 create or replace function public.guard_menu_item()
 returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -517,6 +553,9 @@ begin
   select place_id into d_place from public.dishes where id = new.dish_id;
   if d_place is null or d_place <> new.place_id then
     raise exception 'Dish does not belong to the selected place';
+  end if;
+  if new.menu_date is not null then
+    new.weekday := extract(isodow from new.menu_date)::smallint;
   end if;
   return new;
 end;

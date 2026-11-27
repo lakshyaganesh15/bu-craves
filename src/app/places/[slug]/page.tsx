@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { config } from "@/lib/config";
 import { getCurrentUser } from "@/lib/session";
-import { getDishesForPlace, getPlaceBySlug, getRecentReviews, getTagStats, getWeeklyMenu } from "@/lib/queries";
+import { getDishesForPlace, getMenuState, getPlaceBySlug, getRecentReviews, getTagStats, getWeeklyMenu } from "@/lib/queries";
+import { TodayMessMenu, type TodayDish } from "@/components/TodayMessMenu";
 import { servingNowIST, weekdayIST } from "@/lib/menu";
 import { isNegativeTag, tagLabel } from "@/lib/tags";
 import { MenuByDay } from "@/components/MenuByDay";
@@ -37,6 +38,14 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   ]);
   const isRestaurant = place.type === "restaurant";
   const dishById = new Map(dishes.map((d) => [d.id, d]));
+  // A mess with a menu per date (Gobble Mess): show only today's food, split by meal; everything else is hidden.
+  const { datedPlaceIds, today: todayMenu } = await getMenuState();
+  const dated = datedPlaceIds.has(place.id);
+  const todayDishes: TodayDish[] = todayMenu.filter((t) => t.placeId === place.id).flatMap((t) => {
+    const d = dishById.get(t.dishId);
+    return d ? [{ id: d.id, name: d.name, category: d.category, foodPref: d.food_pref, meal: t.meal, avg: d.stats.avg_quality, count: d.stats.review_count }] : [];
+  });
+  const dateLabel = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
   const [ga, gb] = placeGradient(place.name, place.type);
 
   // Tag summaries (anonymous, from the database): top issues / praise for the place, top tags per dish.
@@ -135,7 +144,14 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
-      {(place.type === "mess" || menu.length > 0) && (
+      {dated && (
+        <section aria-labelledby="today-h">
+          <div className="mb-4"><p className="kicker">Today</p><h2 id="today-h" className="h-section mt-1">Today&apos;s menu</h2></div>
+          <TodayMessMenu placeSlug={place.slug} dateLabel={dateLabel} dishes={todayDishes} servingNow={servingNowIST()} />
+        </section>
+      )}
+
+      {!dated && (place.type === "mess" || menu.length > 0) && (
         <section aria-labelledby="menu-h">
           <div className="mb-4"><p className="kicker">Menu</p><h2 id="menu-h" className="h-section mt-1">Menu by day</h2></div>
           {menu.length > 0 ? (
@@ -151,7 +167,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
       )}
 
       {/* Dishes */}
-      <section aria-labelledby="dishes">
+      {!dated && <section aria-labelledby="dishes">
         <div className="mb-4"><p className="kicker">Full list</p><h2 id="dishes" className="h-section mt-1">Dishes &amp; prices</h2></div>
         <PlaceDishes placeSlug={place.slug} isRestaurant={isRestaurant} min={min}
           dishes={dishes.map((d) => ({
@@ -159,7 +175,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             reviewCount: d.stats.review_count, avgQuality: d.stats.avg_quality, avgDelivery: d.stats.avg_delivery,
             deliveryCount: d.stats.delivery_count ?? 0, neverAgainCount: d.stats.never_again_count ?? 0, tags: dishTags.get(d.id) ?? [],
           }))} />
-      </section>
+      </section>}
 
       {/* Recent reviews */}
       <section aria-labelledby="reviews">
