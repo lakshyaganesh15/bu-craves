@@ -101,14 +101,16 @@ export async function dismissReport(reportId: string): Promise<AdminResult> {
 
 // ───────────── Weekly menu ─────────────
 
-export async function addMenuItem(raw: { placeId: unknown; dishId: unknown; weekday: unknown; meal: unknown }): Promise<AdminResult> {
+export async function addMenuItem(raw: { placeId: unknown; dishId: unknown; weekday: unknown; meal: unknown; date?: unknown }): Promise<AdminResult> {
   const weekday = Number(raw.weekday);
   if (!isUuid(raw.placeId) || !isUuid(raw.dishId) || !Number.isInteger(weekday) || weekday < 1 || weekday > 7 || !isMeal(raw.meal)) {
     return { ok: false, error: "Invalid menu entry." };
   }
+  const date = typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) && !Number.isNaN(Date.parse(raw.date)) ? raw.date : null;
+  if (raw.date != null && !date) return { ok: false, error: "Invalid date." };
   if (!(await requireManagerOf(raw.placeId))) return { ok: false, error: "You can only change your own outlet." };
   const supabase = await createClient();
-  const { error } = await supabase.from("menu_items").insert({ place_id: raw.placeId, dish_id: raw.dishId, weekday, meal: raw.meal });
+  const { error } = await supabase.from("menu_items").insert({ place_id: raw.placeId, dish_id: raw.dishId, weekday, meal: raw.meal, ...(date ? { menu_date: date } : {}) });
   if (error) {
     if (/duplicate|unique/i.test(error.message)) return { ok: false, error: "That dish is already in this meal." };
     if (/belong/i.test(error.message)) return { ok: false, error: "That dish belongs to another place." };

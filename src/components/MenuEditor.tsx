@@ -4,19 +4,24 @@ import { addMenuItem, removeMenuItem } from "@/actions/admin";
 import { MEALS, WEEKDAYS, weekdayIST, type Meal } from "@/lib/menu";
 import type { AdminDish, AdminPlace } from "./AdminForms";
 
-export interface AdminMenuItem { id: string; placeId: string; dishId: string; weekday: number; meal: Meal }
+export interface AdminMenuItem { id: string; placeId: string; dishId: string; weekday: number; meal: Meal; date?: string | null }
 
-/** Weekly menu editor: pick a place and a day, then add/remove dishes per meal. */
-export function MenuEditor({ places, dishes, items }: { places: AdminPlace[]; dishes: AdminDish[]; items: AdminMenuItem[] }) {
+const isoWeekday = (iso: string) => { const d = new Date(`${iso}T00:00:00Z`).getUTCDay(); return d === 0 ? 7 : d; };
+
+/** Menu editor. Places with a menu per DATE (Gobble Mess) get a date picker; the others a weekly pattern (pick a weekday). */
+export function MenuEditor({ places, dishes, items, datedPlaceIds = [], todayIso = "" }: { places: AdminPlace[]; dishes: AdminDish[]; items: AdminMenuItem[]; datedPlaceIds?: string[]; todayIso?: string }) {
   const eligible = places.filter((p) => p.type !== "restaurant");
   const [placeId, setPlaceId] = useState(eligible[0]?.id ?? "");
   const [day, setDay] = useState(weekdayIST());
+  const [date, setDate] = useState(todayIso);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
 
   const placeDishes = useMemo(() => dishes.filter((d) => d.placeId === placeId && d.active), [dishes, placeId]);
   const dishName = useMemo(() => new Map(dishes.map((d) => [d.id, d.name])), [dishes]);
-  const dayItems = items.filter((i) => i.placeId === placeId && i.weekday === day);
+  const dated = datedPlaceIds.includes(placeId);
+  const dayItems = dated ? items.filter((i) => i.placeId === placeId && i.date === date) : items.filter((i) => i.placeId === placeId && !i.date && i.weekday === day);
+  const dayLabel = dated ? (date ? new Date(`${date}T00:00:00Z`).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }) : "pick a date") : WEEKDAYS[day - 1].long;
 
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>) => {
     setError("");
@@ -34,9 +39,16 @@ export function MenuEditor({ places, dishes, items }: { places: AdminPlace[]; di
             {eligible.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </div>
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto" role="group" aria-label="Day">
-          {WEEKDAYS.map((d) => <button key={d.n} className="chip !px-3.5" aria-pressed={day === d.n} onClick={() => setDay(d.n)}>{d.short}</button>)}
-        </div>
+        {dated ? (
+          <div>
+            <label htmlFor="mn-date" className="mb-1 block text-sm font-semibold">Date</label>
+            <input id="mn-date" type="date" className="input" value={date} onChange={(e) => setDate(e.target.value)} />
+          </div>
+        ) : (
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto" role="group" aria-label="Day">
+            {WEEKDAYS.map((d) => <button key={d.n} className="chip !px-3.5" aria-pressed={day === d.n} onClick={() => setDay(d.n)}>{d.short}</button>)}
+          </div>
+        )}
       </div>
 
       {placeDishes.length === 0 && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">This place has no dishes yet. Add dishes above first, then build the menu.</p>}
@@ -48,7 +60,7 @@ export function MenuEditor({ places, dishes, items }: { places: AdminPlace[]; di
           const options = placeDishes.filter((d) => !taken.has(d.id));
           return (
             <div key={m.key} className="rounded-lg bg-cream/70 p-3 ring-1 ring-line">
-              <p className="mb-2 text-sm font-extrabold">{m.label} <span className="font-normal text-ink/40">· {WEEKDAYS[day - 1].long}</span></p>
+              <p className="mb-2 text-sm font-extrabold">{m.label} <span className="font-normal text-ink/40">· {dayLabel}</span></p>
               <ul className="mb-2 flex min-h-8 flex-wrap gap-1.5">
                 {here.length === 0 && <li className="text-xs text-ink/40">Nothing added</li>}
                 {here.map((i) => (
@@ -60,8 +72,8 @@ export function MenuEditor({ places, dishes, items }: { places: AdminPlace[]; di
                 ))}
               </ul>
               <label className="sr-only" htmlFor={`add-${m.key}`}>Add dish to {m.label}</label>
-              <select id={`add-${m.key}`} className="input !min-h-10 !py-1 text-sm" value="" disabled={pending || options.length === 0}
-                onChange={(e) => { const dishId = e.target.value; if (dishId) run(() => addMenuItem({ placeId, dishId, weekday: day, meal: m.key })); }}>
+              <select id={`add-${m.key}`} className="input !min-h-10 !py-1 text-sm" value="" disabled={pending || options.length === 0 || (dated && !date)}
+                onChange={(e) => { const dishId = e.target.value; if (dishId) run(() => addMenuItem(dated ? { placeId, dishId, weekday: isoWeekday(date), meal: m.key, date } : { placeId, dishId, weekday: day, meal: m.key })); }}>
                 <option value="">{options.length ? "+ Add dish…" : "All dishes added"}</option>
                 {options.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>

@@ -6,7 +6,7 @@ import { getDishesForPlace, getRecentReviews, getTagStats } from "@/lib/queries"
 import { config } from "@/lib/config";
 import { ratingState, toNum } from "@/lib/rating";
 import { isNegativeTag, tagLabel } from "@/lib/tags";
-import { timeAgo } from "@/lib/dates";
+import { timeAgo, todayIST } from "@/lib/dates";
 import { PLACE_TYPE_LABEL, type PlaceType } from "@/lib/types";
 import { Stars } from "@/components/Stars";
 import { AiReportPanel } from "@/components/AiReportPanel";
@@ -44,14 +44,14 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
     getRecentReviews(place.id, 15),
     getTagStats(place.id),
     supabase.from("dishes").select("id, place_id, name, category, price_inr, price_note, food_pref, verified, active").eq("place_id", place.id).order("name").limit(1000),
-    supabase.from("menu_items").select("id, place_id, dish_id, weekday, meal").eq("place_id", place.id).limit(1000),
+    supabase.from("menu_items").select("id, place_id, dish_id, weekday, meal, menu_date").eq("place_id", place.id).limit(1000),
   ]);
 
   const ap: AdminPlace[] = [{ id: place.id, name: place.name, type: place.type as PlaceType, description: place.description, active: place.active }];
   const ad: AdminDish[] = (allDishes ?? []).map((d) => ({
     id: d.id, placeId: d.place_id, name: d.name, category: d.category, price: toNum(d.price_inr), priceNote: d.price_note ?? null, foodPref: d.food_pref, verified: d.verified, active: d.active,
   }));
-  const menuItems: AdminMenuItem[] = (menuRows ?? []).map((m) => ({ id: m.id, placeId: m.place_id, dishId: m.dish_id, weekday: Number(m.weekday), meal: m.meal as Meal }));
+  const menuItems: AdminMenuItem[] = (menuRows ?? []).map((m) => ({ id: m.id, placeId: m.place_id, dishId: m.dish_id, weekday: Number(m.weekday), meal: m.meal as Meal, date: (m.menu_date as string | null) ?? null }));
 
   const total = dishes.reduce((n, d) => n + d.stats.review_count, 0);
   const rated = dishes.filter((d) => d.stats.avg_quality != null && d.stats.review_count > 0);
@@ -139,7 +139,7 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
         <p className="-mt-2 text-sm text-ink/60">Add or edit dishes and prices, then arrange them by day. You can only change your own outlet.</p>
         <div className="grid gap-5 lg:grid-cols-2">
           <DishForm places={ap} dishes={ad} />
-          {!isRestaurant && <div className="lg:col-span-2"><MenuEditor places={ap} dishes={ad} items={menuItems} /></div>}
+          {!isRestaurant && <div className="lg:col-span-2"><MenuEditor places={ap} dishes={ad} items={menuItems} datedPlaceIds={[...new Set(menuItems.filter((m) => m.date).map((m) => m.placeId))]} todayIso={todayIST()} /></div>}
         </div>
       </section>
     </div>
