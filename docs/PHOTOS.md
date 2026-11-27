@@ -22,4 +22,10 @@ All photos are labelled "illustrative photo" in the app (alt text) unless marked
 | 08 | 08-paneer-roll | Paneer tikka roll | _to be filled in_ (looks AI-generated: label as illustrative) | no |
 | 35 | 35-cold-coffee | Iced coffee | _to be filled in_ (low resolution, 431 px wide) | no |
 
+| 07 | 07-masala-dosa | Masala dosa | _to be filled in_ | no |
+| 02 | 02-burger | Bacon cheeseburger | _to be filled in_ (contains bacon: consider a veg or chicken burger) | no |
+| 01 | 01-pizza | Margherita pizza | _to be filled in_ | no |
+| 32 | 32-gulab-jamun | Gulab jamun | _to be filled in_ | no |
+| 33 | 33-waffle | Waffles with berries | _to be filled in_ (small website text on the honey dipper) | no |
+
 Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).

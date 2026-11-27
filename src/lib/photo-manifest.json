@@ -19,15 +19,40 @@
   "portrait": "/photos/30-soup-p.webp",
   "landscape": "/photos/30-soup-l.webp"
  },
+ "32": {
+  "name": "gulab-jamun",
+  "portrait": "/photos/32-gulab-jamun-p.webp",
+  "landscape": "/photos/32-gulab-jamun-l.webp"
+ },
+ "33": {
+  "name": "waffle",
+  "portrait": "/photos/33-waffle-p.webp",
+  "landscape": "/photos/33-waffle-l.webp"
+ },
  "35": {
   "name": "cold-coffee",
   "portrait": "/photos/35-cold-coffee-p.webp",
   "landscape": "/photos/35-cold-coffee-l.webp"
  },
+ "01": {
+  "name": "pizza",
+  "portrait": "/photos/01-pizza-p.webp",
+  "landscape": "/photos/01-pizza-l.webp"
+ },
+ "02": {
+  "name": "burger",
+  "portrait": "/photos/02-burger-p.webp",
+  "landscape": "/photos/02-burger-l.webp"
+ },
  "04": {
   "name": "biryani",
   "portrait": "/photos/04-biryani-p.webp",
   "landscape": "/photos/04-biryani-l.webp"
+ },
+ "07": {
+  "name": "masala-dosa",
+  "portrait": "/photos/07-masala-dosa-p.webp",
+  "landscape": "/photos/07-masala-dosa-l.webp"
  },
  "08": {
   "name": "paneer-roll",
