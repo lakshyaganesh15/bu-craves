@@ -16,7 +16,7 @@ const MEAT_SLOTS = new Set(["02", "14", "23", "25", "31", "38", "44"]);
 
 /** Which photo slot (see docs/PHOTOS.md) stands in for which kind of dish. Missing slots fall back to the pixel illustration. */
 const SLOT_FOR_ART: Record<string, string[]> = {
-  biryani: ["04", "23"], sabzi: ["26", "19"], dal: ["27", "17"], roti: ["29", "19"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["02", "21"],
+  biryani: ["04", "23"], sabzi: ["26", "19"], dal: ["27", "17"], roti: ["29", "19"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["45", "02", "21"],
   pizza: ["01", "24"], drink: ["13", "35", "34", "36", "05"], dosa: ["07", "22"], roll: ["08", "20", "21"], noodles: ["09", "25"], snack: ["11", "16", "38"],
   dessert: ["32", "33"], sandwich: ["12", "44"], pasta: ["14"], rice: ["17", "28"], tandoori: ["43", "31"], plate: [],
 };
@@ -77,6 +77,7 @@ const ILLUSTRATIONS: FoodTile[] = [
 /** Hero grid: every real photo we have, with illustrations spaced between them until more photos arrive. */
 export const FOOD_TILES: FoodTile[] = (() => {
   if (PHOTO_TILES.length === 0) return ILLUSTRATIONS;
+  if (PHOTO_TILES.length >= 12) return PHOTO_TILES; // enough real photos: no illustrations in the hero
   const out: FoodTile[] = [];
   const n = Math.max(ILLUSTRATIONS.length, PHOTO_TILES.length * 2);
   for (let i = 0, p = 0; i < n; i++) out.push(i % 2 === 0 && p < PHOTO_TILES.length ? PHOTO_TILES[p++] : ILLUSTRATIONS[i % ILLUSTRATIONS.length]);

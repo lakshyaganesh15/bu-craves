@@ -4,7 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { submitReview } from "@/actions/reviews";
 import { EMPTY_DRAFT, ReviewFields, type ReviewDraft } from "./ReviewFields";
 import { FoodPrefMark } from "./RatingLine";
-import { DishArt } from "./art/DishArt";
+import { DishThumb } from "./DishThumb";
 import { IconCheck } from "./art/icons";
 import { ChefCelebrate } from "./pixel/PixelSprite";
 import { PLACE_TYPE_PLURAL, type FoodPref, type PlaceType } from "@/lib/types";
@@ -147,7 +147,7 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
                 return (
                   <button type="button" key={d.id} role="radio" aria-checked={on} onClick={() => pickDish(d.id)}
                     className={`group relative flex flex-col items-center gap-2 rounded-lg border-2 p-2.5 text-center transition ${on ? "border-brand bg-brand-50" : "border-line bg-white hover:border-ink/40"}`}>
-                    <DishArt category={d.category} name={d.name} className="h-16 w-full" rounded="rounded-xl" />
+                    <DishThumb category={d.category} name={d.name} pref={d.foodPref} className="h-16 w-full" rounded="rounded-lg" />
                     <span className="flex items-center gap-1.5 text-sm font-bold leading-tight"><FoodPrefMark pref={d.foodPref} />{d.name}</span>
                     {on && <span className="star-pop absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white shadow"><IconCheck size={13} /></span>}
                     {todayMap.has(d.id) ? <span className="text-[10px] font-bold text-amber-700">rated today</span>

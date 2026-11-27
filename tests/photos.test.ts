@@ -6,11 +6,12 @@ describe("photo matching respects diet", () => {
     for (const pref of ["veg", "egg"] as const)
       for (const [c, n] of [["Biryani", "Veg Biryani"], ["Sandwich", "Veg Sandwich"], ["Snacks", "Nachos"], ["Pasta", "White Pasta"], ["Burger", "Veg Burger"], ["Tandoori", "Paneer Tikka"]]) {
         const src = imageFor(c, n, "portrait", pref).src;
-        expect(src, `${n} (${pref})`).not.toMatch(/-(burger|pasta|biryani-pan|bento-box|kebab|nachos|deli-sandwich-ham)-/);
+        expect(src, `${n} (${pref})`).not.toMatch(/\/(02-burger|14-pasta|23-biryani-pan|25-bento-box|31-kebab|38-nachos|44-deli-sandwich-ham)-/);
       }
   });
   it("prefers meat photos for non-veg dishes", () => {
     expect(imageFor("Burger", "Chicken Burger", "portrait", "non_veg").src).toContain("02-burger");
+    expect(imageFor("Burger", "Veg Burger", "portrait", "veg").src).toContain("45-burger");
     expect(imageFor("Sandwich", "Chicken Tikka Sandwich", "portrait", "non_veg").src).toContain("44-deli");
     expect(imageFor("Biryani", "Chicken Biryani", "portrait", "non_veg").src).toContain("23-biryani");
   });

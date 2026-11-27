@@ -62,6 +62,8 @@ All stock photos come from **Pexels** (https://www.pexels.com), used under the P
 | 42 | 42-mojito | Mint mojito (extra slot) | Pexels | no |
 | 43 | 43-paneer-tikka | Paneer tikka skewers (extra slot) | Pexels | no |
 
+| 45 | 45-burger-fries | Burger with fries (extra slot; veg-looking, patty not visible) | Pexels | no |
+
 Diet matching: photos showing meat (slots 02, 14, 23, 25, 31, 38, 44) are used only for non-veg dishes or as hero decoration, never for veg or egg dishes (`MEAT_SLOTS` in `src/lib/photos.ts`).
 
 Not used: two duplicate files (fries, bento box) sent again.

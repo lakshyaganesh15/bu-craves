@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { DishArt } from "./art/DishArt";
+import { DishThumb } from "./DishThumb";
 import { FoodPrefMark } from "./RatingLine";
 import { MealIcon } from "./MealIcon";
 import { IconArrow } from "./art/icons";
@@ -47,7 +47,7 @@ export function MenuByDay({ placeSlug, items, today, servingNow }: { placeSlug: 
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {m.dishes.map((d) => (
                     <li key={d.id} className="flex items-center gap-3 rounded-lg border border-line bg-paper p-2.5">
-                      <DishArt category={d.category} name={d.name} className="h-11 w-11" rounded="rounded-md" />
+                      <DishThumb category={d.category} name={d.name} pref={d.foodPref} className="h-11 w-11" rounded="rounded-md" />
                       <div className="min-w-0 flex-1">
                         <p className="flex items-center gap-1.5 truncate font-medium"><FoodPrefMark pref={d.foodPref} />{d.name}</p>
                         <p className="text-xs text-ink/50">{d.price != null ? fmtPrice(d.price) : d.category}</p>

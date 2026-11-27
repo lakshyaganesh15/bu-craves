@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { FeaturedCard } from "./FeaturedCard";
+import { DishThumb } from "./DishThumb";
 import { imageFor } from "@/lib/photos";
 import { LovedBadge, FoodPrefMark, NeverAgainBadge } from "./RatingLine";
 import { ScoreRing } from "./ScoreRing";
@@ -145,7 +146,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   </div>
                 )}
                 <div className="flex items-start gap-4">
-                  {!featured && <DishArt category={r.category} name={r.dishName} className="h-[4.5rem] w-[4.5rem]" rounded="rounded-lg" />}
+                  {!featured && <DishThumb category={r.category} name={r.dishName} pref={r.foodPref} className="h-[4.5rem] w-[4.5rem]" />}
                   <div className="min-w-0 flex-1 pr-8">
                     <div className="flex items-center gap-2">
                       <FoodPrefMark pref={r.foodPref} />

@@ -154,6 +154,11 @@
   "portrait": "/photos/44-deli-sandwich-ham-p.webp",
   "landscape": "/photos/44-deli-sandwich-ham-l.webp"
  },
+ "45": {
+  "name": "burger-fries",
+  "portrait": "/photos/45-burger-fries-p.webp",
+  "landscape": "/photos/45-burger-fries-l.webp"
+ },
  "01": {
   "name": "pizza",
   "portrait": "/photos/01-pizza-p.webp",

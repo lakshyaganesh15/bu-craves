@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { DishArt } from "./art/DishArt";
+import { DishThumb } from "./DishThumb";
 import { FoodPrefMark, LovedBadge, NeverAgainBadge } from "./RatingLine";
 import { ScoreRing } from "./ScoreRing";
 import { IconArrow, IconSearch } from "./art/icons";
@@ -63,7 +63,7 @@ export function PlaceDishes({ placeSlug, dishes, isRestaurant, min }: { placeSlu
             return (
               <li key={d.id} className="reveal card card-hover p-4" style={{ ["--i" as string]: Math.min(i, 8) }}>
                 <div className="flex items-start gap-4">
-                  <DishArt category={d.category} name={d.name} className="h-[4.25rem] w-[4.25rem]" />
+                  <DishThumb category={d.category} name={d.name} pref={d.foodPref} className="h-[4.25rem] w-[4.25rem]" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2"><FoodPrefMark pref={d.foodPref} /><h3 className="truncate text-lg font-bold">{d.name}</h3></div>
                     <p className="text-xs text-ink/50">{d.category}{!d.verified && " · unverified, editable"}</p>
