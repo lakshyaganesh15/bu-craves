@@ -109,6 +109,11 @@
   "portrait": "/photos/35-cold-coffee-p.webp",
   "landscape": "/photos/35-cold-coffee-l.webp"
  },
+ "36": {
+  "name": "juice",
+  "portrait": "/photos/36-juice-p.webp",
+  "landscape": "/photos/36-juice-l.webp"
+ },
  "37": {
   "name": "fried-egg",
   "portrait": "/photos/37-fried-egg-p.webp",
@@ -133,6 +138,16 @@
   "name": "spring-roll",
   "portrait": "/photos/41-spring-roll-p.webp",
   "landscape": "/photos/41-spring-roll-l.webp"
+ },
+ "42": {
+  "name": "mojito",
+  "portrait": "/photos/42-mojito-p.webp",
+  "landscape": "/photos/42-mojito-l.webp"
+ },
+ "43": {
+  "name": "paneer-tikka",
+  "portrait": "/photos/43-paneer-tikka-p.webp",
+  "landscape": "/photos/43-paneer-tikka-l.webp"
  },
  "01": {
   "name": "pizza",

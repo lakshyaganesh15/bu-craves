@@ -58,4 +58,9 @@ All stock photos come from **Pexels** (https://www.pexels.com), used under the P
 | 25 | 25-bento-box | Bento box with meat (Chinese / rice bowl stand-in) | Pexels | no |
 | 37 | 37-fried-egg | Quail egg dish | Pexels | no |
 
-Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).
+| 36 | 36-juice | Fresh juices | Pexels | no |
+| 42 | 42-mojito | Mint mojito (extra slot) | Pexels | no |
+| 43 | 43-paneer-tikka | Paneer tikka skewers (extra slot) | Pexels | no |
+
+Not used: two duplicate files (fries, bento box) sent again.
+ a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).

@@ -14,7 +14,7 @@ const M = manifest as Record<string, Entry>;
 const SLOT_FOR_ART: Record<string, string[]> = {
   biryani: ["04", "23"], sabzi: ["26", "19"], dal: ["27", "17"], roti: ["29", "19"], soup: ["30"], thali: ["06", "19"], momos: ["03"], burger: ["02", "21"],
   pizza: ["01", "24"], drink: ["13", "35", "34", "36", "05"], dosa: ["07", "22"], roll: ["08", "20", "21"], noodles: ["09", "25"], snack: ["11", "16", "38"],
-  dessert: ["32", "33"], sandwich: ["12"], pasta: ["14"], rice: ["17", "28"], tandoori: ["31"], plate: [],
+  dessert: ["32", "33"], sandwich: ["12"], pasta: ["14"], rice: ["17", "28"], tandoori: ["43", "31"], plate: [],
 };
 const ART_TILE: Record<string, string> = {
   burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink", dessert: "egg-gold",
@@ -25,6 +25,9 @@ const ART_TILE: Record<string, string> = {
 /** Best available image for a dish: a real photo when one is listed in the manifest, otherwise a pixel illustration. */
 /** Dish names that deserve their own photo before the generic category photo is used. */
 const NAME_SLOTS: [RegExp, string[]][] = [
+  [/paneer.*(tikka|malai|achari)|(tikka|malai|achari).*paneer|paneer\s*kebab/i, ["43"]],
+  [/juice|mosambi|pomegranate|watermelon(?!.*(mojito|tea))|pineapple(?!.*shake)/i, ["36"]],
+  [/mojito|mocktail|lemonade|lime|soda|blue lagoon|curacao|banta|khatta|cooler|crusher/i, ["42"]],
   [/fries|wedges/i, ["16"]],
   [/\begg|omelette|bhurji/i, ["37"]],
   [/bento|chow box|rice bowl|fried rice/i, ["25"]],
