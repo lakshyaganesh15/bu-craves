@@ -2,10 +2,13 @@
 // then run  node scripts/optimize-photos.mjs   -> writes public/photos/NN-name-p.webp (4:5 portrait) and -l.webp (16:9),
 // both smart-cropped around the food, plus src/lib/photo-manifest.json. photos-source/ is git-ignored (originals stay on your machine).
 import sharp from "sharp";
-import { readdirSync, mkdirSync, writeFileSync } from "node:fs";
+import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 mkdirSync("public/photos", { recursive: true });
-const manifest = {};
+// Merge with the existing manifest so photos whose originals are not on this machine are never dropped.
+const MANIFEST = "src/lib/photo-manifest.json";
+const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {};
+for (const [k, v] of Object.entries(manifest)) if (!existsSync("public" + v.portrait) || !existsSync("public" + v.landscape)) delete manifest[k];
 for (const f of readdirSync("photos-source").filter((f) => /\.(jpe?g|png|webp|avif|heic)$/i.test(f)).sort()) {
   const base = path.parse(f).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const m = /^(\d+)-(.+)$/.exec(base);
@@ -20,5 +23,5 @@ for (const f of readdirSync("photos-source").filter((f) => /\.(jpe?g|png|webp|av
   manifest[m[1]] = { name: m[2], portrait: `/photos/${base}-p.webp`, landscape: `/photos/${base}-l.webp` };
   console.log("wrote", base);
 }
-writeFileSync("src/lib/photo-manifest.json", JSON.stringify(manifest, null, 1));
+writeFileSync(MANIFEST, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b))), null, 1));
 console.log(Object.keys(manifest).length, "photos in manifest");
