@@ -25,7 +25,7 @@ Everything below uses free tiers. Allow about 15 minutes.
 
 3. *(Optional demo data)* New query → paste [`supabase/seed_mess_menu_demo.sql`](../supabase/seed_mess_menu_demo.sql) → **Run**. This loads a demo 7-day menu (breakfast, lunch, evening snacks, dinner) for Gobble Mess, with all dishes unverified and no prices. **Only Friday matches the official Bennett portal menu; the other days are AI-generated placeholders.** Replace them with the real menu in `/admin` → Weekly menu.
 
-4. *(Outlet menus)* New query → paste [`supabase/seed_outlet_menus.sql`](../supabase/seed_outlet_menus.sql) → **Run**. This loads the real menus and prices of Snapeats, Kathi (Infinity Kitchens), Paid Mess (Calcutta's Chef), B2B, Quench and Southern (about 590 dishes, all "unverified, editable"). Items whose price was not legible have no price. It is generated from `supabase/data/outlet_menus.txt` (edit the text, run `python3 scripts/gen-outlet-menus.py`, run the SQL again).
+4. *(Outlet menus)* New query → paste [`supabase/seed_outlet_menus.sql`](../supabase/seed_outlet_menus.sql) → **Run**. This loads the real menus and prices of Snapeats, Kathi (Infinity Kitchens), Paid Mess (Calcutta's Chef), B2B, Quench, Southern and House of Chow (about 770 dishes, all "unverified, editable"). Items whose price was not legible have no price. It is generated from `supabase/data/outlet_menus.txt` (edit the text, run `python3 scripts/gen-outlet-menus.py`, run the SQL again).
 
 ## 3. Turn off email confirmation (easy demo sign-ups)
 

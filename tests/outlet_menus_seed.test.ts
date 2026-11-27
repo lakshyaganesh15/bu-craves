@@ -23,14 +23,14 @@ beforeAll(async () => {
 });
 
 describe("outlet menus seed", () => {
-  it("loads the expected number of dishes per outlet and leaves House of Chow alone", async () => {
+  it("loads the expected number of dishes per outlet", async () => {
     expect(await active("snapeatz")).toBe(136);
     expect(await active("kathi")).toBe(171);
     expect(await active("paid-mess")).toBe(133);
     expect(await active("b2b")).toBe(74);
-    expect(await active("quench")).toBe(37);
+    expect(await active("quench")).toBe(59);
     expect(await active("southern")).toBe(37);
-    expect(await active("house-of-chow")).toBe(2);
+    expect(await active("house-of-chow")).toBe(160);
     expect(await active("gobble-mess")).toBe(5); // demo menu is a separate file
   });
   it("reads prices and size notes from the boards", async () => {
@@ -41,10 +41,14 @@ describe("outlet menus seed", () => {
     expect(Number(b.price_inr)).toBe(320);
     expect(b.price_note).toBe("Half ₹180");
     expect(Number((await dish("quench", "Banana Shake")).price_inr)).toBe(60);
+    expect(Number((await dish("quench", "Maharaja Burger")).price_inr)).toBe(120);
+    const f = await dish("house-of-chow", "Veg Fried Rice");
+    expect([Number(f.price_inr), f.price_note]).toEqual([140, "Half ₹100"]);
+    expect(Number((await dish("house-of-chow", "Mexican King Burger")).price_inr)).toBe(99);
     expect((await dish("b2b", "Egg Roll")).price_inr).toBeNull(); // hidden by glare: left empty, not guessed
   });
   it("retires the first seed's placeholders and renames Kathi / Paid Mess / B2B", async () => {
-    for (const [slug, name] of [["quench", "Sample item - edit me"], ["snapeatz", "Sample item - edit me"], ["b2b", "Sample item - edit me"], ["paid-mess", "Thali"], ["kathi", "Chicken Kathi Roll"]]) {
+    for (const [slug, name] of [["quench", "Sample item - edit me"], ["snapeatz", "Sample item - edit me"], ["b2b", "Sample item - edit me"], ["paid-mess", "Thali"], ["kathi", "Chicken Kathi Roll"], ["house-of-chow", "Veg Noodles"]]) {
       expect((await dish(slug, name)).active).toBe(false);
     }
     const d = (await db.query<{ slug: string; description: string }>("select slug, description from places where slug in ('kathi','paid-mess','b2b') order by slug")).rows;
@@ -57,6 +61,9 @@ describe("outlet menus seed", () => {
     expect((await dish("snapeatz", "Pasta - Veg & Chicken")).food_pref).toBe("unspecified");
     expect((await dish("kathi", "Black Forest Cake")).food_pref).toBe("unspecified"); // may contain egg: not assumed
     expect((await dish("paid-mess", "Butter Chicken")).food_pref).toBe("non_veg");
+    expect((await dish("house-of-chow", "Veg Mutton Seekh Kebab")).food_pref).toBe("veg"); // soya "mock meat", sold as veg
+    expect((await dish("house-of-chow", "Non Veg Manchurian")).food_pref).toBe("non_veg");
+    expect((await dish("house-of-chow", "Chicken Fried Rice")).food_pref).toBe("non_veg");
   });
   it("keeps everything unverified, no reviews, no negative prices", async () => {
     expect((await db.query("select 1 from dishes where verified")).rows).toHaveLength(0);

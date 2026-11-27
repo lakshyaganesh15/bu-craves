@@ -9,10 +9,11 @@ src = (root / "supabase/data/outlet_menus.txt").read_text(encoding="utf-8")
 NONVEG = re.compile(r"chicken|mutton|keema|tangdi|tangri|k2fc|wings|lollypop|lollipop|non veg|non-veg|salami|\bfish\b", re.I)
 EGG = re.compile(r"\begg|omelette|bhurji", re.I)
 MIXED = re.compile(r"veg\s*(/|&)\s*(non|chicken)|chicken\s*(/|&)\s*veg", re.I)
-VEG = re.compile(r"\b(veg|vegetable|paneer|aloo|aalu|soya|mushroom|dal|daal|rajma|chole|choley|chana|kadhi|dosa|idli|uttapam|vada|sambar|sambhar|gobhi|corn|potato|samosa|patty|chaap|chap|kulfi|falooda|gulab|gulaab|jamun|cheese|naan|parantha|paratha|rice|pulao|raita|fries|bhaji|bhaaji|pao|bhature|bhatura|sabji|manchow|tomato soup|kulcha|roti)\b", re.I)
+VEG = re.compile(r"\b(veg|veggie|vegetable|paneer|aloo|aalu|soya|mushroom|dal|daal|rajma|chole|choley|chana|kadhi|dosa|idli|uttapam|vada|sambar|sambhar|gobhi|corn|potato|samosa|patty|chaap|chap|kulfi|falooda|gulab|gulaab|jamun|cheese|naan|parantha|paratha|rice|pulao|raita|fries|bhaji|bhaaji|pao|bhature|bhatura|sabji|manchow|tomato soup|kulcha|roti)\b", re.I)
 
 def pref_of(name, default):
     if MIXED.search(name): return "unspecified"
+    if re.match(r"^veg\b", name, re.I): return "veg"  # e.g. "Veg Mutton Seekh Kebab" is a vegetarian (soya) item
     if NONVEG.search(name): return "non_veg"
     if EGG.search(name): return "egg"
     if default in ("veg", "non_veg", "egg"): return default
@@ -25,6 +26,7 @@ RETIRE = {
     "snapeatz": ["Sample item - edit me"],
     "quench": ["Sample item - edit me"],
     "b2b": ["Sample item - edit me"],
+    "house-of-chow": ["Veg Noodles"],
 }
 DESCRIPTION = {"kathi": "Infinity Kitchens", "paid-mess": "Calcutta's Chef", "b2b": "Bukhara 2 Beijing"}
 

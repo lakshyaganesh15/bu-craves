@@ -595,7 +595,7 @@ Rabri Falooda | 129
 Kulfi Falooda | 129
 Kulfi Pista | 99
 
-# ================= Quench (cafe menu, pages 13-14; only clearly legible items) =================
+# ================= Quench (cafe menu: PDF pages 13-14 + clearer photos) =================
 @ quench | Thick Shakes | Drinks | veg
 Banana Shake | 60
 Mango Shake | 70
@@ -637,11 +637,38 @@ Corn n Peas Sub | 90
 Hara Bhara Kebab Sub | 110
 Paneer Tikka Sub | 110
 @ quench | Sandwiches | Sandwich | veg
+Veg Masala Grilled Sandwich | 65
+Creamy Cheese Corn Sandwich | 75
 Spicy Paneer & Jalapeno Sandwich | 90
 Paneer Korma Sandwich | 90
 Bombay Street Style Sandwich | 90
 
-# ================= Southern (page 15) =================
+@ quench | Burgers | Burger | veg
+Retro Aloo Tikki Burger | 55
+Spicy Chilli Lava Burger | 65
+Schezwan Burger | 65
+Classic Veggie Burger | 65
+Tandoori Crispy Burger | 70
+Crunchy Paneer Burger | 85
+Paneer Makhani Burger | 85
+Maharaja Burger | 120
+Add On Cheese (Single) | 15
+@ quench | Pastas | Pasta | veg
+Arrabbiata Pasta | 90
+Alfredo (White) Pasta | 90
+Pink Sauce Pasta | 90
+@ quench | Fries | Snacks | veg
+Classic Fries with Mayo | 60
+Peri Peri Fries with Mayo | 70
+Say Cheese Fries | 75
+Fire n Cheese Fries | 80
+Mexican Salsa Fries | 85
+Paneer Makhani Fries | 85
+@ quench | Sides | Snacks | veg
+Chilli Cheese Garlic Bread | 110
+Power Packed Tangy Salad | 100
+
+# ================= Southern (page 15; re-checked against a clearer photo) =================
 @ southern | Dosas | South Indian | veg
 Plain Dosa | 70
 Masala Dosa | 80
@@ -684,3 +711,191 @@ KitKat / Oreo Coffee Shake | 85
 Lassi | 65
 Curd / Aerated Drinks / Yogurt | -
 Softy Cone | 30
+
+# ================= House of Chow = "HOC" (photo of the menu board, 27 Nov 2026) =================
+@ house-of-chow | Rice | Chinese | auto
+Veg Fried Rice | 140 | Half ₹100
+Chicken Fried Rice | 220 | Half ₹140
+Paneer Fried Rice | 230 | Half ₹140
+Egg Fried Rice | 150 | Half ₹100
+Chilli Garlic Fried Rice | 160 | Half ₹100
+@ house-of-chow | Veg Appetizers | Starters | auto
+Crispy Chilli Potato | 115 | Half ₹90
+Veg Spring Roll | 105
+Chilli Paneer | 150 | Half ₹115
+Bhel Puri | 80 | Half ₹50
+Crispy Corn | 180 | Half ₹100
+Veg Salt And Pepper | 249 | Half ₹149
+Salted Fries | 147 | Half ₹74
+Peri Peri Fries | 155 | Half ₹84
+Cheese Fries | 175 | Half ₹95
+Tandoori Fries | 175 | Half ₹95
+Cheese Baked Fries | 158
+@ house-of-chow | Biryani | Biryani | auto
+Veg Biryani | 210 | Half ₹110
+@ house-of-chow | Noodles | Chinese | auto
+Chilli Garlic Noodle | 120 | Half ₹90
+Chilli Garlic Chicken Noodles | 160 | Half ₹120
+Veg Hakka Noodles | 120 | Half ₹85
+Chicken Hakka Noodles | 200 | Half ₹150
+Veg Chowmein | 120 | Half ₹85
+Chicken Chowmein | 200 | Half ₹150
+Veg Singapore Noodles | 140 | Half ₹90
+Chicken Singapore Noodles | 230 | Half ₹180
+Veg Chopsuey | 239
+Chicken Chopsuey | 299
+@ house-of-chow | Momos (8 Pcs) | Momos | auto
+Veg Steam Momos | 95
+Veg Kurkure Momos | 120
+Chicken Steam Momos | 119
+Chicken Kurkure Momos | 160
+@ house-of-chow | Pick A Meal | Combo | auto
+Chow Box - Veg | 199 | 1 gravy, 1 staple
+Chow Box - Paneer | 229 | 1 gravy, 1 staple
+Chow Box - Chicken | 249 | 1 gravy, 1 staple
+Bento Box - Veg | 299 | 1 gravy, 1 staple, 1 side
+Bento Box - Paneer | 329 | 1 gravy, 1 staple, 1 side
+Bento Box - Chicken | 349 | 1 gravy, 1 staple, 1 side
+@ house-of-chow | Chinese Rolls | Rolls | auto
+Chilly Chicken Roll | 119
+Chicken Kebab Roll | 119
+Chicken Noodle Roll | 130
+Egg Roll | 80
+Double Egg Roll | 99
+Veg Chinese Roll | 85
+Aloo Tikki Roll | 110
+Veg Noodle Roll | 99
+@ house-of-chow | Nutri Special | Nutri Special | veg
+Nutri Kulcha | 110 | Best seller
+Nutri Bun | 60 | Best seller
+Veg Mutton Stick | 99
+Veg Fish Chaap | 99
+Veg Chicken Seekh Kebab | 99
+Veg Mutton Seekh Kebab | 99
+Veg Drum Stick | 99
+@ house-of-chow | Cuisine Burgers | Burger | veg
+Classic Burger | 59
+Spicy Salsa Burger | 89
+Double Tikki Burger | 89
+Mexican King Burger | 99 | Best seller
+@ house-of-chow | Chinese Burgers | Burger | auto
+Chilli Paneer Burger | 84
+Chinese Veg Burger | 68
+Chilli Garlic Veg Burger | 74
+Chilli Chicken Burger | 95
+Add On Cheese Slice | 12
+Add On Cheese Burst | 40
+@ house-of-chow | Wraps | Rolls | auto
+Veggie Wrap | 70
+Salad Wrap | 60
+Paneer Wrap | 90
+Chilli Paneer Wrap | 120
+Chicken Kabab Wrap | 120
+Chilli Chicken Wrap | 140
+@ house-of-chow | Multigrain Chinese Sandwiches | Sandwich | auto
+Veg Sandwich (Multigrain) | 74
+Veg Chilli Garlic Sandwich (Multigrain) | 84
+Chilli Paneer Sandwich (Multigrain) | 137
+Schezwan / Chilli Garlic Paneer Sandwich (Multigrain) | 158
+Chilli Chicken Sandwich (Multigrain) | 147
+Schezwan / Chilli Garlic Chicken Sandwich (Multigrain) | 168
+@ house-of-chow | Chinese Sandwiches | Sandwich | auto
+Veg Sandwich (Chinese) | 74
+Veg Chilli Garlic Sandwich (Chinese) | 84
+Chilli Paneer Sandwich (Chinese) | 137
+Schezwan / Chilli Garlic Paneer Sandwich (Chinese) | 158
+Chilli Chicken Sandwich (Chinese) | 147
+Schezwan / Chilli Garlic Chicken Sandwich (Chinese) | 168
+@ house-of-chow | Veg Gravy | Chinese | veg
+Veg Black Pepper | 135 | Half ₹105
+Veg Chilli Soya | 135 | Half ₹105
+Veg Hot Garlic | 135 | Half ₹105
+Veg Kung Pao | 135 | Half ₹105
+Veg Manchurian | 135 | Half ₹105
+Veg Thai Green Curry | 135 | Half ₹105
+Veg Thai Red Curry | 135 | Half ₹105
+Veg Szechuan | 135 | Half ₹105
+@ house-of-chow | Paneer Gravy | Chinese | veg
+Paneer Black Pepper | 205 | Half ₹157
+Paneer Chilli Soya | 205 | Half ₹157
+Paneer Hot Garlic | 205 | Half ₹157
+Paneer Kung Pao | 205 | Half ₹157
+Paneer Manchurian | 231 | Half ₹157
+Paneer Thai Green Curry | 231 | Half ₹157
+Paneer Thai Red Curry | 231 | Half ₹157
+Paneer Szechuan | 231 | Half ₹157
+@ house-of-chow | Non Veg Gravy | Chinese | non_veg
+Non Veg Black Pepper | 210 | Half ₹157
+Non Veg Chilli Soya | 210 | Half ₹157
+Non Veg Hot Garlic | 210 | Half ₹157
+Non Veg Kung Pao | 210 | Half ₹157
+Non Veg Manchurian | 220 | Half ₹167
+Non Veg Thai Green Curry | 220 | Half ₹167
+Non Veg Thai Red Curry | 220 | Half ₹167
+Non Veg Szechuan | 210 | Half ₹167
+@ house-of-chow | Non Veg Appetizers | Starters | non_veg
+Chicken Drumsticks | 210 | Half ₹137
+Chicken Spring Roll | 137
+Chilli Chicken | 210 | Half ₹157
+Chicken Shawarma | 180 | Half ₹99
+Chicken Biryani | 230 | Half ₹140
+@ house-of-chow | Desserts | Desserts | auto
+Vanilla Ice Cream | 70 | Half ₹50
+Butterscotch Ice Cream | 70 | Half ₹50
+Chocolate Ice Cream | 70 | Half ₹50
+Hot Chocolate Fudge | 159
+Brownie Sundae | 159
+@ house-of-chow | Shakes (300 ml) | Drinks | veg
+Vanilla Shake | 80
+Chocolate Shake | 80
+Strawberry Shake | 80
+Butter Scotch Shake | 80
+Pineapple Shake | 80
+Kiwi Shake | 80
+Black Currant Shake | 80
+Kitkat Shake | 80
+@ house-of-chow | Exotic Shakes (with Icecream) | Drinks | veg
+Oreo Exotic Shake | 147
+Kit Kat Exotic Shake | 147
+Peanut Butter Shake | 147
+Classic Blueberry Shake | 147
+Brownie Cookie Shake | 158
+Red Velvet Shake | 158
+Caramel Crunch Shake | 168
+Lotus Biscoff Shake | 168
+Nutella Crunch Shake | 168
+@ house-of-chow | Coolers | Drinks | veg
+Ice Tea (Lemon / Peach) | 47
+Strawberry / Watermelon Ice Tea | 58
+Blue Lagoon | 63
+Fruit Beer | 74
+Fresh Lime Soda | 70
+Cold Coffee | 80
+Hazelnut Cold Coffee | 90
+Caramel Cold Coffee | 90
+@ house-of-chow | Mojitos | Drinks | veg
+Classic Mint Mojito | 80
+Kiwi Mojito | 80
+Spicy Mango Mojito | 80
+Peach Mojito | 80
+Green Apple Mojito | 80
+Strawberry Mojito | 80
+Black Currant Mojito | 80
+Passion Fruit Mojito | 80
+Blueberry Mojito | 80
+Watermelon Mojito | 80
+@ house-of-chow | Nachos | Snacks | veg
+Nachos with Cheese Dip | 89
+Cheesy Delight Nachos | 120 | Must try
+Nachos & Salsa | 120 | Best seller
+@ house-of-chow | Chai Pe Charcha | Drinks | veg
+Adrak Chai | 10 | ₹10 · ₹15 · ₹20
+Kadak Elaichi Chai | 15 | ₹15 · ₹20 · ₹25
+@ house-of-chow | Patties | Snacks | veg
+Aloo Patties | 25
+Paneer Patties | 30
+@ house-of-chow | Soups | Soup | auto
+Vegetable Soup | 80
+Veg Manchow Soup | 100
+Chicken Soup | 100
+Chicken Manchow Soup | 120
