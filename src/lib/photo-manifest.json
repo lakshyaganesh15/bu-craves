@@ -10,9 +10,9 @@
   "landscape": "/photos/11-samosa-l.webp"
  },
  "12": {
-  "name": "sandwich",
-  "portrait": "/photos/12-sandwich-p.webp",
-  "landscape": "/photos/12-sandwich-l.webp"
+  "name": "veg-sandwich",
+  "portrait": "/photos/12-veg-sandwich-p.webp",
+  "landscape": "/photos/12-veg-sandwich-l.webp"
  },
  "13": {
   "name": "milkshake",
@@ -108,6 +108,11 @@
   "name": "spring-roll",
   "portrait": "/photos/41-spring-roll-p.webp",
   "landscape": "/photos/41-spring-roll-l.webp"
+ },
+ "90": {
+  "name": "deli-sandwich-ham",
+  "portrait": "/photos/90-deli-sandwich-ham-p.webp",
+  "landscape": "/photos/90-deli-sandwich-ham-l.webp"
  },
  "01": {
   "name": "pizza",
