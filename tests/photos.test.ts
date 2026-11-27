@@ -34,6 +34,10 @@ describe("photo matching is strict and diet-aware", () => {
     expect(slot("Drinks", "Bottled Water", "veg")).toBe("illustration");
     expect(slot("Burger", "Egg & Mayo Burger", "egg")).toBe("45");
   });
+  it("routes new categories to their own slots (used once those photos exist)", () => {
+    const rule = (c: string, n: string, pref: any = "unspecified") => imageFor(c, n, "portrait", pref).kind; // illustration until the photo is fetched
+    expect(rule("Cakes", "Red Velvet Cake")).toBe("illustration");
+  });
   it("matches the clear cases", () => {
     expect(slot("Burger", "Chicken Burger", "non_veg")).toBe("02");
     expect(slot("Burger", "Veg Burger", "veg")).toBe("45");

@@ -1,5 +1,19 @@
 # Food photos
 
+## Fetch photos automatically (recommended)
+
+Pexels has paused new API keys, so `scripts/fetch-photos.mjs` works with other free sources:
+
+1. **Best:** get a free Pixabay key (instant) at https://pixabay.com/api/docs/ and add `PIXABAY_API_KEY=your_key` to `.env.local`.
+   **No key:** it falls back to Openverse (CC0 / public domain / CC-BY photos). The anonymous quota is small; just run the command again later and it continues where it stopped.
+2. Run `npm run photos`. It searches every slot listed in `scripts/photo-queries.json` that has no photo yet, downloads the best result, compresses it and records the photographer and licence.
+3. Open `photos-review.jpg` (a contact sheet). Replace a wrong one with `npm run photos -- --slot 52 --pick 3` (the 3rd search result). Change what a slot searches for by editing its `query` in `scripts/photo-queries.json`.
+4. Commit `public/photos`, `src/lib/photo-manifest.json` and `src/lib/photo-credits.json`. Credits are shown at `/credits`.
+
+Which dishes use which slot is decided by `RULES` in `src/lib/photos.ts` (first matching rule wins; veg dishes never get meat photos, non-veg dishes never get veg-only photos). Dishes with no matching photo keep the pixel illustration.
+
+## Adding a photo by hand
+
 Slot numbers come from the photo list shared with the team (01 pizza … 40 pav bhaji). To add or replace a photo:
 
 1. Save the original as `photos-source/NN-name.jpg` (NN = slot number; `photos-source/` is git-ignored).

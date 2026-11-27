@@ -47,6 +47,9 @@ User asked for a full premium redesign ("cinematic, editorial, pixel-art"). Done
 - Not done / ideas: admin page and dashboards only inherit the new tokens (kept calm on purpose); no Lighthouse run (no real device/network in sandbox); photo grid is illustrations until real photos arrive.
 - Demo script: `docs/DEMO_SCRIPT.md`.
 
+## 3d. Photos (day 2)
+41 hand-picked photos (Pexels, supplied by the user) in `public/photos`, matched to dishes by strict ordered `RULES` in `src/lib/photos.ts` (diet-aware). 559 of 770 outlet dishes have a fitting photo; the rest show pixel art. Pexels API keys are paused, so `npm run photos` (scripts/fetch-photos.mjs) fetches the 24 remaining slots from Pixabay (free key) or Openverse (no key). User declined to share any key with the assistant; run it on their machine. The cloud env `bu-craves` has api.pexels.com / images.pexels.com / www.pexels.com / api.openverse.org allowed (Openverse was throttled from the shared egress IP).
+
 ## 4. NEXT (priority order for the remaining ~30 h)
 The user also has limited AI usage credits, so keep batches efficient.
 

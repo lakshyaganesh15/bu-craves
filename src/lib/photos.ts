@@ -12,7 +12,7 @@ type Entry = { name: string; portrait: string; landscape: string };
 const M = manifest as Record<string, Entry>;
 
 /** Photos that show meat. They are used for non-veg dishes (and as decoration in the hero), never for veg or egg dishes. */
-const MEAT_SLOTS = new Set(["02", "14", "23", "25", "31", "38", "44"]);
+const MEAT_SLOTS = new Set(["02", "14", "23", "25", "31", "38", "44", "46", "52", "58", "69"]);
 
 const ART_TILE: Record<string, string> = {
   burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink", dessert: "egg-gold",
@@ -21,7 +21,7 @@ const ART_TILE: Record<string, string> = {
 };
 
 /** Photos of vegetarian-only dishes: never used for non-veg or egg dishes. */
-const VEG_ONLY_SLOTS = new Set(["08", "09", "12", "21", "22", "26", "27", "43"]);
+const VEG_ONLY_SLOTS = new Set(["08", "09", "12", "21", "22", "26", "27", "43", "49", "50", "51", "56", "57", "59", "62", "63"]);
 
 /**
  * Ordered rules: the FIRST rule whose pattern matches the dish name decides which photo slots may be used.
@@ -33,19 +33,22 @@ const RULES: [RegExp, string[]][] = [
   [/chol[ey]y?\s*(bhature|kulche|kulcha)|kulcha|bhature|channa kulcha/i, ["39"]],
   [/spring\s*roll|cigar/i, ["41"]],
   [/momo/i, ["03"]],
-  [/nachos/i, ["38"]],
+  [/nachos/i, ["57", "38"]],
   [/fries|wedges/i, ["16"]],
   [/samosa|kachori/i, ["11"]],
   [/sandwich|\bsub\b/i, ["12", "44"]],
   [/burger/i, ["45", "02"]],
+  [/pizza box/i, ["61"]],
   [/pizza/i, ["01"]],
-  [/\bwrap\b/i, ["21"]],
-  [/\broll\b|kathi/i, ["08"]],
+  [/\bwrap\b/i, ["21", "46"]],
+  [/\broll\b|kathi/i, ["08", "46"]],
   [/biryani/i, ["04", "23"]],
   [/idli|vada\s*sambh?ar|sambh?ar/i, ["22"]],
   [/dosa|uttapam/i, ["07"]],
   [/soup/i, ["30"]],
   [/naan|roti|chapati|bread(?!.*(omelette|pakora))/i, ["29"]],
+  [/chicken 65|chil+[iy] chicken|crispy chicken|chicken drumsticks|honey chil+[iy] chicken/i, ["58"]],
+  [/(chicken|mutton).*(curry|lababdar|korma|rara|dhania|masala|kadhai|makhani|butter)|butter chicken|kadhai chicken/i, ["52"]],
   [/paneer.*(tikka|malai|achari|kebab)|(tikka|malai).*paneer|chaap|chap\b|tandoori mushroom|hara bhara|dahi kebab/i, ["43", "31"]],
   [/tikka|tandoori|afgh?ani|kebab|kabab|tangdi|tangri|seekh|wings|lollypop|lollipop|drumstick|k2fc/i, ["31"]],
   [/chil+[iy]\s*paneer|paneer\s*chil+[iy]/i, ["43"]],
@@ -53,9 +56,9 @@ const RULES: [RegExp, string[]][] = [
   [/paneer|korma|lababdar|makhani|kolhapuri|dhania|kadhai|matar|mushroom|assorted veg|aalu gobhi|aloo gobhi/i, ["26"]],
   [/parantha|paratha/i, ["15"]],
   [/thali|combo|mini meal|\bmeal\b/i, ["06", "19"]],
-  [/bento|chow box|fried rice|hakka.*gravy|chicken (hakka|chowmein|singapore|chopsuey|fried rice|manchurian)|chilly chicken|chilli chicken/i, ["25"]],
+  [/bento|chow box|fried rice|hakka.*gravy|chicken (hakka|chowmein|singapore|chopsuey)/i, ["49", "25"]],
   [/noodle|chowmein|hakka|singapo+re|chopsuey/i, ["09", "25"]],
-  [/pasta|macron?i/i, ["14"]],
+  [/pasta|macron?i/i, ["51", "14"]],
   [/omelette|bhurji|egg curry|boiled egg|^egg\b/i, ["37"]],
   [/\brice\b|pulao/i, ["17"]],
   [/gulab\s*jamun|gulaab|jamun/i, ["32"]],
@@ -65,7 +68,19 @@ const RULES: [RegExp, string[]][] = [
   [/cappuccino|\blatte\b|espresso|hot coffee|filter coffee|black coffee|hot.*coffee|irish hot|tiramisu hot/i, ["05"]],
   [/shake|smoothie/i, ["13"]],
   [/juice/i, ["36"]],
-  [/ice(d)?\s*tea|green iced tea/i, []],
+  [/ice(d)?\s*tea|green iced tea/i, ["54"]],
+  [/^hot chocolate$/i, ["55"]],
+  [/bhel/i, ["59"]],
+  [/\blassi\b|butter\s*milk|\bchaas\b/i, ["60"]],
+  [/chil+[iy]\s*potato|honey chil+[iy]|crispy corn|sweet corn|veg salt/i, ["56"]],
+  [/cake|pastr|muffin|pudding|donut|truffle|cream roll/i, ["47"]],
+  [/brownie|sundae|ice\s*cream|icecream|fudge|falooda|kulfi/i, ["48"]],
+  [/poori|puri sabji/i, ["62"]],
+  [/garlic toast|garlic bread/i, ["64"]],
+  [/chicken salad|boiled chicken/i, ["69"]],
+  [/rice bowl|veg bowl/i, ["63"]],
+  [/canned beverages|aerated|\bcola\b|soft drink/i, ["67"]],
+  [/imli|kala khatta|guava|lychee|chills|roohafza|fruit beer|banta|ice strawberry|spicy mango|bloody orange|curacao|paan mojito|virgin cocktail|orange @|(kiwi|peach|strawberry|passion fruit|blueberry|watermelon|black currant) mojito/i, ["53", "68"]],
   [/\bchai\b|\btea\b/i, ["10"]],
   [/classic mint mojito|mint mojito|green apple|fresh lime|lime soda|lime water|lime twist|lemonade|lemon soda|lemon water|blue lagoon|\bsoda\b/i, ["42"]],
 ];
