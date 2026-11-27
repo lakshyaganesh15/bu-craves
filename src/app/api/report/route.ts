@@ -21,6 +21,8 @@ export type ReportResponse =
   | { status: "ai_unavailable"; message: string; placeName: string; stats: ReportStats }
   | { status: "error"; message: string };
 
+const FALLBACK_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"];
+
 const MSG_INSUFFICIENT =
   "We need more student feedback to generate a reliable report. Encourage your friends to share their food experiences!";
 
@@ -89,9 +91,19 @@ export async function POST(request: NextRequest) {
         neverAgain: r.never_again, comment: r.comment,
       })),
     );
-    const raw = await callGemini({ apiKey, model: config.aiModel, prompt });
+    // If Google's model is overloaded (503/429/timeouts), retry once, then try the lighter fallback model.
+    let usedModel = config.aiModel;
+    let raw: unknown;
+    try {
+      raw = await callGemini({ apiKey, model: usedModel, prompt });
+    } catch (e) {
+      const transient = e instanceof GeminiError && (e.status === undefined || e.status === 503 || e.status === 429 || e.status >= 500);
+      if (!transient) throw e;
+      usedModel = FALLBACK_MODELS.find((m) => m !== config.aiModel) ?? config.aiModel;
+      raw = await callGemini({ apiKey, model: usedModel, prompt });
+    }
     const report = validateAiReport(raw, stats);
-    return json({ status: "ok", placeName: place.name, stats, report, model: config.aiModel, generatedAt: new Date().toISOString() });
+    return json({ status: "ok", placeName: place.name, stats, report, model: usedModel, generatedAt: new Date().toISOString() });
   } catch (e) {
     console.error("[ai-report]", e instanceof GeminiError || e instanceof ReportValidationError ? e.message : "unexpected error");
     return json({

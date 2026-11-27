@@ -102,6 +102,8 @@ No secrets are committed; `.env*` is git-ignored (only `.env.example` is tracked
 
 ## AI integration
 
+**Model fallback.** If Google's model is overloaded (HTTP 503/429/timeout) the report is retried once on a lighter Gemini model before falling back to plain statistics.
+
 **Model.** `AI_MODEL` (default `gemini-flash-latest`, an alias Google points at the current Gemini Flash model). To pin or change it set e.g. `AI_MODEL=gemini-2.5-flash` (any model that supports `generateContent` with JSON output) in `.env.local` / Vercel and redeploy — no code change.
 
 **Flow** (`src/app/api/report/route.ts`): button press → must be logged in → rate limit (5 reports / 10 min per user, 30 / 10 min per IP; in-memory, per server instance) → reviews of the last 7 days from the DB → fewer than 3? return *"We need more student feedback to generate a reliable report. Encourage your friends to share their food experiences!"* → compute statistics in code → call Gemini (REST, key in a request header, JSON `responseSchema`, temperature 0.2) → **validate** the response → show.
