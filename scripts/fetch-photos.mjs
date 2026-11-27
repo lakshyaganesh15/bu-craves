@@ -58,7 +58,7 @@ const providers = {
   },
   async commons(q) {
     const base = process.env.COMMONS_BASE || "https://commons.wikimedia.org/w/api.php";
-    const url = `${base}?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=${encodeURIComponent(q + " filetype:bitmap")}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600`;
+    const url = `${base}?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=${encodeURIComponent(q + " filetype:bitmap")}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1200`;
     const r = await pfetch(url, { headers: { "User-Agent": "BUCravesPhotoFetch/1.0 (student campus food app; polite, low volume)" } });
     if (!r.ok) throw Object.assign(new Error(`Commons ${r.status}`), { status: r.status });
     const pages = Object.values((await r.json()).query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
@@ -91,6 +91,7 @@ const providers = {
 if (!providers[source]) { console.error("Unknown --source. Use commons, pixabay, pexels or openverse."); process.exit(1); }
 
 async function download(urls) {
+  await sleep(700); // gentle on the server: fewer "slow down" waits
   for (const u of urls) {
     try {
       const r = await pfetch(u, { headers: { "User-Agent": "BUCravesPhotoFetch/1.0 (student campus food app; polite, low volume)" } });
@@ -130,9 +131,16 @@ const queries = Object.fromEntries(Object.entries(slotData.slots).filter(([, v])
 const manifest = existsSync("src/lib/photo-manifest.json") ? JSON.parse(readFileSync("src/lib/photo-manifest.json", "utf8")) : {};
 const credits = existsSync("src/lib/photo-credits.json") ? JSON.parse(readFileSync("src/lib/photo-credits.json", "utf8")) : {};
 mkdirSync("photos-source", { recursive: true });
-const todo = Object.entries(queries).filter(([slot]) => (onlySlot ? slot === onlySlot : force || !manifest[slot]));
+const hasSource = (slot, name) => existsSync(`photos-source/${slot}-${name}.jpg`);
+const todo = Object.entries(queries).filter(([slot, q]) => (onlySlot ? slot === onlySlot : force || !(manifest[slot] || (credits[slot] && hasSource(slot, q.name)))));
 console.log(todo.length ? `Source: ${source}. Fetching ${todo.length} photo(s)…` : "Nothing to fetch: every slot already has a photo (use --force to refetch).");
 
+// Ctrl+C is safe: everything fetched so far is optimised and kept, and the next run continues with the rest.
+process.on("SIGINT", () => {
+  console.log("\nStopping: saving the photos fetched so far…");
+  spawnSync("node", ["scripts/optimize-photos.mjs"], { stdio: "inherit" });
+  process.exit(130);
+});
 let stopped = false;
 for (const [slot, q] of todo) {
   let results;
@@ -184,6 +192,7 @@ for (const [slot, q] of todo) {
   if (chosen) {
     await sharp(chosen.buf).rotate().jpeg({ quality: 90 }).toFile(`photos-source/${slot}-${q.name}.jpg`);
     credits[slot] = { name: q.name, query: q.query, ...chosen.c.credit };
+    writeFileSync("src/lib/photo-credits.json", JSON.stringify(credits, null, 1)); // saved right away: safe to stop at any time
     console.log(`  ${slot} ${q.name}  ← "${q.query}"  (${chosen.c.credit.source}, ${chosen.c.credit.photographer})`);
   } else console.error(`  ${slot} ${q.name}: no suitable photo found, the dish keeps its illustration`);
   await sleep(source === "openverse" ? 1500 : useAi ? 3500 : 300);
