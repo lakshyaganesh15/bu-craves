@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <body className="min-h-screen antialiased">
-        <TopBar isAdmin={me?.role === "admin"} loggedIn={!!me} initial={(me?.fullName ?? "?").trim().charAt(0).toUpperCase()} />
+        <TopBar isAdmin={me?.role === "admin"} isManager={me?.role === "manager"} loggedIn={!!me} initial={(me?.fullName ?? "?").trim().charAt(0).toUpperCase()} />
         <main className="mx-auto w-full max-w-6xl px-4 pb-8 pt-5 md:pt-8">{children}</main>
         <Footer />
         <BottomNav />

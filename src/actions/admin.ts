@@ -17,8 +17,16 @@ async function requireAdmin() {
   return me?.role === "admin" ? me : null;
 }
 
+/** Admins manage everything; a manager only their own outlet(s). The database enforces the same rule. */
+async function requireManagerOf(placeId: string) {
+  const me = await getCurrentUser();
+  if (!me) return null;
+  if (me.role === "admin") return me;
+  return me.role === "manager" && me.managedPlaceIds.includes(placeId) ? me : null;
+}
+
 const dbError = (m: string) =>
-  /duplicate|unique/i.test(m) ? "That name already exists." : /row-level security|permission/i.test(m) ? "Admins only." : "Could not save. Please try again.";
+  /duplicate|unique/i.test(m) ? "That name already exists." : /row-level security|permission/i.test(m) ? "You can only change your own outlet." : "Could not save. Please try again.";
 
 export async function savePlace(raw: Record<string, unknown>): Promise<AdminResult> {
   if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
@@ -45,10 +53,10 @@ export async function savePlace(raw: Record<string, unknown>): Promise<AdminResu
 }
 
 export async function saveDish(raw: Record<string, unknown>): Promise<AdminResult> {
-  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
   const checked = validateDishInput(raw);
   if ("error" in checked) return { ok: false, error: checked.error };
   const v = checked.value;
+  if (!(await requireManagerOf(v.placeId))) return { ok: false, error: "You can only change your own outlet." };
   const supabase = await createClient();
   const row = {
     place_id: v.placeId, name: v.name, category: v.category, price_inr: v.price, price_note: v.priceNote,
@@ -94,11 +102,11 @@ export async function dismissReport(reportId: string): Promise<AdminResult> {
 // ───────────── Weekly menu ─────────────
 
 export async function addMenuItem(raw: { placeId: unknown; dishId: unknown; weekday: unknown; meal: unknown }): Promise<AdminResult> {
-  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
   const weekday = Number(raw.weekday);
   if (!isUuid(raw.placeId) || !isUuid(raw.dishId) || !Number.isInteger(weekday) || weekday < 1 || weekday > 7 || !isMeal(raw.meal)) {
     return { ok: false, error: "Invalid menu entry." };
   }
+  if (!(await requireManagerOf(raw.placeId))) return { ok: false, error: "You can only change your own outlet." };
   const supabase = await createClient();
   const { error } = await supabase.from("menu_items").insert({ place_id: raw.placeId, dish_id: raw.dishId, weekday, meal: raw.meal });
   if (error) {
@@ -111,11 +119,13 @@ export async function addMenuItem(raw: { placeId: unknown; dishId: unknown; week
 }
 
 export async function removeMenuItem(id: string): Promise<AdminResult> {
-  if (!(await requireAdmin())) return { ok: false, error: "Admins only." };
   if (!isUuid(id)) return { ok: false, error: "Invalid menu entry." };
+  const me = await getCurrentUser();
+  if (!me || (me.role !== "admin" && me.role !== "manager")) return { ok: false, error: "Not allowed." };
   const supabase = await createClient();
-  const { error } = await supabase.from("menu_items").delete().eq("id", id);
-  if (error) return { ok: false, error: "Could not remove." };
+  // RLS only lets a manager delete entries of their own outlet; 0 rows = not theirs.
+  const { data, error } = await supabase.from("menu_items").delete().eq("id", id).select("id");
+  if (error || !data?.length) return { ok: false, error: "Could not remove." };
   revalidatePath("/", "layout");
   return { ok: true };
 }

@@ -48,7 +48,7 @@ function PlaceForm({ places }: { places: AdminPlace[] }) {
   );
 }
 
-function DishForm({ places, dishes }: { places: AdminPlace[]; dishes: AdminDish[] }) {
+export function DishForm({ places, dishes }: { places: AdminPlace[]; dishes: AdminDish[] }) {
   const [placeId, setPlaceId] = useState(places[0]?.id ?? "");
   const [id, setId] = useState("");
   const cur = dishes.find((d) => d.id === id);

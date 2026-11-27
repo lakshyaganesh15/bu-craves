@@ -1,6 +1,6 @@
 export type PlaceType = "mess" | "food_point" | "restaurant";
 export type FoodPref = "veg" | "non_veg" | "egg" | "unspecified";
-export type Role = "student" | "admin";
+export type Role = "student" | "manager" | "admin";
 
 export interface Place {
   id: string;

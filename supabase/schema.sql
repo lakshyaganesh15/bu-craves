@@ -24,9 +24,13 @@ alter table public.app_settings enable row level security;  -- no policies: invi
 create table if not exists public.profiles (
   id         uuid primary key references auth.users (id) on delete cascade,
   full_name  text not null check (char_length(full_name) between 2 and 80),
-  role       text not null default 'student' check (role in ('student', 'admin')),
+  role       text not null default 'student',
   created_at timestamptz not null default now()
 );
+
+-- Roles: student (default), manager (runs one or more outlets), admin.
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check check (role in ('student', 'manager', 'admin'));
 
 create or replace function public.is_admin()
 returns boolean
@@ -167,6 +171,82 @@ create policy "dishes: admin write" on public.dishes
   for all using (public.is_admin()) with check (public.is_admin());
 
 -- ---------------------------------------------------------------------
+-- 2b. Outlet managers: each outlet (Gobble Mess, Paid Mess, Quench ...) can have its
+--     own manager login. A manager can only touch THEIR outlet(s); they are not admins.
+--     Assign from the SQL editor: select public.assign_place_manager('x@bennett.edu.in', 'gobble-mess');
+-- ---------------------------------------------------------------------
+create table if not exists public.place_managers (
+  user_id    uuid not null references public.profiles (id) on delete cascade,
+  place_id   uuid not null references public.places (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_id, place_id)
+);
+alter table public.place_managers enable row level security;
+drop policy if exists "managers: read own or admin" on public.place_managers;
+create policy "managers: read own or admin" on public.place_managers
+  for select using (user_id = auth.uid() or public.is_admin());
+-- no insert/update/delete policies: only assign_place_manager() (SQL editor) can change it.
+
+create or replace function public.is_place_manager(p_place uuid)
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.place_managers where user_id = auth.uid() and place_id = p_place);
+$$;
+
+create or replace function public.assign_place_manager(p_email text, p_place_slug text)
+returns text
+language plpgsql security definer set search_path = public, auth as $$
+declare
+  uid uuid;
+  pid uuid;
+begin
+  if auth.uid() is not null then
+    raise exception 'Managers can only be assigned from the Supabase SQL editor';
+  end if;
+  select id into uid from auth.users where lower(email) = lower(trim(p_email));
+  if uid is null then
+    raise exception 'No account with that email. Ask them to sign up first.';
+  end if;
+  select id into pid from public.places where slug = p_place_slug;
+  if pid is null then
+    raise exception 'Unknown place slug: %', p_place_slug;
+  end if;
+  insert into public.place_managers (user_id, place_id) values (uid, pid) on conflict do nothing;
+  update public.profiles set role = 'manager' where id = uid and role = 'student';
+  return 'ok: ' || p_email || ' now manages ' || p_place_slug;
+end;
+$$;
+
+create or replace function public.remove_place_manager(p_email text, p_place_slug text)
+returns text
+language plpgsql security definer set search_path = public, auth as $$
+declare
+  uid uuid;
+begin
+  if auth.uid() is not null then
+    raise exception 'Managers can only be changed from the Supabase SQL editor';
+  end if;
+  select id into uid from auth.users where lower(email) = lower(trim(p_email));
+  delete from public.place_managers
+   where user_id = uid and place_id = (select id from public.places where slug = p_place_slug);
+  if not exists (select 1 from public.place_managers where user_id = uid) then
+    update public.profiles set role = 'student' where id = uid and role = 'manager';
+  end if;
+  return 'ok';
+end;
+$$;
+revoke all on function public.assign_place_manager(text, text) from public, anon, authenticated;
+revoke all on function public.remove_place_manager(text, text) from public, anon, authenticated;
+
+-- Managers see their own inactive dishes and can add/edit/hide dishes and the weekly menu of their outlet.
+drop policy if exists "dishes: public read" on public.dishes;
+create policy "dishes: public read" on public.dishes
+  for select using (active or public.is_admin() or public.is_place_manager(place_id));
+drop policy if exists "dishes: manager write" on public.dishes;
+create policy "dishes: manager write" on public.dishes
+  for all using (public.is_place_manager(place_id)) with check (public.is_place_manager(place_id));
+
+-- ---------------------------------------------------------------------
 -- 3. Reviews
 -- ---------------------------------------------------------------------
 create table if not exists public.reviews (
@@ -228,6 +308,9 @@ begin
   if tg_op = 'INSERT' then
     if not (d_active and p_active) then
       raise exception 'This item is no longer open for rating';
+    end if;
+    if public.is_place_manager(new.place_id) then
+      raise exception 'Outlet managers cannot rate their own outlet';
     end if;
     new.hidden      := false;
     new.review_date := (now() at time zone 'Asia/Kolkata')::date;
@@ -452,6 +535,10 @@ drop policy if exists "menu: admin write" on public.menu_items;
 create policy "menu: admin write" on public.menu_items
   for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "menu: manager write" on public.menu_items;
+create policy "menu: manager write" on public.menu_items
+  for all using (public.is_place_manager(place_id)) with check (public.is_place_manager(place_id));
+
 -- Reviews for the AI report: returned WITHOUT user ids, and any word of the author's
 -- own name is masked as [name] inside the comment before it ever leaves the database.
 drop function if exists public.place_reviews_for_ai(uuid, timestamptz);
@@ -492,6 +579,7 @@ grant usage on schema public to anon, authenticated;
 grant select on public.places, public.dishes to anon, authenticated;
 grant insert, update, delete on public.places, public.dishes to authenticated;
 grant select, update on public.profiles to authenticated;
+grant select on public.place_managers to authenticated;
 grant select, insert, update, delete on public.reviews to authenticated;
 grant select, insert, update on public.review_reports to authenticated;
 grant select on public.menu_items to anon, authenticated;

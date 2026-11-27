@@ -221,3 +221,60 @@ describe("reports + admin", () => {
     await expect(db.query("select * from place_reviews_for_ai($1, now())", [dish.place_id])).rejects.toThrow();
   });
 });
+
+describe("outlet managers", () => {
+  it("only the SQL editor can assign managers; students cannot promote themselves", async () => {
+    ids.mgrGobble = await signUp("gobble.manager@bennett.edu.in", "Gobble Manager");
+    ids.mgrPaid = await signUp("paid.manager@bennett.edu.in", "Paid Manager");
+    await as(ids.alice);
+    await expect(db.query("select assign_place_manager('alice@bennett.edu.in','gobble-mess')")).rejects.toThrow();
+    await expect(db.query("insert into place_managers (user_id, place_id) select $1, id from places limit 1", [ids.alice])).rejects.toThrow();
+    await admin();
+    await db.query("select assign_place_manager('gobble.manager@bennett.edu.in','gobble-mess')");
+    await db.query("select assign_place_manager('paid.manager@bennett.edu.in','paid-mess')");
+    await expect(db.query("select assign_place_manager('nobody@bennett.edu.in','gobble-mess')")).rejects.toThrow(/No account/);
+    await expect(db.query("select assign_place_manager('paid.manager@bennett.edu.in','nope')")).rejects.toThrow(/Unknown place/);
+    const r = await db.query<{ role: string }>("select role from profiles where id=$1", [ids.mgrGobble]);
+    expect(r.rows[0].role).toBe("manager");
+  });
+
+  it("a manager edits dishes and menu of their own outlet only, and is not an admin", async () => {
+    const own = await dishId("gobble-mess", "Dal");
+    const other = await dishId("paid-mess", "Dal");
+    await as(ids.mgrGobble);
+    await db.query("update dishes set price_inr = 55 where id=$1", [own.id]);
+    expect((await db.query<any>("select price_inr from dishes where id=$1", [own.id])).rows[0].price_inr).toBe("55.00");
+    // another outlet: update silently touches 0 rows, insert is rejected
+    await db.query("update dishes set price_inr = 1 where id=$1", [other.id]);
+    await admin();
+    expect((await db.query<any>("select price_inr from dishes where id=$1", [other.id])).rows[0].price_inr).not.toBe("1.00");
+    await as(ids.mgrGobble);
+    await expect(db.query("insert into dishes (place_id,name,category) values ($1,'Sneaky','Other')", [other.place_id])).rejects.toThrow();
+    await db.query("insert into dishes (place_id,name,category) values ($1,'Manager Special','Other')", [own.place_id]);
+    // cannot move a dish to another outlet
+    await expect(db.query("update dishes set place_id=$1 where id=$2", [other.place_id, own.id])).rejects.toThrow();
+    // menu: own outlet yes, other outlet no
+    await db.query("insert into menu_items (place_id,dish_id,weekday,meal) values ($1,$2,2,'lunch')", [own.place_id, own.id]);
+    await expect(db.query("insert into menu_items (place_id,dish_id,weekday,meal) values ($1,$2,2,'lunch')", [other.place_id, other.id])).rejects.toThrow();
+    // not an admin: cannot create places, hide reviews, or read reports
+    await expect(db.query("insert into places (slug,name,type) values ('mgr-place','Mgr Place','mess')")).rejects.toThrow();
+    await expect(db.query("update profiles set role='admin' where id=$1", [ids.mgrGobble])).rejects.toThrow(/role/);
+    expect((await db.query("select 1 from review_reports")).rows).toHaveLength(0);
+  });
+
+  it("a manager cannot rate their own outlet but can rate another outlet", async () => {
+    const own = await dishId("gobble-mess", "Roti");
+    const other = await dishId("paid-mess", "Paneer Sabzi");
+    await as(ids.mgrGobble);
+    await expect(db.query("insert into reviews (user_id,place_id,dish_id,quality_rating) values ($1,$2,$3,5)", [ids.mgrGobble, own.place_id, own.id]))
+      .rejects.toThrow(/own outlet/);
+    await db.query("insert into reviews (user_id,place_id,dish_id,quality_rating) values ($1,$2,$3,4)", [ids.mgrGobble, other.place_id, other.id]);
+  });
+
+  it("removing a manager returns them to student", async () => {
+    await admin();
+    await db.query("select remove_place_manager('paid.manager@bennett.edu.in','paid-mess')");
+    expect((await db.query<any>("select role from profiles where id=$1", [ids.mgrPaid])).rows[0].role).toBe("student");
+    expect((await db.query("select 1 from place_managers where user_id=$1", [ids.mgrPaid])).rows).toHaveLength(0);
+  });
+});

@@ -43,10 +43,11 @@ export default async function ProfilePage() {
             </span>
             <div className="pb-1">
               <h1 className="font-display text-3xl font-bold leading-tight">{me.fullName}</h1>
-              <p className="text-sm text-ink/55">{me.role === "admin" ? "Admin" : "Student"} · {reviews.length} review{reviews.length === 1 ? "" : "s"}</p>
+              <p className="text-sm text-ink/55">{me.role === "admin" ? "Admin" : me.role === "manager" ? "Outlet manager" : "Student"} · {reviews.length} review{reviews.length === 1 ? "" : "s"}</p>
             </div>
           </div>
           <div className="flex gap-2">
+            {(me.role === "manager" || me.role === "admin") && <Link href="/manager" className="btn btn-dark !min-h-11">My outlet</Link>}
             {me.role === "admin" && <Link href="/admin" className="btn btn-dark !min-h-11">Admin</Link>}
             <form action={logOut}><button className="btn btn-ghost !min-h-11">Log out</button></form>
           </div>
