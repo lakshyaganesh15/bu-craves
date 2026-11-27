@@ -2,15 +2,24 @@
 
 ## Fetch photos automatically (recommended)
 
-Pexels has paused new API keys, so `scripts/fetch-photos.mjs` works with other free sources:
+`scripts/fetch-photos.mjs` needs **no photo-site key**. By default it uses Wikimedia Commons (real photos, free licences)
+and then asks Gemini, with the same `GEMINI_API_KEY` the app already uses, to LOOK at the candidates and accept one only if it
+clearly shows that exact dish (a blackcurrant drink must not be a lemon mojito). If nothing good is found the dish keeps its
+illustration, so a wrong photo never appears.
 
-1. **Best:** get a free Pixabay key (instant) at https://pixabay.com/api/docs/ and add `PIXABAY_API_KEY=your_key` to `.env.local`.
-   **No key:** it falls back to Openverse (CC0 / public domain / CC-BY photos). The anonymous quota is small; just run the command again later and it continues where it stopped.
-2. Run `npm run photos`. It searches every slot listed in `scripts/photo-queries.json` that has no photo yet, downloads the best result, compresses it and records the photographer and licence.
-3. Open `photos-review.jpg` (a contact sheet). Replace a wrong one with `npm run photos -- --slot 52 --pick 3` (the 3rd search result). Change what a slot searches for by editing its `query` in `scripts/photo-queries.json`.
-4. Commit `public/photos`, `src/lib/photo-manifest.json` and `src/lib/photo-credits.json`. Credits are shown at `/credits`.
+1. Make sure `GEMINI_API_KEY` is in `.env.local`.
+2. Run `npm run photos`. It fetches every slot in `src/lib/photo-slots.json` that has a `query` and no photo yet. It is
+   resumable: it waits when a server says "slow down", and a re-run only fetches what is still missing.
+3. Open `photos-review.jpg` (a contact sheet) and check the new photos. Replace a wrong one:
+   - `npm run photos -- --slot 88 --candidates` saves a numbered sheet of candidates in `photos-candidates/`;
+   - `npm run photos -- --slot 88 --pick 3 --force` uses the 3rd candidate.
+4. Commit `public/photos`, `src/lib/photo-manifest.json` and `src/lib/photo-credits.json`. Credits (photographer, licence) are shown at `/credits`.
 
-Which dishes use which slot is decided by `RULES` in `src/lib/photos.ts` (first matching rule wins; veg dishes never get meat photos, non-veg dishes never get veg-only photos). Dishes with no matching photo keep the pixel illustration.
+Other options: `--source pixabay|pexels|openverse` (Pixabay/Pexels need keys), `--no-ai`, `--force`.
+
+`src/lib/photo-slots.json` is the single source of truth: `slots` (name, diet, what it shows, search query) and `rules`
+(first matching regex on the dish name decides the slots; veg dishes never get meat photos, non-veg dishes never get veg-only photos).
+`npm test` checks every one of the 770 menu dishes against it.
 
 ## Adding a photo by hand
 
@@ -20,7 +29,7 @@ Slot numbers come from the photo list shared with the team (01 pizza … 40 pav 
 2. Run `node scripts/optimize-photos.mjs` — it writes `public/photos/NN-name-p.webp` (portrait) and `-l.webp` (landscape) and updates `src/lib/photo-manifest.json`.
 3. Commit `public/photos` and `src/lib/photo-manifest.json`.
 
-`src/lib/photos.ts` decides where each slot is used (`SLOT_FOR_ART`); slots without a photo fall back to the pixel illustration automatically.
+Which dish uses which slot is decided by the rules in `src/lib/photo-slots.json`; slots without a photo fall back to the pixel illustration automatically.
 
 ## Attribution
 

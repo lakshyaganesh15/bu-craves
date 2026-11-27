@@ -11,7 +11,7 @@ export default function CreditsPage() {
       <div>
         <p className="kicker">Credits</p>
         <h1 className="h-section mt-2">Food photos</h1>
-        <p className="mt-2 max-w-xl text-ink/65">Food photography on BU Craves comes from free stock libraries and is shown as illustrative imagery, not as food served at Bennett. Thank you to the photographers.</p>
+        <p className="mt-2 max-w-xl text-ink/65">Food photography on BU Craves comes from free libraries such as Wikimedia Commons and is shown as illustrative imagery, not as food served at Bennett. Thank you to the photographers. Photos marked CC BY-SA are licensed under Creative Commons Attribution-ShareAlike (creativecommons.org/licenses/by-sa/4.0): they are resized and cropped for display.</p>
       </div>
       {rows.length === 0 ? (
         <p className="card p-5 text-ink/65">Credits appear here once photos are fetched with <code>npm run photos</code>.</p>

@@ -1,18 +1,19 @@
 #!/usr/bin/env node
-// Downloads a food photo for every slot in scripts/photo-queries.json that has no photo yet, then optimises and credits it.
+// Downloads a real food photo for every slot in src/lib/photo-slots.json that has a search query and no photo yet,
+// has Gemini LOOK at the candidates and keep only one that clearly shows that dish, then optimises and credits it.
 //
-//   npm run photos                    uses the first source it has a key for, otherwise Openverse (no key needed)
+//   npm run photos                       Wikimedia Commons (no key) + Gemini check (uses GEMINI_API_KEY from .env.local)
 //   npm run photos -- --source commons|pixabay|pexels|openverse
-//   npm run photos -- --candidates            only download 10 candidates per missing slot into photos-candidates/ (numbered sheets)
-//   npm run photos -- --slot 52 --pick 3      replace one photo with the 3rd search result
-//   npm run photos -- --force                 refetch everything
+//   npm run photos -- --no-ai            skip the Gemini check and just take the first candidate
+//   npm run photos -- --slot 88          only this slot (add --force to replace an existing photo)
+//   npm run photos -- --slot 88 --pick 3 use the 3rd candidate yourself (no AI)
+//   npm run photos -- --candidates       only save numbered candidate sheets into photos-candidates/ to look at
+//   npm run photos -- --force            refetch everything
 //
-// Sources (put keys in .env.local, never in git):
-//   commons           Wikimedia Commons: NO KEY NEEDED, real photos (CC0 / public domain / CC BY / CC BY-SA, credited on /credits)
-//   PIXABAY_API_KEY   free and instant: https://pixabay.com/api/docs/  (best results; licence: free, no attribution needed)
-//   PEXELS_API_KEY    https://www.pexels.com/api/  (new keys are currently paused)
-//   (none)            Openverse: no key; CC0 / public-domain / CC-BY photos only; anonymous quota is small, the script is resumable,
-//                     just run it again later and it only fetches what is still missing.
+// Sources: commons = Wikimedia Commons, NO KEY (real photos; CC0 / public domain / CC BY / CC BY-SA, credited on /credits).
+//          pixabay / pexels need free keys in .env.local (PIXABAY_API_KEY / PEXELS_API_KEY); openverse needs none.
+// The script is resumable: if a server says "slow down" it waits, and a re-run only fetches what is still missing.
+// Slots the AI rejects (no clear photo found) are left alone: that dish keeps its illustration instead of a wrong photo.
 // Output: photos-source/NN-name.jpg, src/lib/photo-credits.json, docs/PHOTO_CREDITS.md, photos-review.jpg (contact sheet).
 import sharp from "sharp";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,10 +21,11 @@ import { spawnSync } from "node:child_process";
 
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const onlySlot = flag("--slot"), pick = Number(flag("--pick") ?? 1), force = args.includes("--force");
+const onlySlot = flag("--slot"), pickArg = flag("--pick"), pick = Number(pickArg ?? 1), force = args.includes("--force");
 
 for (const f of [".env.local", ".env"]) if (existsSync(f)) for (const l of readFileSync(f, "utf8").split("\n")) { const m = /^\s*([A-Z_]+)\s*=\s*(.*)\s*$/.exec(l); if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ""); }
 const candidatesOnly = args.includes("--candidates");
+const useAi = !args.includes("--no-ai") && !pickArg && !candidatesOnly;
 const source = flag("--source") ?? (process.env.PIXABAY_API_KEY ? "pixabay" : process.env.PEXELS_API_KEY ? "pexels" : "commons");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Polite fetch: when a server says "slow down" (429/503) wait for Retry-After and try again.
@@ -101,7 +103,30 @@ async function download(urls) {
   return null;
 }
 
-const queries = JSON.parse(readFileSync("scripts/photo-queries.json", "utf8"));
+// ---- Gemini looks at the candidate photos and says which one (if any) clearly shows the dish.
+const GEMINI_BASE = process.env.GEMINI_BASE || "https://generativelanguage.googleapis.com/v1beta";
+const MODELS = [process.env.AI_MODEL || "gemini-flash-lite-latest", "gemini-flash-latest"];
+if (useAi && !process.env.GEMINI_API_KEY) { console.error("The AI photo check needs GEMINI_API_KEY in .env.local (the same key the app uses). Or run with --no-ai and check photos-review.jpg yourself."); process.exit(1); }
+async function geminiPick(q, tiles) {
+  const diet = q.diet === "veg" ? "The photo must be vegetarian: no meat, fish or egg visible." : q.diet === "meat" ? "The dish contains meat, so meat in the photo is fine." : "No special diet rule.";
+  const parts = [{ text: `I need ONE photo for a campus food app. It must show: ${q.desc || q.name}.\n${diet}\nThe candidate photos are numbered 1..${tiles.length}. Choose the best one ONLY if it clearly and mainly shows that exact dish (right food, right colour and type), is a real appetising photograph (not an illustration, logo, menu, map, collage or screenshot), has no watermark or large text, and is not dominated by people. Do NOT accept a similar but different dish (for example a lemon mojito when a blackcurrant drink is wanted, or a pizza when a pizza box is wanted). If none is good enough answer pick 0.` }];
+  for (let i = 0; i < tiles.length; i++) {
+    const jpg = await sharp(tiles[i].buf).rotate().resize(512, 512, { fit: "inside" }).jpeg({ quality: 72 }).toBuffer();
+    parts.push({ text: `Photo ${i + 1}:` }, { inlineData: { mimeType: "image/jpeg", data: jpg.toString("base64") } });
+  }
+  const body = JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { pick: { type: "INTEGER" }, reason: { type: "STRING" } }, required: ["pick", "reason"] } } });
+  for (const model of MODELS) {
+    const r = await pfetch(`${GEMINI_BASE}/models/${model}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body }, 3);
+    if (r.status === 400 || r.status === 401 || r.status === 403) throw Object.assign(new Error(`Gemini ${r.status}: check GEMINI_API_KEY`), { fatal: true });
+    if (!r.ok) continue; // overloaded: try the other model
+    const text = (await r.json()).candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+    try { const v = JSON.parse(text); return { pick: Number(v.pick) || 0, reason: String(v.reason ?? "").slice(0, 120) }; } catch { /* try next model */ }
+  }
+  throw new Error("Gemini did not answer");
+}
+
+const slotData = JSON.parse(readFileSync("src/lib/photo-slots.json", "utf8"));
+const queries = Object.fromEntries(Object.entries(slotData.slots).filter(([, v]) => v.query).map(([k, v]) => [k, v]));
 const manifest = existsSync("src/lib/photo-manifest.json") ? JSON.parse(readFileSync("src/lib/photo-manifest.json", "utf8")) : {};
 const credits = existsSync("src/lib/photo-credits.json") ? JSON.parse(readFileSync("src/lib/photo-credits.json", "utf8")) : {};
 mkdirSync("photos-source", { recursive: true });
@@ -138,18 +163,30 @@ for (const [slot, q] of todo) {
     console.log(`  ${slot} ${q.name}: ${tiles.length} candidates (of ${results.length} results)`);
     continue;
   }
-  const order = [...results.slice(Math.max(0, pick - 1)), ...results.slice(0, Math.max(0, pick - 1))];
-  let done = false;
-  for (const c of order.slice(0, 6)) {
-    const buf = await download(c.imageUrls);
-    if (!buf) continue;
-    await sharp(buf).rotate().jpeg({ quality: 90 }).toFile(`photos-source/${slot}-${q.name}.jpg`);
-    credits[slot] = { name: q.name, query: q.query, ...c.credit };
-    console.log(`  ${slot} ${q.name}  ← "${q.query}"  (${c.credit.source}, ${c.credit.photographer})`);
-    done = true; break;
+  // Download candidates (best first). With the AI check on, Gemini looks at them 8 at a time and must accept one.
+  let chosen = null;
+  if (useAi) {
+    for (let start = 0; start < Math.min(results.length, 16) && !chosen; start += 8) {
+      const tiles = [];
+      for (const c of results.slice(start, start + 8)) { const buf = await download(c.imageUrls); if (buf) tiles.push({ buf, c }); }
+      if (!tiles.length) continue;
+      let verdict;
+      try { verdict = await geminiPick(q, tiles); }
+      catch (e) { console.error(`  ${slot} ${q.name}: AI check failed (${e.message})`); if (e.fatal) { stopped = true; } break; }
+      if (verdict.pick >= 1 && verdict.pick <= tiles.length) { chosen = tiles[verdict.pick - 1]; console.log(`  ${slot} ${q.name}: AI chose #${start + verdict.pick} (${verdict.reason})`); }
+      else console.log(`  ${slot} ${q.name}: AI rejected ${tiles.length} candidates (${verdict.reason})`);
+    }
+    if (stopped) break;
+  } else {
+    const order = [...results.slice(Math.max(0, pick - 1)), ...results.slice(0, Math.max(0, pick - 1))];
+    for (const c of order.slice(0, 6)) { const buf = await download(c.imageUrls); if (buf) { chosen = { buf, c }; break; } }
   }
-  if (!done) console.error(`  ${slot} ${q.name}: no usable result for "${q.query}"`);
-  await sleep(source === "openverse" ? 1500 : 300);
+  if (chosen) {
+    await sharp(chosen.buf).rotate().jpeg({ quality: 90 }).toFile(`photos-source/${slot}-${q.name}.jpg`);
+    credits[slot] = { name: q.name, query: q.query, ...chosen.c.credit };
+    console.log(`  ${slot} ${q.name}  ← "${q.query}"  (${chosen.c.credit.source}, ${chosen.c.credit.photographer})`);
+  } else console.error(`  ${slot} ${q.name}: no suitable photo found, the dish keeps its illustration`);
+  await sleep(source === "openverse" ? 1500 : useAi ? 3500 : 300);
 }
 
 if (candidatesOnly) { console.log("\nCandidate sheets are in photos-candidates/. Pick with: npm run photos -- --source commons --slot NN --pick K"); process.exit(0); }

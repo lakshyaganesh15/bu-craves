@@ -1,0 +1,1391 @@
+{
+ "slots": {
+  "01": {
+   "name": "pizza",
+   "diet": "any"
+  },
+  "02": {
+   "name": "burger",
+   "diet": "meat"
+  },
+  "03": {
+   "name": "momos",
+   "diet": "any"
+  },
+  "04": {
+   "name": "biryani",
+   "diet": "any"
+  },
+  "05": {
+   "name": "coffee",
+   "diet": "any"
+  },
+  "06": {
+   "name": "thali",
+   "diet": "any"
+  },
+  "07": {
+   "name": "masala-dosa",
+   "diet": "veg"
+  },
+  "08": {
+   "name": "paneer-roll",
+   "diet": "veg"
+  },
+  "09": {
+   "name": "hakka-noodles",
+   "diet": "veg"
+  },
+  "10": {
+   "name": "chai",
+   "diet": "any"
+  },
+  "11": {
+   "name": "samosa",
+   "diet": "veg"
+  },
+  "12": {
+   "name": "veg-sandwich",
+   "diet": "veg"
+  },
+  "13": {
+   "name": "milkshake",
+   "diet": "any"
+  },
+  "14": {
+   "name": "pasta",
+   "diet": "meat"
+  },
+  "15": {
+   "name": "paratha",
+   "diet": "any"
+  },
+  "16": {
+   "name": "fries",
+   "diet": "any"
+  },
+  "17": {
+   "name": "dal-rice",
+   "diet": "any"
+  },
+  "19": {
+   "name": "mess-thali",
+   "diet": "any"
+  },
+  "21": {
+   "name": "paneer-wrap",
+   "diet": "veg"
+  },
+  "22": {
+   "name": "idli-sambar",
+   "diet": "veg"
+  },
+  "23": {
+   "name": "biryani-pan",
+   "diet": "meat"
+  },
+  "25": {
+   "name": "bento-box",
+   "diet": "meat"
+  },
+  "26": {
+   "name": "paneer-curry",
+   "diet": "veg"
+  },
+  "27": {
+   "name": "dal",
+   "diet": "veg"
+  },
+  "29": {
+   "name": "garlic-naan",
+   "diet": "any"
+  },
+  "30": {
+   "name": "soup",
+   "diet": "any"
+  },
+  "31": {
+   "name": "kebab",
+   "diet": "meat"
+  },
+  "32": {
+   "name": "gulab-jamun",
+   "diet": "any"
+  },
+  "33": {
+   "name": "waffle",
+   "diet": "any"
+  },
+  "34": {
+   "name": "iced-mocha",
+   "diet": "any"
+  },
+  "35": {
+   "name": "cold-coffee",
+   "diet": "any"
+  },
+  "36": {
+   "name": "juice",
+   "diet": "any"
+  },
+  "37": {
+   "name": "fried-egg",
+   "diet": "any"
+  },
+  "38": {
+   "name": "nachos",
+   "diet": "meat"
+  },
+  "39": {
+   "name": "chole-bhature",
+   "diet": "any"
+  },
+  "40": {
+   "name": "pav-bhaji",
+   "diet": "any"
+  },
+  "41": {
+   "name": "spring-roll",
+   "diet": "any"
+  },
+  "42": {
+   "name": "mojito",
+   "diet": "any"
+  },
+  "43": {
+   "name": "paneer-tikka",
+   "diet": "veg"
+  },
+  "44": {
+   "name": "deli-sandwich-ham",
+   "diet": "meat"
+  },
+  "45": {
+   "name": "burger-fries",
+   "diet": "any"
+  },
+  "46": {
+   "name": "chicken-roll",
+   "diet": "meat",
+   "desc": "a chicken kathi roll / wrap: grilled chicken rolled in a flatbread",
+   "query": "chicken kathi roll|kathi roll|chicken frankie roll"
+  },
+  "47": {
+   "name": "chocolate-cake",
+   "diet": "veg",
+   "desc": "a slice of chocolate cake",
+   "query": "chocolate cake slice|slice of chocolate cake"
+  },
+  "48": {
+   "name": "brownie-sundae",
+   "diet": "veg",
+   "desc": "a chocolate brownie with ice cream, or a chocolate sundae",
+   "query": "brownie ice cream|brownie sundae|chocolate sundae"
+  },
+  "49": {
+   "name": "veg-fried-rice",
+   "diet": "veg",
+   "desc": "vegetable fried rice (Indo-Chinese), no meat or egg visible",
+   "query": "vegetable fried rice|veg fried rice"
+  },
+  "50": {
+   "name": "veg-manchurian",
+   "diet": "veg",
+   "desc": "vegetable manchurian balls in dark gravy, or a veg Indo-Chinese gravy dish (no meat)",
+   "query": "gobi manchurian|vegetable manchurian"
+  },
+  "51": {
+   "name": "white-sauce-pasta",
+   "diet": "veg",
+   "desc": "penne or pasta in creamy white sauce (alfredo) with vegetables, no meat",
+   "query": "penne white sauce pasta|penne alfredo|creamy pasta"
+  },
+  "52": {
+   "name": "butter-chicken",
+   "diet": "meat",
+   "desc": "butter chicken curry (orange-red creamy gravy with chicken)",
+   "query": "butter chicken|murgh makhani"
+  },
+  "53": {
+   "name": "blueberry-mojito",
+   "diet": "any",
+   "desc": "a purple/blue blueberry mojito or blueberry mocktail in a glass",
+   "query": "blueberry mojito|blueberry mocktail|blueberry lemonade"
+  },
+  "54": {
+   "name": "iced-tea",
+   "diet": "any",
+   "desc": "a glass of iced tea with lemon",
+   "query": "iced tea glass|iced tea lemon"
+  },
+  "55": {
+   "name": "hot-chocolate",
+   "diet": "any",
+   "desc": "a mug or cup of hot chocolate",
+   "query": "hot chocolate cup|hot chocolate mug"
+  },
+  "56": {
+   "name": "chilli-potato",
+   "diet": "veg",
+   "desc": "honey chilli potato / crispy fried potato fingers in sauce (veg snack)",
+   "query": "chilli potato|honey chilli potato|potato fingers"
+  },
+  "57": {
+   "name": "veg-nachos",
+   "diet": "veg",
+   "desc": "nachos with cheese and salsa, no meat",
+   "query": "nachos cheese|nachos salsa"
+  },
+  "58": {
+   "name": "chilli-chicken",
+   "diet": "meat",
+   "desc": "chilli chicken: fried chicken pieces in an Indo-Chinese sauce with peppers",
+   "query": "chilli chicken|dry chilli chicken"
+  },
+  "59": {
+   "name": "bhel-puri",
+   "diet": "veg",
+   "desc": "bhel puri chaat (puffed rice snack)",
+   "query": "bhel puri|bhelpuri"
+  },
+  "60": {
+   "name": "lassi",
+   "diet": "any",
+   "desc": "a glass of lassi (yogurt drink)",
+   "query": "lassi glass|mango lassi|sweet lassi"
+  },
+  "61": {
+   "name": "pizza-box",
+   "diet": "any",
+   "desc": "a pizza in a cardboard delivery box",
+   "query": "pizza box|pizza in box"
+  },
+  "62": {
+   "name": "poori-sabji",
+   "diet": "veg",
+   "desc": "poori (puffed fried bread) with aloo sabzi",
+   "query": "poori bhaji|puri sabzi|poori aloo"
+  },
+  "63": {
+   "name": "veg-bowl",
+   "diet": "veg",
+   "desc": "a rice bowl with vegetables and/or paneer, no meat",
+   "query": "paneer rice bowl|vegetable rice bowl"
+  },
+  "64": {
+   "name": "garlic-bread",
+   "diet": "veg",
+   "desc": "garlic bread or cheesy garlic toast",
+   "query": "garlic bread|cheese garlic bread"
+  },
+  "67": {
+   "name": "cold-drink",
+   "diet": "any",
+   "desc": "a glass of cola / soft drink with ice, or a soft drink can",
+   "query": "cola glass ice|cola drink glass|soft drink can"
+  },
+  "68": {
+   "name": "fruit-soda",
+   "diet": "any",
+   "desc": "a colourful fruit soda or fruit drink in a tall glass",
+   "query": "fruit soda drink|soda drink glass"
+  },
+  "69": {
+   "name": "chicken-salad",
+   "diet": "meat",
+   "desc": "a grilled chicken salad",
+   "query": "grilled chicken salad|chicken salad"
+  },
+  "70": {
+   "name": "egg-roll",
+   "diet": "any",
+   "desc": "an egg roll (Kolkata-style egg wrapped in a paratha/flatbread)",
+   "query": "egg roll kolkata|kathi roll egg|egg roll india"
+  },
+  "71": {
+   "name": "shawarma",
+   "diet": "meat",
+   "desc": "a chicken shawarma wrap or plate",
+   "query": "chicken shawarma|shawarma wrap"
+  },
+  "72": {
+   "name": "kebab-roll",
+   "diet": "meat",
+   "desc": "a seekh kebab / tikka roll: kebab meat rolled in flatbread",
+   "query": "seekh kebab roll|chicken tikka roll|kebab roll"
+  },
+  "73": {
+   "name": "black-forest-cake",
+   "diet": "veg",
+   "desc": "a black forest cake (chocolate, cream, cherries)",
+   "query": "black forest cake|black forest gateau"
+  },
+  "74": {
+   "name": "red-velvet-cake",
+   "diet": "veg",
+   "desc": "a red velvet cake slice with white cream frosting",
+   "query": "red velvet cake"
+  },
+  "75": {
+   "name": "pineapple-cake",
+   "diet": "veg",
+   "desc": "a pineapple cake / pineapple pastry with cream and pineapple pieces",
+   "query": "pineapple cake|pineapple pastry"
+  },
+  "76": {
+   "name": "blueberry-cake",
+   "diet": "veg",
+   "desc": "a blueberry cake or blueberry cheesecake slice",
+   "query": "blueberry cheesecake|blueberry cake"
+  },
+  "77": {
+   "name": "butterscotch-cake",
+   "diet": "veg",
+   "desc": "a butterscotch cake with caramel/butterscotch topping",
+   "query": "butterscotch cake|caramel cake slice"
+  },
+  "78": {
+   "name": "pastry",
+   "diet": "veg",
+   "desc": "a single pastry slice / cream pastry",
+   "query": "pastry cake slice|cream pastry"
+  },
+  "79": {
+   "name": "muffin-cupcake",
+   "diet": "veg",
+   "desc": "a chocolate muffin or cupcake",
+   "query": "chocolate muffin|cupcake"
+  },
+  "80": {
+   "name": "donut",
+   "diet": "veg",
+   "desc": "a chocolate donut",
+   "query": "chocolate donut|doughnut"
+  },
+  "81": {
+   "name": "chocolate-pudding",
+   "diet": "veg",
+   "desc": "chocolate pudding or chocolate mousse in a glass or cup",
+   "query": "chocolate pudding|chocolate mousse"
+  },
+  "82": {
+   "name": "brownie",
+   "diet": "veg",
+   "desc": "a plain chocolate brownie square / hot brownie with sauce",
+   "query": "chocolate brownie|fudge brownie"
+  },
+  "83": {
+   "name": "ice-cream-scoops",
+   "diet": "veg",
+   "desc": "scoops of ice cream (vanilla / chocolate / butterscotch) in a cup or cone",
+   "query": "ice cream scoops|vanilla ice cream cup|chocolate ice cream"
+  },
+  "84": {
+   "name": "kulfi",
+   "diet": "veg",
+   "desc": "kulfi, the Indian frozen dessert on a stick or plate",
+   "query": "kulfi|pista kulfi"
+  },
+  "85": {
+   "name": "falooda",
+   "diet": "veg",
+   "desc": "falooda: a layered dessert drink with vermicelli, rose syrup and ice cream",
+   "query": "falooda|kulfi falooda"
+  },
+  "86": {
+   "name": "softy-cone",
+   "diet": "veg",
+   "desc": "a soft-serve ice cream cone",
+   "query": "soft serve ice cream cone|ice cream cone"
+  },
+  "88": {
+   "name": "blackcurrant-mojito",
+   "diet": "any",
+   "desc": "a dark purple blackcurrant drink / mocktail in a glass",
+   "query": "blackcurrant drink|blackcurrant mojito|blackcurrant juice glass"
+  },
+  "89": {
+   "name": "strawberry-drink",
+   "diet": "any",
+   "desc": "a red/pink strawberry mojito, strawberry lemonade or strawberry drink in a glass",
+   "query": "strawberry mojito|strawberry lemonade|strawberry drink glass"
+  },
+  "90": {
+   "name": "watermelon-drink",
+   "diet": "any",
+   "desc": "a pink-red watermelon juice or watermelon mojito in a glass",
+   "query": "watermelon juice glass|watermelon mojito|watermelon drink"
+  },
+  "91": {
+   "name": "kiwi-drink",
+   "diet": "any",
+   "desc": "a green kiwi drink or kiwi mojito with kiwi slices",
+   "query": "kiwi mojito|kiwi drink|kiwi juice glass"
+  },
+  "92": {
+   "name": "peach-drink",
+   "diet": "any",
+   "desc": "an orange/peach coloured peach iced tea or peach drink in a glass",
+   "query": "peach iced tea|peach drink|peach mojito"
+  },
+  "93": {
+   "name": "passion-fruit-drink",
+   "diet": "any",
+   "desc": "a passion fruit drink or passion fruit mojito in a glass",
+   "query": "passion fruit drink|passion fruit juice glass|passion fruit mojito"
+  },
+  "94": {
+   "name": "blue-lagoon",
+   "diet": "any",
+   "desc": "a bright blue 'blue lagoon' / blue curacao mocktail in a glass",
+   "query": "blue lagoon cocktail|blue curacao drink|blue lagoon mocktail"
+  },
+  "95": {
+   "name": "mango-drink",
+   "diet": "any",
+   "desc": "a yellow-orange mango drink / spicy mango cooler in a glass",
+   "query": "mango juice glass|mango drink|mango mojito"
+  },
+  "96": {
+   "name": "kala-khatta",
+   "diet": "veg",
+   "desc": "kala khatta gola: dark purple-black shaved ice (ice gola) or kala khatta drink",
+   "query": "kala khatta gola|ice gola|kala khatta"
+  },
+  "97": {
+   "name": "rose-sharbat",
+   "diet": "veg",
+   "desc": "rose syrup sharbat / Rooh Afza drink: pink drink in a glass",
+   "query": "rooh afza|rose sharbat|rose milk drink"
+  },
+  "98": {
+   "name": "bottled-water",
+   "diet": "any",
+   "desc": "a bottle of drinking water",
+   "query": "bottled water|drinking water bottle"
+  },
+  "99": {
+   "name": "orange-drink",
+   "diet": "any",
+   "desc": "orange juice or an orange drink in a glass",
+   "query": "orange juice glass|orange drink"
+  },
+  "100": {
+   "name": "guava-drink",
+   "diet": "any",
+   "desc": "pink guava juice or guava drink in a glass",
+   "query": "guava juice|guava drink"
+  },
+  "101": {
+   "name": "lychee-drink",
+   "diet": "any",
+   "desc": "a lychee drink in a glass",
+   "query": "lychee juice|lychee drink"
+  },
+  "102": {
+   "name": "mocktail",
+   "diet": "any",
+   "desc": "a colourful virgin cocktail / mocktail in a glass",
+   "query": "mocktail|virgin cocktail|colourful mocktails"
+  },
+  "103": {
+   "name": "chaas",
+   "diet": "veg",
+   "desc": "chaas / spiced buttermilk in a glass",
+   "query": "chaas buttermilk|masala chaas|buttermilk glass"
+  },
+  "104": {
+   "name": "lemonade",
+   "diet": "any",
+   "desc": "a glass of fresh lime soda / lemonade with lemon slices",
+   "query": "lemonade glass|fresh lime soda|nimbu pani"
+  },
+  "105": {
+   "name": "fruit-iced-tea",
+   "diet": "any",
+   "desc": "a pink-red fruit iced tea (strawberry / watermelon) in a glass",
+   "query": "strawberry iced tea|fruit iced tea"
+  },
+  "106": {
+   "name": "vada-pav",
+   "diet": "veg",
+   "desc": "vada pav: potato fritter in a bun (Mumbai street food)",
+   "query": "vada pav|vada pao"
+  },
+  "107": {
+   "name": "chicken-manchurian",
+   "diet": "meat",
+   "desc": "chicken manchurian in dark gravy",
+   "query": "chicken manchurian"
+  },
+  "108": {
+   "name": "veg-thai-green-curry",
+   "diet": "veg",
+   "desc": "thai green curry with vegetables / tofu, no meat",
+   "query": "vegetable thai green curry|thai green curry tofu"
+  },
+  "109": {
+   "name": "veg-thai-red-curry",
+   "diet": "veg",
+   "desc": "thai red curry with vegetables / tofu, no meat",
+   "query": "vegetable thai red curry|thai red curry tofu"
+  },
+  "110": {
+   "name": "chicken-thai-green-curry",
+   "diet": "meat",
+   "desc": "thai green curry with chicken",
+   "query": "thai green curry chicken|thai green curry"
+  },
+  "111": {
+   "name": "chicken-thai-red-curry",
+   "diet": "meat",
+   "desc": "thai red curry with chicken",
+   "query": "thai red curry chicken|thai red curry"
+  },
+  "112": {
+   "name": "chicken-tikka-masala",
+   "diet": "meat",
+   "desc": "chicken tikka masala curry",
+   "query": "chicken tikka masala"
+  },
+  "113": {
+   "name": "chicken-korma",
+   "diet": "meat",
+   "desc": "chicken korma: creamy pale-orange curry with chicken",
+   "query": "chicken korma|korma curry"
+  },
+  "114": {
+   "name": "kadai-chicken",
+   "diet": "meat",
+   "desc": "kadhai chicken: chicken curry with capsicum in a kadai/wok",
+   "query": "kadai chicken|kadhai chicken"
+  },
+  "115": {
+   "name": "chicken-curry",
+   "diet": "meat",
+   "desc": "an Indian chicken curry in a bowl",
+   "query": "chicken curry indian|home style chicken curry|chicken curry bowl"
+  },
+  "116": {
+   "name": "chicken-65",
+   "diet": "meat",
+   "desc": "chicken 65: red-orange spicy fried chicken bites",
+   "query": "chicken 65"
+  },
+  "117": {
+   "name": "fried-chicken",
+   "diet": "meat",
+   "desc": "crispy fried chicken pieces / drumsticks",
+   "query": "fried chicken|crispy fried chicken|chicken drumsticks"
+  },
+  "118": {
+   "name": "tandoori-chicken",
+   "diet": "meat",
+   "desc": "tandoori chicken: red-orange grilled chicken legs",
+   "query": "tandoori chicken|tangdi kebab"
+  },
+  "119": {
+   "name": "chicken-tikka",
+   "diet": "meat",
+   "desc": "chicken tikka / malai tikka pieces on skewers or a plate",
+   "query": "chicken tikka|chicken malai tikka"
+  },
+  "120": {
+   "name": "chicken-lollipop",
+   "diet": "meat",
+   "desc": "chicken lollipop (frenched chicken wings) or chicken wings",
+   "query": "chicken lollipop|chicken wings"
+  },
+  "121": {
+   "name": "veg-seekh-kebab",
+   "diet": "veg",
+   "desc": "a vegetarian seekh kebab / hara bhara kebab / soya kebab, no meat",
+   "query": "veg seekh kebab|hara bhara kebab|soya kebab"
+  },
+  "122": {
+   "name": "chilli-paneer",
+   "diet": "veg",
+   "desc": "chilli paneer: paneer cubes with peppers in Indo-Chinese sauce",
+   "query": "chilli paneer|paneer chilli"
+  },
+  "123": {
+   "name": "veg-patty",
+   "diet": "veg",
+   "desc": "aloo tikki / veg patty / potato cutlet",
+   "query": "aloo tikki|veg patty|potato cutlet"
+  },
+  "124": {
+   "name": "bread-pakora",
+   "diet": "veg",
+   "desc": "bread pakora (fried bread fritter)",
+   "query": "bread pakora|paneer bread pakora"
+  },
+  "125": {
+   "name": "egg-fried-rice",
+   "diet": "any",
+   "desc": "egg fried rice",
+   "query": "egg fried rice"
+  },
+  "126": {
+   "name": "pink-sauce-pasta",
+   "diet": "veg",
+   "desc": "pasta in pink / rosé sauce, no meat",
+   "query": "pink sauce pasta|rose sauce pasta|penne rosa"
+  },
+  "127": {
+   "name": "red-sauce-pasta",
+   "diet": "veg",
+   "desc": "pasta in red tomato (arrabbiata) sauce, no meat",
+   "query": "penne arrabbiata|spaghetti tomato sauce|red sauce pasta"
+  },
+  "128": {
+   "name": "raita",
+   "diet": "veg",
+   "desc": "raita: yogurt with vegetables or boondi in a bowl",
+   "query": "raita|boondi raita|vegetable raita"
+  },
+  "129": {
+   "name": "veg-salad",
+   "diet": "veg",
+   "desc": "a fresh vegetable salad (cucumber, tomato, onion), no meat",
+   "query": "vegetable salad|cucumber tomato salad|indian salad"
+  },
+  "130": {
+   "name": "sweet-corn",
+   "diet": "veg",
+   "desc": "a cup of sweet corn / masala corn",
+   "query": "sweet corn cup|masala corn|corn chaat"
+  },
+  "131": {
+   "name": "crispy-corn",
+   "diet": "veg",
+   "desc": "crispy corn: fried corn kernels snack",
+   "query": "crispy corn|corn fritters snack"
+  },
+  "132": {
+   "name": "cream-roll",
+   "diet": "veg",
+   "desc": "a cream roll / cream horn pastry dessert",
+   "query": "cream roll pastry|cream horn"
+  }
+ },
+ "rules": [
+  [
+   "pa+[ov]\\s*bh?aa?ji",
+   [
+    "40"
+   ]
+  ],
+  [
+   "chol[ey]y?\\s*(bhature|kulche|kulcha)|kulcha|bhature|channa kulcha",
+   [
+    "39"
+   ]
+  ],
+  [
+   "spring\\s*roll|cigar",
+   [
+    "41"
+   ]
+  ],
+  [
+   "momo",
+   [
+    "03"
+   ]
+  ],
+  [
+   "vada\\s*pa[ov]",
+   [
+    "106"
+   ]
+  ],
+  [
+   "raita",
+   [
+    "128"
+   ]
+  ],
+  [
+   "nachos",
+   [
+    "57",
+    "38"
+   ]
+  ],
+  [
+   "fries|wedges",
+   [
+    "16"
+   ]
+  ],
+  [
+   "samosa|kachori",
+   [
+    "11"
+   ]
+  ],
+  [
+   "sandwich|\\bsub\\b",
+   [
+    "12",
+    "44"
+   ]
+  ],
+  [
+   "burger",
+   [
+    "45",
+    "02"
+   ]
+  ],
+  [
+   "pizza box",
+   [
+    "61"
+   ]
+  ],
+  [
+   "pizza",
+   [
+    "01"
+   ]
+  ],
+  [
+   "shawarma|shwarma",
+   [
+    "71",
+    "21",
+    "08"
+   ]
+  ],
+  [
+   "egg.*(roll|wrap)|(roll|wrap).*egg",
+   [
+    "70"
+   ]
+  ],
+  [
+   "(kebab|kabab|seekh|tikka).*(roll|wrap)",
+   [
+    "72",
+    "21",
+    "08"
+   ]
+  ],
+  [
+   "cream roll",
+   [
+    "132"
+   ]
+  ],
+  [
+   "\\bwrap\\b",
+   [
+    "21",
+    "46"
+   ]
+  ],
+  [
+   "\\broll\\b|kathi",
+   [
+    "08",
+    "46"
+   ]
+  ],
+  [
+   "biryani",
+   [
+    "04",
+    "23"
+   ]
+  ],
+  [
+   "idli|vada\\s*sambh?ar|sambh?ar",
+   [
+    "22"
+   ]
+  ],
+  [
+   "dosa|uttapam",
+   [
+    "07"
+   ]
+  ],
+  [
+   "soup",
+   [
+    "30"
+   ]
+  ],
+  [
+   "garlic (toast|bread)",
+   [
+    "64"
+   ]
+  ],
+  [
+   "butter chicken",
+   [
+    "52"
+   ]
+  ],
+  [
+   "tikka masala",
+   [
+    "112"
+   ]
+  ],
+  [
+   "chicken.*korma|korma.*chicken",
+   [
+    "113"
+   ]
+  ],
+  [
+   "kadhai chicken|kadai chicken|chicken kadhai",
+   [
+    "114"
+   ]
+  ],
+  [
+   "(chicken|mutton)[^|]*(curry|lababdar|rara|dhania|masala|makhani)",
+   [
+    "115",
+    "52"
+   ]
+  ],
+  [
+   "naan|roti|chapati|bread(?!.*(omelette|pakora))",
+   [
+    "29"
+   ]
+  ],
+  [
+   "chicken 65",
+   [
+    "116"
+   ]
+  ],
+  [
+   "crispy chicken|chicken drumsticks|k2fc",
+   [
+    "117"
+   ]
+  ],
+  [
+   "chicken manchurian|non veg manchurian",
+   [
+    "107"
+   ]
+  ],
+  [
+   "chil+[iy] chicken|honey chil+[iy] chicken",
+   [
+    "58"
+   ]
+  ],
+  [
+   "thai green",
+   [
+    "108",
+    "110"
+   ]
+  ],
+  [
+   "thai red",
+   [
+    "109",
+    "111"
+   ]
+  ],
+  [
+   "tandoori chicken|tangdi|tangri",
+   [
+    "118"
+   ]
+  ],
+  [
+   "chicken (malai )?tikka|spl chicken|afgh?ani chicken",
+   [
+    "119"
+   ]
+  ],
+  [
+   "lollipop|lollypop|wings",
+   [
+    "120"
+   ]
+  ],
+  [
+   "veg.*(seekh|kebab)|hara bhara|dahi kebab|soya.*(stick|kebab)|veg drum|veg mutton",
+   [
+    "121"
+   ]
+  ],
+  [
+   "paneer.*(tikka|malai|achari)|(tikka|malai).*paneer|chaap|chap\\b|tandoori mushroom",
+   [
+    "43",
+    "31"
+   ]
+  ],
+  [
+   "kebab|kabab|seekh",
+   [
+    "31"
+   ]
+  ],
+  [
+   "chil+[iy] soya|black pepper|hot garlic|kung pao|sz?echuan|schezwan gravy|manchurian|salt (n|and) pepper",
+   [
+    "50",
+    "58"
+   ]
+  ],
+  [
+   "chil+[iy]\\s*paneer|paneer\\s*chil+[iy]",
+   [
+    "122"
+   ]
+  ],
+  [
+   "patt(y|ies)|tikki",
+   [
+    "123"
+   ]
+  ],
+  [
+   "pakora",
+   [
+    "124"
+   ]
+  ],
+  [
+   "\\bdal\\b|daal|rajma|kadhi|chole\\s*masala|choley|chana masala|panchmel",
+   [
+    "27"
+   ]
+  ],
+  [
+   "parantha|paratha",
+   [
+    "15"
+   ]
+  ],
+  [
+   "egg fried rice",
+   [
+    "125"
+   ]
+  ],
+  [
+   "bento|chow box|fried rice|hakka.*gravy|chicken (hakka|chowmein|singapore|chopsuey)",
+   [
+    "49",
+    "25"
+   ]
+  ],
+  [
+   "noodle|chowmein|hakka|singapo+re|chopsuey",
+   [
+    "09",
+    "25"
+   ]
+  ],
+  [
+   "thali|combo|mini meal|\\bmeal\\b",
+   [
+    "06",
+    "19"
+   ]
+  ],
+  [
+   "paneer|korma|lababdar|makhani|kolhapuri|dhania|kadhai|matar|muttar|assorted veg|aalu gobhi|aloo gobhi",
+   [
+    "26"
+   ]
+  ],
+  [
+   "pink sauce|mix sauce|mix pasta",
+   [
+    "126",
+    "14"
+   ]
+  ],
+  [
+   "red (sauce )?pasta|arrabb?iata",
+   [
+    "127",
+    "14"
+   ]
+  ],
+  [
+   "white|alfredo|cheese pasta|pasta|macron?i",
+   [
+    "51",
+    "14"
+   ]
+  ],
+  [
+   "omelette|bhurji|egg curry|boiled egg|^egg\\b",
+   [
+    "37"
+   ]
+  ],
+  [
+   "rice bowl|veg bowl",
+   [
+    "63"
+   ]
+  ],
+  [
+   "\\brice\\b|pulao",
+   [
+    "17"
+   ]
+  ],
+  [
+   "gulab\\s*jamun|gulaab|jamun",
+   [
+    "32"
+   ]
+  ],
+  [
+   "waffle",
+   [
+    "33"
+   ]
+  ],
+  [
+   "cold coffee|\\biced (coffee|americano|cappuccino|latte|mocha)|\\bice (latte|mocha)\\b|americano|coffee with ice|green iced tea",
+   [
+    "35"
+   ]
+  ],
+  [
+   "mocha|frappe",
+   [
+    "34"
+   ]
+  ],
+  [
+   "cappuccino|\\blatte\\b|espresso|hot coffee|filter coffee|black coffee|hot.*coffee|irish hot|tiramisu hot|brewed coffee",
+   [
+    "05"
+   ]
+  ],
+  [
+   "shake|smoothie",
+   [
+    "13"
+   ]
+  ],
+  [
+   "juice",
+   [
+    "36"
+   ]
+  ],
+  [
+   "strawberry.*ice tea|watermelon.*ice tea|ice tea.*(strawberry|watermelon)",
+   [
+    "105"
+   ]
+  ],
+  [
+   "ice(d)?\\s*tea|green iced tea",
+   [
+    "54"
+   ]
+  ],
+  [
+   "^hot chocolate$",
+   [
+    "55"
+   ]
+  ],
+  [
+   "bhel",
+   [
+    "59"
+   ]
+  ],
+  [
+   "butter\\s*milk|\\bchaas\\b",
+   [
+    "103"
+   ]
+  ],
+  [
+   "\\blassi\\b",
+   [
+    "60"
+   ]
+  ],
+  [
+   "chil+[iy]\\s*potato|honey chil+[iy]",
+   [
+    "56"
+   ]
+  ],
+  [
+   "crispy corn",
+   [
+    "131"
+   ]
+  ],
+  [
+   "sweet corn",
+   [
+    "130"
+   ]
+  ],
+  [
+   "black forest",
+   [
+    "73"
+   ]
+  ],
+  [
+   "red velvet",
+   [
+    "74"
+   ]
+  ],
+  [
+   "pineapple (cake|pastry)",
+   [
+    "75"
+   ]
+  ],
+  [
+   "blue ?berry (cake|pastry)",
+   [
+    "76"
+   ]
+  ],
+  [
+   "butter ?scotch (cake|pastry)",
+   [
+    "77"
+   ]
+  ],
+  [
+   "chocolate.*cake|truffles? jar|cake pop|chocolate.*pastry|fudge pastry|truffle pastry",
+   [
+    "47"
+   ]
+  ],
+  [
+   "muffin|cup ?cake",
+   [
+    "79"
+   ]
+  ],
+  [
+   "donut|doughnut",
+   [
+    "80"
+   ]
+  ],
+  [
+   "pudding",
+   [
+    "81"
+   ]
+  ],
+  [
+   "pastr|cake",
+   [
+    "78"
+   ]
+  ],
+  [
+   "(hot )?brownie.*(ice ?cream|sundae)|sundae",
+   [
+    "48"
+   ]
+  ],
+  [
+   "brownie|fudge",
+   [
+    "82"
+   ]
+  ],
+  [
+   "falooda",
+   [
+    "85"
+   ]
+  ],
+  [
+   "kulfi",
+   [
+    "84"
+   ]
+  ],
+  [
+   "softy",
+   [
+    "86"
+   ]
+  ],
+  [
+   "ice\\s*cream|icecream",
+   [
+    "83"
+   ]
+  ],
+  [
+   "poori|puri sabji",
+   [
+    "62"
+   ]
+  ],
+  [
+   "chicken salad",
+   [
+    "69"
+   ]
+  ],
+  [
+   "salad",
+   [
+    "129"
+   ]
+  ],
+  [
+   "bottled water",
+   [
+    "98"
+   ]
+  ],
+  [
+   "canned beverages|aerated|\\bcola\\b|soft drink",
+   [
+    "67"
+   ]
+  ],
+  [
+   "black currant mojito",
+   [
+    "88"
+   ]
+  ],
+  [
+   "blue ?berry mojito|blue ?berry (mocktail|lemonade)",
+   [
+    "53"
+   ]
+  ],
+  [
+   "strawberry mojito|ice strawberry",
+   [
+    "89"
+   ]
+  ],
+  [
+   "watermelon mojito",
+   [
+    "90"
+   ]
+  ],
+  [
+   "kiwi (mojito|chills)",
+   [
+    "91"
+   ]
+  ],
+  [
+   "peach mojito",
+   [
+    "92"
+   ]
+  ],
+  [
+   "passion fruit mojito",
+   [
+    "93"
+   ]
+  ],
+  [
+   "blue lagoon|curacao",
+   [
+    "94"
+   ]
+  ],
+  [
+   "spicy mango",
+   [
+    "95"
+   ]
+  ],
+  [
+   "kala khatta",
+   [
+    "96"
+   ]
+  ],
+  [
+   "roohafza|rooh afza",
+   [
+    "97"
+   ]
+  ],
+  [
+   "orange @|orange @ ease",
+   [
+    "99"
+   ]
+  ],
+  [
+   "bloody orange",
+   [
+    "99"
+   ]
+  ],
+  [
+   "guava",
+   [
+    "100"
+   ]
+  ],
+  [
+   "lychee",
+   [
+    "101"
+   ]
+  ],
+  [
+   "virgin cocktail|fruit beer",
+   [
+    "102"
+   ]
+  ],
+  [
+   "lime (soda|water|twist)|lemon (soda|water)|lemonade|nimbu",
+   [
+    "104"
+   ]
+  ],
+  [
+   "imli|banta",
+   [
+    "68"
+   ]
+  ],
+  [
+   "\\bchai\\b|\\btea\\b",
+   [
+    "10"
+   ]
+  ],
+  [
+   "mint mojito|green apple|mojito|\\bsoda\\b",
+   [
+    "42"
+   ]
+  ]
+ ]
+}
