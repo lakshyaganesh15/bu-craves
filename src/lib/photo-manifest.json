@@ -1,4 +1,19 @@
 {
+ "10": {
+  "name": "chai",
+  "portrait": "/photos/10-chai-p.webp",
+  "landscape": "/photos/10-chai-l.webp"
+ },
+ "11": {
+  "name": "samosa",
+  "portrait": "/photos/11-samosa-p.webp",
+  "landscape": "/photos/11-samosa-l.webp"
+ },
+ "12": {
+  "name": "sandwich",
+  "portrait": "/photos/12-sandwich-p.webp",
+  "landscape": "/photos/12-sandwich-l.webp"
+ },
  "13": {
   "name": "milkshake",
   "portrait": "/photos/13-milkshake-p.webp",
@@ -74,6 +89,11 @@
   "portrait": "/photos/35-cold-coffee-p.webp",
   "landscape": "/photos/35-cold-coffee-l.webp"
  },
+ "38": {
+  "name": "nachos",
+  "portrait": "/photos/38-nachos-p.webp",
+  "landscape": "/photos/38-nachos-l.webp"
+ },
  "39": {
   "name": "chole-bhature",
   "portrait": "/photos/39-chole-bhature-p.webp",
@@ -83,6 +103,11 @@
   "name": "pav-bhaji",
   "portrait": "/photos/40-pav-bhaji-p.webp",
   "landscape": "/photos/40-pav-bhaji-l.webp"
+ },
+ "41": {
+  "name": "spring-roll",
+  "portrait": "/photos/41-spring-roll-p.webp",
+  "landscape": "/photos/41-spring-roll-l.webp"
  },
  "01": {
   "name": "pizza",

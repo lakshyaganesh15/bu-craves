@@ -43,4 +43,10 @@ All photos are labelled "illustrative photo" in the app (alt text) unless marked
 | 31 | 31-kebab | Kebab on flatbread (meat) | _to be filled in_ | no |
 | 03 | 03-momos | Steamed momos | _to be filled in_ | no |
 
+| 41 | 41-spring-roll | Spring rolls (extra slot) | _to be filled in_ | no |
+| 38 | 38-nachos | Loaded nachos (contains meat) | _to be filled in_ | no |
+| 12 | 12-sandwich | Deli sandwich with ham (not suitable for veg items) | _to be filled in_ | no |
+| 11 | 11-samosa | Samosas | _to be filled in_ | no |
+| 10 | 10-chai | Masala chai | _to be filled in_ | no |
+
 Not used: a 220 px burger (too small), a thali with a Vecteezy watermark (not licensed for use).
