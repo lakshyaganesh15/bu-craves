@@ -18,6 +18,7 @@ function friendly(message: string): string {
   if (/belong/i.test(message)) return "That dish does not belong to the selected place.";
   if (/delivery/i.test(message)) return "Please check the delivery rating and tags.";
   if (/meal|tags_valid/i.test(message)) return "Please check the meal and tags.";
+  if (/own outlet/i.test(message)) return "You manage this outlet, so you can't rate it. You can still rate other outlets.";
   if (/no longer open/i.test(message)) return "This item is no longer open for rating.";
   if (/removed/i.test(message)) return "This review was removed and can't be edited.";
   if (/row-level security|permission/i.test(message)) return "You don't have permission to do that.";
