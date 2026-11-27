@@ -1,6 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { FeaturedCard } from "./FeaturedCard";
+import { artKey } from "./art/DishArt";
 import { LovedBadge, FoodPrefMark, NeverAgainBadge } from "./RatingLine";
 import { ScoreRing } from "./ScoreRing";
 import { DishArt } from "./art/DishArt";
@@ -10,6 +13,11 @@ import { filterAndSort, matchesQuery, type ExploreRow } from "@/lib/explore";
 import { FOOD_PREF_LABEL, PLACE_TYPE_LABEL, type FoodPref, type PlaceType } from "@/lib/types";
 export type { ExploreRow };
 
+const FEATURED_TILE: Record<string, string> = {
+  burger: "burger-gold", momos: "momos-olive", noodles: "noodles-cream", drink: "coffee-brand", snack: "samosa-ink", dessert: "egg-gold",
+  sandwich: "burger-ink", roll: "samosa-gold", biryani: "noodles-gold", dosa: "samosa-gold", roti: "chai-sand", thali: "noodles-gold",
+  dal: "noodles-cream", rice: "noodles-gold", sabzi: "noodles-cream", soup: "chai-olive", tandoori: "samosa-ink", pasta: "noodles-gold", plate: "noodles-cream",
+};
 const SORTS: { key: SortKey; label: string; crown: string }[] = [
   { key: "quality", label: "Best quality", crown: "Best food" },
   { key: "delivery", label: "Best delivery", crown: "Fastest rated" },
@@ -18,9 +26,9 @@ const SORTS: { key: SortKey; label: string; crown: string }[] = [
 ];
 const PREFS: { key: "all" | FoodPref; label: string; dot?: string }[] = [
   { key: "all", label: "All" },
-  { key: "veg", label: "Veg", dot: "#228b57" },
+  { key: "veg", label: "Veg", dot: "#52613B" },
   { key: "non_veg", label: "Non-veg", dot: "#b42318" },
-  { key: "egg", label: "Egg", dot: "#f5b942" },
+  { key: "egg", label: "Egg", dot: "#F2BF55" },
 ];
 
 /** Search + filter + sort entirely in the browser: no page reloads. */
@@ -59,7 +67,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
 
   return (
     <div className="space-y-5">
-      <div className="glass flex items-center gap-2 rounded-full p-2 pl-5 shadow-float ring-1 ring-brand/10 focus-within:ring-2 focus-within:ring-brand/40">
+      <div className="flex items-center gap-2 rounded-xl border border-ink/25 bg-paper p-2 pl-5 focus-within:border-brand">
         <label htmlFor="explore-q" className="sr-only">Search a dish or category</label>
         <IconSearch size={22} className="shrink-0 text-brand" strokeWidth={2.6} />
         <input id="explore-q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setCategory("all"); }}
@@ -71,9 +79,14 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
       <div className="space-y-3">
         <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Sort by">
           <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Sort</span>
-          {SORTS.map((s) => (
-            <button key={s.key} className="chip" aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>
-          ))}
+          <LayoutGroup id="sort">
+            {SORTS.map((s) => (
+              <button key={s.key} className="chip" aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>
+                {sort === s.key && <motion.span layoutId="sort-dot" className="h-1.5 w-1.5 rounded-full bg-star" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+                {s.label}
+              </button>
+            ))}
+          </LayoutGroup>
         </div>
         <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filters">
           <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Filter</span>
@@ -112,23 +125,32 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
 
       {shown.length === 0 ? (
         <div className="card p-10 text-center">
-          <DishArt category="plate" className="mx-auto h-20 w-20" rounded="rounded-3xl" />
+          <DishArt category="plate" className="mx-auto h-20 w-20" rounded="rounded-xl" />
           <p className="font-display mt-4 text-xl font-bold">Nothing matches that yet</p>
           <p className="mt-1 text-sm text-ink/60">Try a different word, or clear a filter.</p>
         </div>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
+          <AnimatePresence initial={false} mode="popLayout">
           {shown.slice(0, visible).map((r, idx) => {
             const loved = lovedByStudents({ review_count: r.reviewCount, avg_quality: r.avgQuality, avg_delivery: r.avgDelivery }, min);
             const isRest = r.placeType === "restaurant";
             const top = leaderOk && idx === 0;
+            const featured = idx < 2 && shown.length > 3 && !needle;
             return (
-              <li key={`${r.dishId}-${sort}`} className="reveal card card-hover relative flex flex-col overflow-hidden p-4" style={{ ["--i" as string]: Math.min(idx, 8) }}>
+              <motion.li key={r.dishId} layout={idx < 30 ? "position" : false} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.3, delay: Math.min(idx, 8) * 0.03, ease: [0.22, 0.7, 0.2, 1] }} className="card card-hover relative flex flex-col overflow-hidden p-4">
                 {top && (
-                  <span className="absolute right-0 top-0 rounded-bl-2xl bg-gradient-to-r from-brand to-[#F08A4B] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow">★ {crown}</span>
+                  <span className="font-pixel absolute right-3 top-3 z-10 rounded bg-brand px-2.5 py-1.5 text-[10px] text-cream">{crown}</span>
+                )}
+                {featured && (
+                  <div className="mb-3">
+                    <FeaturedCard href={`/places/${r.placeSlug}`} image={`/photos/tiles/${FEATURED_TILE[artKey(r.category, r.dishName)] ?? "noodles-cream"}.webp`}
+                      imageLabel={`${r.dishName} (illustration)`} category={r.category} name={r.dishName}>{null}</FeaturedCard>
+                  </div>
                 )}
                 <div className="flex items-start gap-4">
-                  <DishArt category={r.category} name={r.dishName} className="h-[4.5rem] w-[4.5rem]" rounded="rounded-2xl" />
+                  {!featured && <DishArt category={r.category} name={r.dishName} className="h-[4.5rem] w-[4.5rem]" rounded="rounded-lg" />}
                   <div className="min-w-0 flex-1 pr-8">
                     <div className="flex items-center gap-2">
                       <FoodPrefMark pref={r.foodPref} />
@@ -139,7 +161,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 rounded-2xl bg-cream/80 p-3 ring-1 ring-line/70">
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-cream p-3 ring-1 ring-line">
                   <ScoreRing value={r.avgQuality} count={r.reviewCount} min={min} size={60} label="Food" />
                   {isRest && <ScoreRing value={r.avgDelivery} count={r.deliveryCount} min={min} size={60} label="Delivery" />}
                   <div className="ml-auto text-right">
@@ -155,9 +177,10 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   {!r.verified && <span className="text-[11px] text-ink/35">unverified, editable</span>}
                   <Link href={`/rate?place=${r.placeSlug}&dish=${r.dishId}`} className="btn btn-ghost !min-h-9 ml-auto !px-4 text-sm">Rate <IconArrow size={15} /></Link>
                 </div>
-              </li>
+              </motion.li>
             );
           })}
+          </AnimatePresence>
         </ul>
       )}
       {shown.length > visible && (

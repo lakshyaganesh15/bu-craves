@@ -10,13 +10,13 @@ export function PlaceCard({ place, min, index = 0 }: { place: Place & { stats: S
   const s = place.stats;
   return (
     <Link href={`/places/${place.slug}`} style={{ ["--i" as string]: Math.min(index, 8) }} className="reveal card card-hover group flex flex-wrap items-center gap-x-4 gap-y-3 p-4 sm:flex-nowrap">
-      <PlaceArt name={place.name} type={place.type} className="h-20 w-20 rounded-2xl" />
+      <PlaceArt name={place.name} type={place.type} className="h-20 w-20 rounded-lg" />
       <div className="min-w-0 flex-1 basis-[55%] sm:basis-auto">
         <h3 className="truncate font-display text-xl font-bold leading-tight">{place.name}</h3>
         <p className="text-xs text-ink/50">{PLACE_TYPE_LABEL[place.type]}</p>
         {lovedByStudents(s, min) && <div className="mt-1.5"><LovedBadge /></div>}
       </div>
-      <div className="flex w-full items-center justify-around gap-1 rounded-2xl bg-cream/80 p-2 ring-1 ring-line/70 sm:w-auto sm:justify-start sm:bg-transparent sm:p-0 sm:ring-0">
+      <div className="flex w-full items-center justify-around gap-1 rounded-lg bg-cream/80 p-2 ring-1 ring-line sm:w-auto sm:justify-start sm:bg-transparent sm:p-0 sm:ring-0">
         <ScoreRing value={s.avg_quality} count={s.review_count} min={min} size={52} label="Food" />
         {place.type === "restaurant" && <ScoreRing value={s.avg_delivery} count={s.delivery_count ?? 0} min={min} size={52} label="Delivery" />}
       </div>

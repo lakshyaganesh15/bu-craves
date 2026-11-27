@@ -3,13 +3,14 @@ import Link from "next/link";
 import { useState } from "react";
 import type { ReportResponse } from "@/app/api/report/route";
 import { IconCopy, IconRefresh, IconSpark } from "./art/icons";
+import { ChefFlipping } from "./pixel/PixelSprite";
 import { reportToPlainText, type AiReport, type ProblemArea } from "@/lib/ai/report";
 import type { ReportStats } from "@/lib/ai/stats";
 
 type State = { phase: "idle" } | { phase: "loading" } | { phase: "done"; data: ReportResponse } | { phase: "failed"; message: string };
 
 const SENTIMENT_STYLE = {
-  Positive: "bg-emerald-50 text-leaf ring-emerald-200",
+  Positive: "bg-olive-50 text-leaf ring-olive-100",
   Mixed: "bg-amber-50 text-amber-700 ring-amber-200",
   Negative: "bg-red-50 text-red-700 ring-red-200",
 } as const;
@@ -47,7 +48,7 @@ export function AiReportPanel({ placeId, placeName, loggedIn }: { placeId: strin
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand via-[#F08A4B] to-star p-[2px] shadow-float" aria-labelledby="ai-h"><div className="rounded-[calc(1.75rem-2px)] bg-white p-5 sm:p-7">
+    <section className="relative overflow-hidden rounded-xl border border-ink bg-paper" aria-labelledby="ai-h"><div className="p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="kicker flex items-center gap-1.5"><IconSpark size={13} /> For the people who run it</p>
@@ -65,21 +66,21 @@ export function AiReportPanel({ placeId, placeName, loggedIn }: { placeId: strin
 
       <div aria-live="polite" className="mt-4">
         {state.phase === "loading" && (
-          <div className="space-y-2" role="status">
-            <p className="text-sm font-medium text-ink/70">Reading student reviews and writing the report — this can take up to 20 seconds…</p>
-            {[80, 95, 60].map((w) => <div key={w} className="h-3 animate-pulse rounded-full bg-stone-200" style={{ width: `${w}%` }} />)}
+          <div className="flex items-center gap-4" role="status">
+            <ChefFlipping size={3} />
+            <p className="text-sm text-ink/70">Reading student reviews and writing the report. This can take up to 20 seconds.</p>
           </div>
         )}
 
         {state.phase === "failed" && (
-          <div className="rounded-2xl bg-red-50 p-4 text-sm text-red-800" role="alert">
+          <div className="rounded-lg bg-red-50 p-4 text-sm text-red-800" role="alert">
             <p>{state.message}</p>
             <button onClick={generate} className="btn btn-ghost mt-3 !min-h-10">Retry</button>
           </div>
         )}
 
         {state.phase === "done" && state.data.status === "insufficient" && (
-          <div className="rounded-2xl bg-amber-50 p-4 text-amber-900 ring-1 ring-amber-200">
+          <div className="rounded-lg bg-amber-50 p-4 text-amber-900 ring-1 ring-amber-200">
             <p className="font-medium">{state.data.message}</p>
             <p className="mt-1 text-sm">{state.data.reviewCount} of {state.data.needed} reviews needed in the last 7 days.</p>
             <Link href="/rate" className="btn btn-primary mt-3 !min-h-10">Add a review</Link>
@@ -96,7 +97,7 @@ export function AiReportPanel({ placeId, placeName, loggedIn }: { placeId: strin
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-2xl bg-cream p-3 ring-1 ring-line/70">
+    <div className="rounded-lg bg-cream p-3 ring-1 ring-line">
       <p className="text-xs font-medium uppercase tracking-wide text-ink/50">{label}</p>
       <p className="font-display text-2xl font-bold">{value}</p>
       {hint && <p className="text-xs text-ink/50">{hint}</p>}
@@ -118,7 +119,7 @@ function ReportBody({ data, onRetry, onCopy, copied }: {
         <h4 className="text-sm font-semibold text-ink/70">{title}</h4>
         <ul className="mt-1 space-y-2">
           {items.map((p, i) => (
-            <li key={i} className="rounded-2xl border border-line p-3"><p className="font-medium">{p.issue}</p><p className="text-sm text-ink/60">{p.evidence}</p></li>
+            <li key={i} className="rounded-lg border border-line p-3"><p className="font-medium">{p.issue}</p><p className="text-sm text-ink/60">{p.evidence}</p></li>
           ))}
         </ul>
       </div>
@@ -127,7 +128,7 @@ function ReportBody({ data, onRetry, onCopy, copied }: {
   return (
     <div className="space-y-5">
       {data.status === "ai_unavailable" && (
-        <p className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" role="status">{data.message}</p>
+        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" role="status">{data.message}</p>
       )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -138,14 +139,14 @@ function ReportBody({ data, onRetry, onCopy, copied }: {
       </div>
 
       {(s.tags.length > 0 || s.meals.length > 0) && (
-        <div className="space-y-3 rounded-2xl bg-cream/60 p-4 ring-1 ring-line/70">
+        <div className="space-y-3 rounded-lg bg-cream/60 p-4 ring-1 ring-line">
           {s.tags.some((t) => t.negative) && (
             <div><p className="text-xs font-bold uppercase tracking-wider text-red-700">Issues students tagged</p>
               <ul className="mt-1.5 flex flex-wrap gap-2">{s.tags.filter((t) => t.negative).map((t) => <li key={t.tag} className="rounded-full bg-red-50 px-3 py-1 text-sm font-bold text-red-700 ring-1 ring-red-100">{t.label} <span className="opacity-60">×{t.uses}</span></li>)}</ul></div>
           )}
           {s.tags.some((t) => !t.negative) && (
             <div><p className="text-xs font-bold uppercase tracking-wider text-leaf">Praise students tagged</p>
-              <ul className="mt-1.5 flex flex-wrap gap-2">{s.tags.filter((t) => !t.negative).map((t) => <li key={t.tag} className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-leaf ring-1 ring-emerald-100">{t.label} <span className="opacity-60">×{t.uses}</span></li>)}</ul></div>
+              <ul className="mt-1.5 flex flex-wrap gap-2">{s.tags.filter((t) => !t.negative).map((t) => <li key={t.tag} className="rounded-full bg-olive-50 px-3 py-1 text-sm font-bold text-leaf ring-1 ring-olive-100">{t.label} <span className="opacity-60">×{t.uses}</span></li>)}</ul></div>
           )}
           {s.meals.length > 0 && (
             <div><p className="text-xs font-bold uppercase tracking-wider text-ink/50">By meal</p>
@@ -175,16 +176,16 @@ function ReportBody({ data, onRetry, onCopy, copied }: {
             </div>
           )}
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-red-50/60 p-3">
+            <div className="rounded-lg bg-red-50/60 p-3">
               <h3 className="text-sm font-semibold text-red-800">Most disliked dishes</h3>
               <p className="text-sm">{r.mostDislikedDishes.length ? r.mostDislikedDishes.join(", ") : "None stood out"}</p>
             </div>
-            <div className="rounded-2xl bg-emerald-50/70 p-3">
+            <div className="rounded-lg bg-olive-50/70 p-3">
               <h3 className="text-sm font-semibold text-leaf">Most appreciated dishes</h3>
               <p className="text-sm">{r.mostAppreciatedDishes.length ? r.mostAppreciatedDishes.join(", ") : "None stood out"}</p>
             </div>
           </div>
-          <div className="rounded-2xl border border-line p-4">
+          <div className="rounded-lg border border-line p-4">
             <h3 className="font-semibold">Summary for management</h3>
             <p className="mt-1 text-ink/80">{r.managementSummary}</p>
           </div>

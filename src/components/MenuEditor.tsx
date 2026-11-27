@@ -39,7 +39,7 @@ export function MenuEditor({ places, dishes, items }: { places: AdminPlace[]; di
         </div>
       </div>
 
-      {placeDishes.length === 0 && <p className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-800">This place has no dishes yet. Add dishes above first, then build the menu.</p>}
+      {placeDishes.length === 0 && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">This place has no dishes yet. Add dishes above first, then build the menu.</p>}
 
       <div className="grid gap-4 md:grid-cols-2">
         {MEALS.map((m) => {
@@ -47,7 +47,7 @@ export function MenuEditor({ places, dishes, items }: { places: AdminPlace[]; di
           const taken = new Set(here.map((i) => i.dishId));
           const options = placeDishes.filter((d) => !taken.has(d.id));
           return (
-            <div key={m.key} className="rounded-2xl bg-cream/70 p-3 ring-1 ring-line/70">
+            <div key={m.key} className="rounded-lg bg-cream/70 p-3 ring-1 ring-line">
               <p className="mb-2 text-sm font-extrabold">{m.label} <span className="font-normal text-ink/40">· {WEEKDAYS[day - 1].long}</span></p>
               <ul className="mb-2 flex min-h-8 flex-wrap gap-1.5">
                 {here.length === 0 && <li className="text-xs text-ink/40">Nothing added</li>}
@@ -69,7 +69,7 @@ export function MenuEditor({ places, dishes, items }: { places: AdminPlace[]; di
           );
         })}
       </div>
-      {error && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p>}
     </div>
   );
 }

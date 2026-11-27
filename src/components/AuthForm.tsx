@@ -18,7 +18,7 @@ export function AuthForm({ mode, domain, next }: { mode: "login" | "signup"; dom
         <Logo light className="relative" />
         <div className="relative mt-10 grid grid-cols-2 gap-3">
           {[["Biryani", "Biryani"], ["Thali", "Thali"], ["South Indian", "Masala Dosa"], ["Rolls", "Kathi Roll"]].map(([c, n], i) => (
-            <DishArt key={n} category={c} name={n} className={`aspect-square w-full border-4 border-white/80 shadow-xl ${i % 2 ? "translate-y-4" : ""}`} rounded="rounded-3xl" />
+            <DishArt key={n} category={c} name={n} className={`aspect-square w-full border-4 border-white/80 shadow-xl ${i % 2 ? "translate-y-4" : ""}`} rounded="rounded-xl" />
           ))}
         </div>
         <ul className="relative mt-12 space-y-2.5 text-sm font-semibold">
@@ -51,8 +51,8 @@ export function AuthForm({ mode, domain, next }: { mode: "login" | "signup"; dom
             autoComplete={signup ? "new-password" : "current-password"} className="input" />
           {signup && <p className="mt-1 text-xs text-ink/50">At least 8 characters.</p>}
         </div>
-        {state.error && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{state.error}</p>}
-        {state.info && <p role="status" className="rounded-2xl bg-emerald-50 p-3 text-sm font-semibold text-leaf">{state.info}</p>}
+        {state.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700">{state.error}</p>}
+        {state.info && <p role="status" className="rounded-lg bg-olive-50 p-3 text-sm font-semibold text-leaf">{state.info}</p>}
         <button className="btn btn-primary w-full !min-h-14 text-base" disabled={pending}>{pending ? "Please wait…" : signup ? "Create account" : "Log in"}</button>
         <p className="text-center text-sm text-ink/60">
           {signup ? <>Already have an account? <Link className="font-bold text-brand" href="/login">Log in</Link></>

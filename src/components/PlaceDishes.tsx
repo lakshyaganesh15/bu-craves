@@ -74,11 +74,11 @@ export function PlaceDishes({ placeSlug, dishes, isRestaurant, min }: { placeSlu
                 {d.tags.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {[...d.tags].sort((a, b) => b.uses - a.uses).slice(0, 3).map((t) => (
-                      <span key={t.tag} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t.tag) ? "bg-red-50 text-red-700" : "bg-emerald-50 text-leaf"}`}>{tagLabel(t.tag)} ×{t.uses}</span>
+                      <span key={t.tag} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t.tag) ? "bg-red-50 text-red-700" : "bg-olive-50 text-leaf"}`}>{tagLabel(t.tag)} ×{t.uses}</span>
                     ))}
                   </div>
                 )}
-                <div className="mt-3 flex items-center gap-2 rounded-2xl bg-cream/80 p-3 ring-1 ring-line/70">
+                <div className="mt-3 flex items-center gap-2 rounded-lg bg-cream p-3 ring-1 ring-line">
                   <ScoreRing value={d.avgQuality} count={d.reviewCount} min={min} size={52} label="Food" />
                   {isRestaurant && <ScoreRing value={d.avgDelivery} count={d.deliveryCount} min={min} size={52} label="Delivery" />}
                   <div className="ml-auto flex flex-col items-end gap-1.5">

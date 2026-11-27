@@ -2,9 +2,9 @@ import type { PlaceType } from "@/lib/types";
 import { IconCup, IconMess, IconScooter } from "./icons";
 
 const PALETTES: [string, string][] = [
-  ["#E85D32", "#F5B942"], ["#C94B24", "#F08A4B"], ["#B23D18", "#E85D32"], ["#D9822B", "#F5B942"], ["#E0562B", "#F28D5C"],
+  ["#D94F30", "#F5B942"], ["#C94B24", "#F08A4B"], ["#B23D18", "#D94F30"], ["#D9822B", "#F5B942"], ["#E0562B", "#F28D5C"],
 ];
-const GREENS: [string, string][] = [["#1B7A4B", "#5DBB8A"], ["#228B57", "#8ACB9E"]];
+const GREENS: [string, string][] = [["#1B7A4B", "#5DBB8A"], ["#52613B", "#8ACB9E"]];
 const DARKS: [string, string][] = [["#4A3426", "#E08A3A"], ["#5A2E22", "#E8643A"], ["#3B3A2A", "#C8962E"]];
 
 const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);

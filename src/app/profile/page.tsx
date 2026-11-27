@@ -38,7 +38,7 @@ export default async function ProfilePage() {
         </div>
         <div className="flex flex-wrap items-end justify-between gap-4 px-5 pb-5 sm:px-7">
           <div className="flex items-end gap-4">
-            <span className="relative -mt-9 flex h-20 w-20 items-center justify-center rounded-3xl border-4 border-white bg-ink font-display text-4xl font-bold text-white shadow-float" aria-hidden="true">
+            <span className="relative -mt-9 flex h-20 w-20 items-center justify-center rounded-xl border-4 border-white bg-ink font-display text-4xl font-bold text-white" aria-hidden="true">
               {me.fullName.trim().charAt(0).toUpperCase()}
             </span>
             <div className="pb-1">

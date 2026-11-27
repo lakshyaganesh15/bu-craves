@@ -188,7 +188,7 @@ const ART: Record<ArtKey, ReactNode> = {
 };
 
 /** Friendly illustrated tile for a dish. Pure SVG: no network, no stock photos. */
-export function DishArt({ category, name, className = "", rounded = "rounded-2xl" }: { category: string; name?: string; className?: string; rounded?: string }) {
+export function DishArt({ category, name, className = "", rounded = "rounded-lg" }: { category: string; name?: string; className?: string; rounded?: string }) {
   const k = artKey(category, name);
   const [a, b] = BG[k];
   return (

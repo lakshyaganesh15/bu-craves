@@ -73,8 +73,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         </div>
         <div className="px-5 pb-6 sm:px-8">
           <div className="-mt-10 flex flex-wrap items-end justify-between gap-4 sm:-mt-12">
-            <PlaceArt name={place.name} type={place.type} className="h-20 w-20 rounded-3xl border-4 border-white shadow-float sm:h-24 sm:w-24" />
-            <div className="flex items-start gap-5 rounded-3xl bg-white p-3 shadow-float ring-1 ring-line">
+            <PlaceArt name={place.name} type={place.type} className="h-20 w-20 rounded-xl border-4 border-white sm:h-24 sm:w-24" />
+            <div className="flex items-start gap-5 rounded-xl bg-white p-3 ring-1 ring-line">
               <ScoreRing value={place.stats.avg_quality} count={place.stats.review_count} min={min} size={68} label="Food" />
               {isRestaurant && <ScoreRing value={place.stats.avg_delivery} count={place.stats.delivery_count ?? 0} min={min} size={68} label="Delivery" />}
             </div>
@@ -96,7 +96,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           { t: "Lowest rated dish", c: "text-red-700", d: lowest, empty: `Needs two dishes with ${min}+ reviews.` },
         ].map(({ t, c, d, empty }, i) => (
           <div key={t} className="reveal card flex items-center gap-4 p-4" style={{ ["--i" as string]: i }}>
-            {d ? <DishArt category={d.category} name={d.name} className="h-16 w-16" /> : <span className="h-16 w-16 rounded-2xl border-2 border-dashed border-line" />}
+            {d ? <DishArt category={d.category} name={d.name} className="h-16 w-16" /> : <span className="h-16 w-16 rounded-lg border-2 border-dashed border-line" />}
             <div className="min-w-0">
               <h2 className={`text-[11px] font-extrabold uppercase tracking-[0.16em] ${c}`}>{t}</h2>
               {d ? (
@@ -110,7 +110,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             <h2 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-red-700">Most “Never Again” votes</h2>
             {neverAgain.length ? (
               <ul className="mt-3 flex flex-wrap gap-3">{neverAgain.map((d) => (
-                <li key={d.id} className="flex items-center gap-2 rounded-2xl bg-red-50/60 py-1.5 pl-1.5 pr-3 text-sm font-bold">
+                <li key={d.id} className="flex items-center gap-2 rounded-lg bg-red-50/60 py-1.5 pl-1.5 pr-3 text-sm font-bold">
                   <DishArt category={d.category} name={d.name} className="h-9 w-9" rounded="rounded-xl" />{d.name}<NeverAgainBadge count={d.stats.never_again_count} />
                 </li>
               ))}</ul>
@@ -130,7 +130,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           )}
           {topPraise.length > 0 && (
             <div className="mt-3"><p className="text-xs font-bold uppercase tracking-wider text-leaf">Most praised</p>
-              <ul className="mt-2 flex flex-wrap gap-2">{topPraise.map(([t, n]) => <li key={t} className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-leaf ring-1 ring-emerald-100">{tagLabel(t)} <span className="opacity-60">×{n}</span></li>)}</ul></div>
+              <ul className="mt-2 flex flex-wrap gap-2">{topPraise.map(([t, n]) => <li key={t} className="rounded-full bg-olive-50 px-3 py-1 text-sm font-bold text-leaf ring-1 ring-olive-100">{tagLabel(t)} <span className="opacity-60">×{n}</span></li>)}</ul></div>
           )}
         </section>
       )}
@@ -185,7 +185,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
                     {/* React escapes the text: comments are rendered as plain text, never as HTML. */}
                     {(r.tags?.length ?? 0) > 0 && (
                       <div className="mt-2 flex flex-wrap gap-1.5">
-                        {r.tags.map((t) => <span key={t} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t) ? "bg-red-50 text-red-700" : "bg-emerald-50 text-leaf"}`}>{tagLabel(t)}</span>)}
+                        {r.tags.map((t) => <span key={t} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t) ? "bg-red-50 text-red-700" : "bg-olive-50 text-leaf"}`}>{tagLabel(t)}</span>)}
                       </div>
                     )}
                     {r.comment && <p className="mt-2 whitespace-pre-line break-words leading-relaxed text-ink/80">{r.comment}</p>}

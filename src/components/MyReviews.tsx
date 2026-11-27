@@ -18,7 +18,7 @@ export function MyReviews({ reviews }: { reviews: MyReview[] }) {
   if (!reviews.length) {
     return (
       <div className="card p-8 text-center">
-        <DishArt category="plate" className="mx-auto h-16 w-16" rounded="rounded-3xl" />
+        <DishArt category="plate" className="mx-auto h-16 w-16" rounded="rounded-xl" />
         <p className="font-display mt-3 text-xl font-bold">You haven&apos;t rated anything yet</p>
         <p className="mt-1 text-sm text-ink/60">Your first rating takes under 10 seconds.</p>
         <Link href="/rate" className="btn btn-primary mt-4">Rate a dish</Link>
@@ -84,7 +84,7 @@ function Row({ r }: { r: MyReview }) {
           {r.tags.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {r.tags.map((t) => (
-                <span key={t} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t) ? "bg-red-50 text-red-700" : "bg-emerald-50 text-leaf"}`}>{tagLabel(t)}</span>
+                <span key={t} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t) ? "bg-red-50 text-red-700" : "bg-olive-50 text-leaf"}`}>{tagLabel(t)}</span>
               ))}
             </div>
           )}

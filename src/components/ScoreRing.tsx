@@ -1,6 +1,6 @@
 import { ratingState } from "@/lib/rating";
 
-const colorFor = (v: number) => (v >= 4 ? "#228B57" : v >= 3 ? "#E0A020" : "#D4442A");
+const colorFor = (v: number) => (v >= 4 ? "#52613B" : v >= 3 ? "#E0A020" : "#D4442A");
 
 /**
  * Circular score gauge. States: Not Yet Rated (dashed, never a 0), Limited Reviews (lighter), ranked.

@@ -203,3 +203,21 @@ export async function getTodayMenuCards(weekday: number, clockMeal: Meal, limit 
   }
   return out;
 }
+
+export interface CampusPulse { reviews: number; places: number; dishes: number; dishesReviewed: number }
+
+/** Real platform totals for the home page. Nothing here is estimated or invented. */
+export async function getCampusPulse(): Promise<CampusPulse> {
+  const supabase = await createClient();
+  const [places, { data: dishes }, { data: reviewed }] = await Promise.all([
+    getPlaces(),
+    supabase.from("dishes").select("id").eq("active", true).limit(5000),
+    supabase.from("dish_stats").select("review_count").gt("review_count", 0).limit(5000),
+  ]);
+  return {
+    reviews: places.reduce((n, p) => n + p.stats.review_count, 0),
+    places: places.length,
+    dishes: dishes?.length ?? 0,
+    dishesReviewed: (reviewed ?? []).filter((r) => Number(r.review_count) > 0).length,
+  };
+}

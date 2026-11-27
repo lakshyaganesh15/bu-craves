@@ -8,7 +8,7 @@ export interface AdminDish { id: string; placeId: string; name: string; category
 
 function Notice({ r }: { r: { ok: boolean; text: string } | null }) {
   if (!r) return null;
-  return <p role={r.ok ? "status" : "alert"} className={`rounded-2xl p-3 text-sm font-medium ${r.ok ? "bg-emerald-50 text-leaf" : "bg-red-50 text-red-700"}`}>{r.text}</p>;
+  return <p role={r.ok ? "status" : "alert"} className={`rounded-lg p-3 text-sm font-medium ${r.ok ? "bg-olive-50 text-leaf" : "bg-red-50 text-red-700"}`}>{r.text}</p>;
 }
 
 function PlaceForm({ places }: { places: AdminPlace[] }) {
@@ -41,7 +41,7 @@ function PlaceForm({ places }: { places: AdminPlace[] }) {
         </select></div>
       <div><label htmlFor="pl-desc" className="mb-1 block text-sm font-semibold">Description</label>
         <textarea id="pl-desc" name="description" maxLength={300} rows={2} defaultValue={cur?.description ?? ""} className="input resize-none" /></div>
-      <label className="flex min-h-11 items-center gap-3 text-sm font-medium"><input type="checkbox" name="active" defaultChecked={cur?.active ?? true} className="h-5 w-5 accent-[#E85D32]" /> Active (visible to students)</label>
+      <label className="flex min-h-11 items-center gap-3 text-sm font-medium"><input type="checkbox" name="active" defaultChecked={cur?.active ?? true} className="h-5 w-5 accent-[#D94F30]" /> Active (visible to students)</label>
       <Notice r={msg} />
       <button className="btn btn-primary w-full" disabled={pending}>{pending ? "Saving…" : id ? "Save place" : "Add place"}</button>
     </form>
@@ -91,8 +91,8 @@ function DishForm({ places, dishes }: { places: AdminPlace[]; dishes: AdminDish[
         <select id="d-pref" name="foodPref" defaultValue={cur?.foodPref ?? "unspecified"} className="input">
           {(Object.keys(FOOD_PREF_LABEL) as FoodPref[]).map((p) => <option key={p} value={p}>{FOOD_PREF_LABEL[p]}</option>)}
         </select></div>
-      <label className="flex min-h-11 items-center gap-3 text-sm font-medium"><input type="checkbox" name="verified" defaultChecked={cur?.verified ?? true} className="h-5 w-5 accent-[#E85D32]" /> Verified (untick = “unverified, editable”)</label>
-      <label className="flex min-h-11 items-center gap-3 text-sm font-medium"><input type="checkbox" name="active" defaultChecked={cur?.active ?? true} className="h-5 w-5 accent-[#E85D32]" /> Active (students can rate it)</label>
+      <label className="flex min-h-11 items-center gap-3 text-sm font-medium"><input type="checkbox" name="verified" defaultChecked={cur?.verified ?? true} className="h-5 w-5 accent-[#D94F30]" /> Verified (untick = “unverified, editable”)</label>
+      <label className="flex min-h-11 items-center gap-3 text-sm font-medium"><input type="checkbox" name="active" defaultChecked={cur?.active ?? true} className="h-5 w-5 accent-[#D94F30]" /> Active (students can rate it)</label>
       <Notice r={msg} />
       <button className="btn btn-primary w-full" disabled={pending || !placeId}>{pending ? "Saving…" : id ? "Save dish" : "Add dish"}</button>
     </form>

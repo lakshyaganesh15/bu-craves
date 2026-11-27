@@ -40,6 +40,13 @@ How the user updates: `git pull` → (re-run schema.sql if the SQL changed) → 
 - New UI for big menus: Explore "Show more", place-page dish search + category chips (`PlaceDishes`), rate-screen dish search; new DishArt illustrations (momos, burger, sandwich, pasta, drink, dessert, soup, tandoori, snack).
 - User must (on Supabase): re-run `schema.sql` (adds `price_note`), then run `seed_outlet_menus.sql`.
 
+## 3c. Day 2 — frontend redesign v2 (done)
+User asked for a full premium redesign ("cinematic, editorial, pixel-art"). Done with the Unslop skill's principles. Files: tokens in `src/app/globals.css` (palette cream #F7F2E8 / ink #24211E / brand #D94F30 / olive #52613B / gold #F2BF55); pixel sprites `scripts/build-sprites.py` → `src/lib/sprites.json` → `src/components/pixel/*`; home blocks `src/components/home/*` (HeroGrid, SplitReveal, MagneticLink, Marquee, FlowingMenu, TrendingGallery, CountUp, StudentVoices); `FeaturedCard` (tilt + pixel dissolve), `MealIcon`, `MenuByDay` (Motion), `Footer`, `Ambient` (pauses off-screen animation), `app/template.tsx` (page entrance), `app/loading.tsx` (pixel chef). Backend, schema, auth, routes and AI code untouched.
+- Hero/gallery imagery = generated pixel illustrations (labelled as such), NOT photos. Real photos: `scripts/optimize-photos.mjs` + `src/lib/photos.ts`.
+- React Bits components were re-implemented with CSS/GSAP/Motion (reactbits.dev itself was unreachable from the sandbox; the library source on GitHub was). No WebGL, to stay light on phones.
+- Not done / ideas: admin page and dashboards only inherit the new tokens (kept calm on purpose); no Lighthouse run (no real device/network in sandbox); photo grid is illustrations until real photos arrive.
+- Demo script: `docs/DEMO_SCRIPT.md`.
+
 ## 4. NEXT (priority order for the remaining ~30 h)
 The user also has limited AI usage credits, so keep batches efficient.
 

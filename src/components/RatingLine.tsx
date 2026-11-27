@@ -28,7 +28,7 @@ export function RatingLine({
 
 export function LovedBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-leaf ring-1 ring-emerald-200">
+    <span className="inline-flex items-center gap-1 rounded-full bg-olive-50 px-2.5 py-0.5 text-[11px] font-bold text-leaf ring-1 ring-olive-100">
       <IconHeart size={11} />Loved by students
     </span>
   );
@@ -44,7 +44,7 @@ export function NeverAgainBadge({ count }: { count?: number }) {
 
 export function FoodPrefMark({ pref }: { pref: "veg" | "non_veg" | "egg" | "unspecified" }) {
   if (pref === "unspecified") return null;
-  const color = pref === "veg" ? "#228b57" : pref === "egg" ? "#f5b942" : "#b42318";
+  const color = pref === "veg" ? "#52613B" : pref === "egg" ? "#F2BF55" : "#b42318";
   const label = pref === "veg" ? "Veg" : pref === "egg" ? "Egg" : "Non-veg";
   return (
     <span title={label} aria-label={label} className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border-2 bg-white" style={{ borderColor: color }}>

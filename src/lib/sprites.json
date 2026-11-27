@@ -1,0 +1,245 @@
+{
+ "palette": {
+  "k": "#24211E",
+  "w": "#FFFDF7",
+  "S": "#D9D2C3",
+  "c": "#F7F2E8",
+  "o": "#D94F30",
+  "O": "#F08A63",
+  "r": "#A83A22",
+  "y": "#F2BF55",
+  "Y": "#FFE39A",
+  "g": "#52613B",
+  "G": "#8FA760",
+  "b": "#8A5A33",
+  "B": "#4E301B",
+  "t": "#D9A15B",
+  "T": "#EFCB8E",
+  "p": "#EBB892",
+  "s": "#A9A396",
+  "h": "#C9C2B2"
+ },
+ "sprites": {
+  "coffee": {
+   "w": 16,
+   "rows": [
+    "................",
+    "..kkkkkkkkkkk...",
+    "..kBbBBBbBBBk...",
+    "..kwwwwwwwwSk...",
+    "..kwwwwwwwwSkkk.",
+    "..kwwwwwwwwSk.k.",
+    "..kwwwwwwwwSk.k.",
+    "..kwwwwwwwwSkk..",
+    "...kwwwwwwwSk...",
+    "....kkkkkkkk....",
+    ".kSSSSSSSSSSSSk.",
+    "..kkkkkkkkkkkk.."
+   ]
+  },
+  "burger": {
+   "w": 16,
+   "rows": [
+    "....kkkkkkkk....",
+    "..kkttttttttkk..",
+    ".kttTttTttTtttk.",
+    ".kttttttttttttk.",
+    ".ktTtttTtttTttk.",
+    ".kkkkkkkkkkkkkk.",
+    ".kGgGGgGGgGGgGk.",
+    ".koOooOooOooOok.",
+    ".kyyyyyyyyyyyyk.",
+    ".kBBBBBBBBBBBBk.",
+    ".kBbBBbBBBbBBBk.",
+    ".kttttttttttttk.",
+    "..kkkkkkkkkkkk.."
+   ]
+  },
+  "pizza": {
+   "w": 16,
+   "rows": [
+    "kkkkkkkkkkkkkkkk",
+    "kttTtttTtttTtttk",
+    "kkkkkkkkkkkkkkkk",
+    ".kyyyyyyyyyyyyk.",
+    ".kyyorryyyyoryk.",
+    "..kyyyyyyyyyyk..",
+    "..kyoryyyyyyyk..",
+    "...kyyyyyyyyk...",
+    "...kyyyoryyyk...",
+    "....kyyyyyyk....",
+    "....kyoryyyk....",
+    ".....kyyyyk.....",
+    ".....kyyoyk.....",
+    "......kyyk......",
+    ".......kk......."
+   ]
+  },
+  "momos": {
+   "w": 16,
+   "rows": [
+    "....kkkkkkkk....",
+    "..kkwwwwwwwwkk..",
+    ".kwwwwwwwwwwwwk.",
+    "kwSwSwSwSwSwSwwk",
+    "kwwwwwwwwwwwwwwk",
+    ".kwwwwwwwwwwwwk.",
+    "..kkkkkkkkkkkk.."
+   ]
+  },
+  "noodles": {
+   "w": 16,
+   "rows": [
+    "..........b.b...",
+    ".........b.b....",
+    "...yyYyyYyb.b...",
+    "..yYyyYyyYyyy...",
+    ".yyYyyYyyYyyYy..",
+    "kkkkkkkkkkkkkkkk",
+    "kooooooooooooook",
+    "kooOooOooOooOook",
+    "kooooooooooooook",
+    ".kroooooooooork.",
+    "..kkrrrrrrrrkk..",
+    "....kkkkkkkk...."
+   ]
+  },
+  "chai": {
+   "w": 16,
+   "rows": [
+    "..kkkkkkkkkkkk..",
+    "..kTTtTTTTtTTk..",
+    "..krrrrrrrrrrk..",
+    "..krrOrrrrOrrk..",
+    "..krrrrrrrrrrk..",
+    "...krrrrrrrrk...",
+    "...kkrrrrrrkk...",
+    "....kkkkkkkk...."
+   ]
+  },
+  "samosa": {
+   "w": 16,
+   "rows": [
+    ".......kk.......",
+    "......ktTk......",
+    ".....kttTtk.....",
+    "....kttTttbk....",
+    "...kttTtttbtk...",
+    "..kttttTtbtttk..",
+    ".kttTtttttbtttk.",
+    "kkkkkkkkkkkkkkkk"
+   ]
+  },
+  "chef": {
+   "w": 20,
+   "rows": [
+    ".......kkkkkk.......",
+    "......kwwwwwwk......",
+    ".....kwwwwwwwwk.....",
+    ".....kwwwwwwwwk.....",
+    ".....kkkkkkkkkk.....",
+    "......kppppppk......",
+    "......kpkppkpk......",
+    "......kpbbbbpk......",
+    "......kkkkkkkk......",
+    "....kwwwwwwwwwwk....",
+    "....kwwwoooowwwk....",
+    "....kwwoooooowwk....",
+    "....kwwoooooowwk....",
+    "....kkkkkkkkkkkk...."
+   ]
+  },
+  "pan": {
+   "w": 12,
+   "rows": [
+    "............",
+    "kkkkkkkkk...",
+    "ksssssssskbb",
+    "kkkkkkkkk..."
+   ]
+  },
+  "egg": {
+   "w": 16,
+   "rows": [
+    "....kkkkkk......",
+    "..kkwwwwwwkk....",
+    ".kwwwwwwwwwwk...",
+    ".kwwwyyYywwwwk..",
+    ".kwwyyyyyywwwk..",
+    ".kwwwyyyywwwwk..",
+    "..kkwwwwwwkkk...",
+    "....kkkkkk......"
+   ]
+  },
+  "face1": {
+   "w": 10,
+   "rows": [
+    "..kkkkkk..",
+    ".kyyyyyyk.",
+    "kyyyyyyyyk",
+    "kyykyykyyk",
+    "kyyyyyyyyk",
+    "kyykkkkyyk",
+    "kyk....kyk",
+    ".kyyyyyyk.",
+    "..kkkkkk.."
+   ]
+  },
+  "face2": {
+   "w": 10,
+   "rows": [
+    "..kkkkkk..",
+    ".kyyyyyyk.",
+    "kyyyyyyyyk",
+    "kyykyykyyk",
+    "kyyyyyyyyk",
+    "kyykkkkyyk",
+    "kyyyyyyyyk",
+    ".kyyyyyyk.",
+    "..kkkkkk.."
+   ]
+  },
+  "face3": {
+   "w": 10,
+   "rows": [
+    "..kkkkkk..",
+    ".kyyyyyyk.",
+    "kyyyyyyyyk",
+    "kyykyykyyk",
+    "kyyyyyyyyk",
+    "kykyyyykyk",
+    "kyykkkkyyk",
+    ".kyyyyyyk.",
+    "..kkkkkk.."
+   ]
+  },
+  "face4": {
+   "w": 10,
+   "rows": [
+    "..kkkkkk..",
+    ".kyyyyyyk.",
+    "kyyyyyyyyk",
+    "kyykyykyyk",
+    "kyyyyyyyyk",
+    "kykyyyykyk",
+    "kyykwwkyyk",
+    ".kyyyyyyk.",
+    "..kkkkkk.."
+   ]
+  },
+  "face5": {
+   "w": 10,
+   "rows": [
+    "..kkkkkk..",
+    ".kyyyyyyk.",
+    "kyyyyyyyyk",
+    "kyokyokyyk",
+    "kyyyyyyyyk",
+    "kyykkkkyyk",
+    "kykwwwwkyk",
+    ".kyyyyyyk.",
+    "..kkkkkk.."
+   ]
+  }
+ }
+}
