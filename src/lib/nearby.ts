@@ -3,7 +3,7 @@
 import type { ExploreItem } from "./queries";
 import { ratingState } from "./rating";
 
-export interface ExternalRating { source: string; rating: number; count: number | null; date: string | null; url: string | null }
+export interface ExternalRating { source: string; rating: number | null; count: number | null; date: string | null; url: string | null }
 export interface PortionTags { good: number; small: number }
 export interface NearbyRow {
   placeId: string; placeSlug: string; placeName: string; dishId: string;

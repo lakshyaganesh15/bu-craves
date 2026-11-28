@@ -5,6 +5,7 @@ import { getExploreItems } from "@/lib/queries";
 import { buildRows, itemKey, nearbyItems, type ExternalRating, type PortionTags } from "@/lib/nearby";
 import { fmtPrice, toNum } from "@/lib/rating";
 import { IconArrow } from "@/components/art/icons";
+import { ZomatoButton } from "@/components/ZomatoButton";
 
 export const metadata = { title: "Nearby restaurants", description: "Compare the same dish across restaurants that deliver to Bennett University." };
 
@@ -28,7 +29,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
   const deliveryNotes = new Map<string, string>();
   for (const e of ext ?? []) {
     const r = toNum(e.external_rating);
-    if (r != null) external.set(e.id, { source: e.external_source ?? "Zomato", rating: r, count: e.external_rating_count ?? null, date: e.external_rating_date ?? null, url: e.external_url ?? null });
+    if (r != null || e.external_url) external.set(e.id, { source: e.external_source ?? "Zomato", rating: r, count: e.external_rating_count ?? null, date: e.external_rating_date ?? null, url: e.external_url ?? null });
     if (e.delivery_note) deliveryNotes.set(e.id, e.delivery_note);
   }
   const portions = new Map<string, PortionTags>();
@@ -72,15 +73,15 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
                   {r.deliveryNote && <p className="text-xs text-ink/50">Delivery: {r.deliveryNote}</p>}
                 </div>
 
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink/45">{r.external?.source ?? "Zomato"}</p>
-                  {r.external ? (
-                    <>
+                <div className="space-y-2">
+                  {r.external?.rating != null && (
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-ink/45">{r.external.source} rating</p>
                       <p className="font-display text-2xl font-bold">{r.external.rating.toFixed(1)}<span className="text-sm text-ink/40">/5</span></p>
-                      <p className="text-xs text-ink/50">{r.external.count != null ? `${r.external.count.toLocaleString("en-IN")} ratings · ` : ""}{r.external.date ? `as of ${new Date(r.external.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : "date not recorded"}
-                        {r.external.url && <> · <a href={r.external.url} target="_blank" rel="noopener noreferrer" className="underline">source</a></>}</p>
-                    </>
-                  ) : <p className="text-sm text-ink/45">Not added yet</p>}
+                      <p className="text-xs text-ink/50">{r.external.count != null ? `${r.external.count.toLocaleString("en-IN")} ratings · ` : ""}{r.external.date ? `as of ${new Date(r.external.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : "date not recorded"}</p>
+                    </div>
+                  )}
+                  {r.external?.url ? <ZomatoButton url={r.external.url} name={r.placeName} size="sm" /> : <p className="text-sm text-ink/45">Zomato link not added yet</p>}
                 </div>
 
                 <div>
@@ -102,7 +103,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
           </ul>
 
           <p className="text-xs text-ink/45">
-            The BU score is the average of the food and delivery ratings from Bennett students, shown once a dish has {config.minReviewsForRating} reviews. Zomato-style ratings are copied by hand on the date shown, for comparison only; they change over time and are not mixed into the BU score.
+            The BU score is the average of the food and delivery ratings from Bennett students, shown once a dish has {config.minReviewsForRating} reviews. The Zomato button opens the restaurant's own Zomato page in a new tab (BU Craves is not affiliated with Zomato). Any Zomato rating shown was copied by hand on the date shown; it changes over time and is never mixed into the BU score.
           </p>
         </>
       )}
