@@ -208,6 +208,40 @@
           "tags": "fried|pan|dumpling|wonton|dimsum|dim sum"
         }
       ]
+    },
+    {
+      "key": "north-indian",
+      "match": "north indian|punjabi|thali|combo|platter|\\bmeal\\b|dal makhani",
+      "label": "north indian|punjabi|thali|\\bmeal\\b",
+      "alt": "North Indian",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "meat",
+          "tags": "combo|platter|non.?veg"
+        },
+        {
+          "n": 2,
+          "diet": "veg",
+          "tags": "thali|meal|rajasthani|gujarati|paratha|combo"
+        },
+        {
+          "n": 3,
+          "diet": "veg",
+          "tags": "dal|makhani|naan|punjabi|north indian"
+        },
+        {
+          "n": 4,
+          "diet": "meat",
+          "tags": "chicken|non.?veg|combo|platter"
+        },
+        {
+          "n": 5,
+          "diet": "veg",
+          "tags": "thali|meal|paneer|matar|combo|veg"
+        }
+      ],
+      "unknownDiet": "veg"
     }
   ]
 }

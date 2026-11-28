@@ -57,7 +57,7 @@ describe("south indian photos", () => {
   it("biryani and south indian do not steal each other's labels", () => {
     expect(cuisineKey("Biryani", "label")).toBe("biryani");
     expect(cuisineKey("South Indian", "label")).toBe("south-indian");
-    expect(cuisineKey("Tandoori Starters", "label")).toBeNull();
+    expect(cuisineKey("Tandoori Starters", "label")).toBeNull(); // no photos for this one yet
   });
 });
 
@@ -131,5 +131,17 @@ describe("momos photos", () => {
     expect(cuisinePhotos("momos", "md", "veg", "Veg Momos").length).toBeGreaterThan(1);
     expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("Momos", i)?.src)).size).toBe(5);
     expect(imageFor("Snacks", "Chicken Momos", "portrait", "non_veg").src).toContain("/cuisines/momos-");
+  });
+});
+
+describe("north indian photos", () => {
+  it("veg thalis never get the chicken biryani set; meat photos only for non-veg", () => {
+    expect(cuisineKey("North Indian Meal", "label")).toBe("north-indian");
+    expect(cuisineKey("Dal Makhani")).toBe("north-indian");
+    expect(cuisinePhotos("north-indian", "md", "veg", "Veg Thali").every((p) => p.diet !== "meat")).toBe(true);
+    expect(cuisinePhotos("north-indian", "md", "unspecified", "Mess Thali").every((p) => p.diet === "veg")).toBe(true);
+    expect(cuisinePhotos("north-indian", "md", "veg", "Dal Makhani").map((p) => p.n)).toEqual([3]);
+    expect(cuisinePhotos("north-indian", "md", "non_veg", "Chicken Combo Meal").every((p) => p.diet === "meat")).toBe(true);
+    expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("North Indian Meal", i)?.src)).size).toBe(5);
   });
 });
