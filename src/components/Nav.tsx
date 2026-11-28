@@ -20,7 +20,7 @@ export function TopBar({ isAdmin, isManager = false, loggedIn, initial }: { isAd
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link href="/" aria-label="BU Craves home"><Logo /></Link>
+        <Link href="/" aria-label="BU Craves home"><Logo animated /></Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {links.map((l) => {
             const on = active(path, l.href);
