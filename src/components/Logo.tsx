@@ -10,8 +10,8 @@ import { PixelSprite } from "./pixel/PixelSprite";
 
 // [letter, size multiplier, rotation deg, baseline shift px, colour]  — "bold little big characters"
 const LETTERS: [string, number, number, number, "ink" | "brand"][] = [
-  ["b", 1.12, -3, 0, "ink"], ["u", 0.92, 3, 1, "ink"],
-  ["c", 1.3, -4, -1, "brand"], ["r", 0.82, 4, 2, "brand"], ["a", 1.0, -2, 0, "brand"], ["v", 0.86, 4, 2, "brand"], ["e", 1.06, -3, 0, "brand"], ["s", 1.2, 3, -1, "brand"],
+  ["b", 1, 0, 0, "ink"], ["u", 1, 0, 0, "ink"],
+  ["c", 1, 0, 0, "brand"], ["r", 1, 0, 0, "brand"], ["a", 1, 0, 0, "brand"], ["v", 1, 0, 0, "brand"], ["e", 1, 0, 0, "brand"], ["s", 1, 0, 0, "brand"],
 ];
 // confetti: [dx, dy, size, colour]  (fixed numbers: identical on server and client)
 const BURST: [number, number, number, string][] = [
@@ -36,8 +36,8 @@ function Wordmark() {
     <span className="bc2-word" aria-hidden="true">
       <span className="bc2-tile">
       {LETTERS.map(([ch, s, r, y, col], i) => (
-        <span key={i} className={`bc2-l ${col === "brand" ? "bc2-brand" : "bc2-ink"} ${i === 2 ? "bc2-gapl" : ""}`}
-          style={{ ["--i" as string]: i, ["--s" as string]: s, transform: `translateY(${y}px) rotate(${r}deg)`, fontSize: `calc(20px * ${s})` }}>{ch}</span>
+        <span key={i} className={`bc2-l ${col === "brand" ? "bc2-brand" : "bc2-ink"} `}
+          style={{ ["--i" as string]: i, ["--s" as string]: s, transform: `translateY(${y}px) rotate(${r}deg)`, fontSize: `calc(22px * ${s})` }}>{ch}</span>
       ))}
       </span>
       <span className="bc2-fx">
