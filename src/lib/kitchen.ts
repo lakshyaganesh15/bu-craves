@@ -4,10 +4,11 @@ export interface KitchenFeed {
   /** place slug */ slug: string;
   title: string;
   /** a short pre-recorded demo clip, put the file in public/kitchen/ */ clip: { src: string; poster?: string } | null;
+  /** show the live phone-camera demo panel (the outlet's manager starts it at /kitchen/live) */ live: boolean;
 }
 
 export const KITCHEN_FEEDS: KitchenFeed[] = [
-  { slug: "gobble-mess", title: "Gobble Mess kitchen", clip: { src: "/kitchen/demo.mp4", poster: "/kitchen/demo-poster.jpg" } },
+  { slug: "gobble-mess", title: "Gobble Mess kitchen", clip: { src: "/kitchen/demo.mp4", poster: "/kitchen/demo-poster.jpg" }, live: true },
 ];
 
 export const feedFor = (slug: string): KitchenFeed | undefined => KITCHEN_FEEDS.find((f) => f.slug === slug);

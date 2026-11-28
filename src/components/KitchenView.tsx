@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
 import { KITCHEN_NOTICE, type KitchenFeed } from "@/lib/kitchen";
+import { KitchenLive } from "./KitchenLive";
 
 /** "See how your food is prepared": a clearly labelled demo clip, with the permission and privacy notice always visible. */
-export function KitchenView({ feed }: { feed: KitchenFeed }) {
+export function KitchenView({ feed, loggedIn }: { feed: KitchenFeed; loggedIn: boolean }) {
   const [failed, setFailed] = useState(false);
   return (
+    <div className="space-y-4">
+      {feed.live && <KitchenLive slug={feed.slug} title={feed.title} loggedIn={loggedIn} />}
     <div className="card overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3">
         <h3 className="font-display text-xl font-bold">{feed.title}</h3>
@@ -24,6 +27,7 @@ export function KitchenView({ feed }: { feed: KitchenFeed }) {
         </div>
       )}
       <p className="border-t border-line bg-cream/60 px-5 py-3 text-xs leading-relaxed text-ink/65" role="note">{KITCHEN_NOTICE}</p>
+    </div>
     </div>
   );
 }

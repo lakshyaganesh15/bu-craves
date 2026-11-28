@@ -9,6 +9,7 @@ import { isNegativeTag, tagLabel } from "@/lib/tags";
 import { timeAgo, todayIST } from "@/lib/dates";
 import { PLACE_TYPE_LABEL, type PlaceType } from "@/lib/types";
 import { Stars } from "@/components/Stars";
+import { feedFor } from "@/lib/kitchen";
 import { AiReportPanel } from "@/components/AiReportPanel";
 import { DishForm, type AdminDish, type AdminPlace } from "@/components/AdminForms";
 import { MenuEditor, type AdminMenuItem } from "@/components/MenuEditor";
@@ -95,6 +96,13 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
             <ul className="mt-2 flex flex-wrap gap-2">{issues.map(([t, n]) => <li key={t} className="rounded-full bg-red-50 px-3 py-1 text-sm font-bold text-red-700">{tagLabel(t)} <span className="opacity-60">×{n}</span></li>)}</ul></div>}
           {praise.length > 0 && <div><p className="text-xs font-bold uppercase tracking-wider text-leaf">What students praise</p>
             <ul className="mt-2 flex flex-wrap gap-2">{praise.map(([t, n]) => <li key={t} className="rounded-full bg-olive-50 px-3 py-1 text-sm font-bold text-leaf">{tagLabel(t)} <span className="opacity-60">×{n}</span></li>)}</ul></div>}
+        </section>
+      )}
+
+      {feedFor(place.slug)?.live && (
+        <section className="card flex flex-wrap items-center justify-between gap-3 p-5" aria-label="Kitchen view">
+          <div><h2 className="font-display text-xl font-bold">Kitchen view (demo)</h2><p className="text-sm text-ink/60">Show students how food is prepared. Go live from your phone, only with the kitchen team&apos;s permission.</p></div>
+          <Link href="/kitchen/live" className="btn btn-dark">Go live</Link>
         </section>
       )}
 

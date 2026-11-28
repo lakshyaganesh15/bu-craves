@@ -182,7 +182,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
       {feedFor(place.slug) && (
         <section aria-labelledby="kitchen-h">
           <div className="mb-4"><p className="kicker">Transparency</p><h2 id="kitchen-h" className="h-section mt-1">See how your food is prepared</h2></div>
-          <KitchenView feed={feedFor(place.slug)!} />
+          <KitchenView feed={feedFor(place.slug)!} loggedIn={!!me} />
         </section>
       )}
 
