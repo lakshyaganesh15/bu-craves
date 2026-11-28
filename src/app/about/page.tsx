@@ -25,6 +25,9 @@ const FEATURES: { Icon: Icon; tag: string; title: string; text: string }[] = [
   { Icon: IconFlag, tag: "Students", title: "Plan your meals", text: "Tell the mess if you'll eat or skip a meal. Kitchens cook the right amount, so less food is wasted." },
   { Icon: IconCompass, tag: "Students", title: "Live crowd meter", text: "Quiet, busy or packed? See how crowded an outlet is, the expected wait, and when it takes orders again. Managers post it themselves." },
   { Icon: IconHeart, tag: "Trust", title: "You said, we did", text: "Managers publish what students complained about and exactly what they changed. They can also reply to any review, publicly and kindly, while the student stays anonymous." },
+  { Icon: IconSearch, tag: "Students", title: "Filter by outlet and budget", text: "Pick one outlet, one dish type and a budget like “under ₹100”. B2B drinks under ₹100 take three taps." },
+  { Icon: IconFlag, tag: "Students", title: "Now serving", text: "The home page shows which meal is being served right now, what is next and in how many minutes." },
+  { Icon: IconHeart, tag: "Students", title: "Share with friends", text: "One tap sends a dish or outlet to WhatsApp with its rating, so the group chat decides where to eat." },
   { Icon: IconCheck, tag: "Kitchens", title: "Counter billing + QR slips", text: "Tap the order, print a 5 × 5 cm slip with a review QR, and see how many of each dish sold today." },
   { Icon: IconFlag, tag: "Trust", title: "Kitchen view", text: "A demo window into how food is prepared: live from a phone camera, only with permission, faces blurred, never recorded." },
   { Icon: IconCheck, tag: "Trust", title: "Honest by design", text: "Bennett emails only, anonymous reviews, three reviews before a rating counts, and managers can't rate themselves." },
@@ -35,7 +38,7 @@ const PROBLEMS: { n: string; problem: string; fix: string; text: string; who: st
   { n: "03", problem: "Complaints vanish into thin air.", fix: "Replies + You said, we did", text: "Managers reply publicly to any review and post what they changed because of feedback. Students see that speaking up works.", who: "Everyone" },
   { n: "04", problem: "Billing and feedback never meet.", fix: "Counter billing + review QR", text: "Tap the order, print a 5 × 5 cm slip, and the QR on it opens the rating page for that outlet. Every bill counts the dish, so sales are tracked too.", who: "Outlet counters" },
 ];
-const TICKER = ["Rate in 10 seconds", "Today's mess menu", "Ask Food AI", "Nearby restaurants", "Kitchen view", "Counter billing", "Plan your meals", "Live crowd meter", "You said, we did", "Outlet dashboards", "Honest by design", "Made by students"];
+const TICKER = ["Rate in 10 seconds", "Today's mess menu", "Ask Food AI", "Nearby restaurants", "Kitchen view", "Counter billing", "Plan your meals", "Now serving", "Budget filter", "Share on WhatsApp", "Live crowd meter", "You said, we did", "Outlet dashboards", "Honest by design", "Made by students"];
 const STEPS = [
   { n: "01", t: "Pick the meal", d: "Choose where you ate and what you had. On the mess, you'll see only today's dishes, in the meal they were served." },
   { n: "02", t: "Tap, tag, done", d: "Give stars, add a tag like “served cold” or “great value”, and a line if you want. Ten seconds." },

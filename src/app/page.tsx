@@ -4,6 +4,7 @@ import { getCampusPulse, getLatestComments, getPlaces, getTodayMenuCards, getTop
 import { MEAL_LABEL, nextMealIST, weekdayIST } from "@/lib/menu";
 import { CATEGORY_TILES, FOOD_TILES, imageFor } from "@/lib/photos";
 import type { PlaceType } from "@/lib/types";
+import { MealTimeline } from "@/components/MealTimeline";
 import { HeroGrid } from "@/components/home/HeroGrid";
 import { SplitReveal } from "@/components/home/SplitReveal";
 import { MagneticLink } from "@/components/home/MagneticLink";
@@ -71,9 +72,10 @@ export default async function Home() {
       {menuCards.length > 0 && (
         <section className="mx-auto max-w-6xl pb-16 md:pb-24" aria-labelledby="today">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <div><p className="kicker">Right now</p><h2 id="today" className="h-section mt-2">On the menu today</h2></div>
+            <div><p className="kicker">Right now</p><h2 id="today" className="h-section mt-2">What&apos;s for the next meal</h2></div>
             <Link href="/places?type=mess" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:underline">Full week menus <IconArrow size={15} /></Link>
           </div>
+          <MealTimeline />
           <div className="grid gap-4 md:grid-cols-2">
             {menuCards.map((c) => (
               <div key={c.place.id} className="card p-5">

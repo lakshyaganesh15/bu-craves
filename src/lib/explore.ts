@@ -30,6 +30,8 @@ export interface ExploreFilters {
   ptype: PlaceType | "all";
   /** one outlet (place slug), or "all" */
   place?: string;
+  /** only dishes priced at or under this many rupees (dishes with no price are left out) */
+  maxPrice?: number | null;
 }
 
 export function filterAndSort(rows: ExploreRow[], q: string, f: ExploreFilters, sort: SortKey, min: number): ExploreRow[] {
@@ -40,7 +42,7 @@ export function filterAndSort(rows: ExploreRow[], q: string, f: ExploreFilters, 
   });
   return rows
     .filter((r) => matchesQuery(r, q))
-    .filter((r) => (f.category === "all" || r.category === f.category) && (f.pref === "all" || r.foodPref === f.pref) && (f.ptype === "all" || r.placeType === f.ptype) && (!f.place || f.place === "all" || r.placeSlug === f.place))
+    .filter((r) => (f.category === "all" || r.category === f.category) && (f.pref === "all" || r.foodPref === f.pref) && (f.ptype === "all" || r.placeType === f.ptype) && (!f.place || f.place === "all" || r.placeSlug === f.place) && (f.maxPrice == null || (r.price != null && r.price <= f.maxPrice)))
     .sort((a, b) => cmp(rank(a), rank(b)) || a.placeName.localeCompare(b.placeName));
 }
 

@@ -10,6 +10,7 @@ import { CallButton } from "@/components/CallButton";
 import { createClient } from "@/lib/supabase/server";
 import { feedFor } from "@/lib/kitchen";
 import { minutesIST, servingNowIST, weekdayIST } from "@/lib/menu";
+import { ShareButton } from "@/components/ShareButton";
 import { CrowdMeter } from "@/components/CrowdMeter";
 import { activeStatus, type OfficialStatus } from "@/lib/status";
 import { MealPlanner, type Plan } from "@/components/MealPlanner";
@@ -127,6 +128,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <p className="mt-2 text-sm font-semibold text-ink/50">{place.stats.review_count} student review{place.stats.review_count === 1 ? "" : "s"}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href={`/rate?place=${place.slug}`} className="btn btn-primary">Rate {place.name}</Link>
+            <ShareButton className="!min-h-12 !px-5 !text-base" text={`Check out ${place.name} on BU Craves${best ? `, best rated: ${best.name}` : ""}`} path={`/places/${place.slug}`} label="Share" />
             <a href="#ai-report" className="btn btn-ghost"><IconSpark size={16} className="text-brand" /> AI report</a>
             {zomatoUrl && <ZomatoButton url={zomatoUrl} name={place.name} />}
             {!zomatoUrl && phone && <CallButton phone={phone} name={place.name} />}

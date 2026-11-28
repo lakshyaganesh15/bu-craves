@@ -94,3 +94,13 @@ describe("Explore: outlet filter", () => {
 function mkRow(id: string, dishName: string, category: string, placeSlug: string, placeName: string, placeType: "mess" | "food_point" | "restaurant"): ExploreRow {
   return { dishId: id, dishName, category, price: 100, priceNote: null, foodPref: "veg", verified: false, placeSlug, placeName, placeType, reviewCount: 1, avgQuality: 5, avgDelivery: null, deliveryCount: 0, neverAgainCount: 0 };
 }
+
+describe("Explore: budget filter", () => {
+  it("keeps dishes at or under the budget and drops unpriced ones", () => {
+    const rows = [mkRow("a", "Shake", "Drinks", "b2b", "B2B", "food_point"), { ...mkRow("b", "Thali", "Main", "b2b", "B2B", "food_point"), price: 250 }, { ...mkRow("c", "Mystery", "Main", "b2b", "B2B", "food_point"), price: null }];
+    expect(filterAndSort(rows, "", { ...F, maxPrice: 100 }, "quality", 3).map((r) => r.dishName)).toEqual(["Shake"]);
+    expect(filterAndSort(rows, "", { ...F, maxPrice: 250 }, "quality", 3)).toHaveLength(2);
+    expect(filterAndSort(rows, "", { ...F, maxPrice: null }, "quality", 3)).toHaveLength(3);
+    expect(filterAndSort(rows, "", { ...F, place: "b2b", category: "Drinks", maxPrice: 100 }, "quality", 3)).toHaveLength(1);
+  });
+});

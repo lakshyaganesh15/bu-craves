@@ -10,6 +10,7 @@ import { ScoreRing } from "./ScoreRing";
 import { DishArt } from "./art/DishArt";
 import { IconArrow, IconSearch } from "./art/icons";
 import { fmtPrice, lovedByStudents, ratingState, type SortKey } from "@/lib/rating";
+import { ShareButton } from "./ShareButton";
 import { outletOptions, filterAndSort, matchesQuery, type ExploreRow } from "@/lib/explore";
 import { FOOD_PREF_LABEL, PLACE_TYPE_LABEL, type FoodPref, type PlaceType } from "@/lib/types";
 export type { ExploreRow };
@@ -38,22 +39,23 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
   const [pref, setPref] = useState<"all" | FoodPref>("all");
   const [ptype, setPtype] = useState<PlaceType | "all">(initialType ?? "all");
   const [place, setPlace] = useState("all");
+  const [budget, setBudget] = useState<number | null>(null);
 
   const [visible, setVisible] = useState(24);
   const needle = q.trim();
   const outlets = useMemo(() => outletOptions(rows).map((g) => ({ ...g, outlets: ptype === "all" || g.type === ptype ? g.outlets : [] })).filter((g) => g.outlets.length), [rows, ptype]);
   // Dish chips and their counts follow the search, the outlet, the place type and the veg filter, so "B2B" + "Drinks" works in two taps.
-  const matched = useMemo(() => rows.filter((r) => matchesQuery(r, q) && (place === "all" || r.placeSlug === place) && (ptype === "all" || r.placeType === ptype) && (pref === "all" || r.foodPref === pref)), [rows, q, place, ptype, pref]);
+  const matched = useMemo(() => rows.filter((r) => matchesQuery(r, q) && (place === "all" || r.placeSlug === place) && (ptype === "all" || r.placeType === ptype) && (pref === "all" || r.foodPref === pref) && (budget == null || (r.price != null && r.price <= budget))), [rows, q, place, ptype, pref, budget]);
   const categories = useMemo(() => {
     const m = new Map<string, number>();
     matched.forEach((r) => m.set(r.category, (m.get(r.category) ?? 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [matched]);
   const shown = useMemo(
-    () => filterAndSort(rows, q, { category, pref, ptype, place }, sort, min),
-    [rows, q, category, pref, ptype, place, sort, min],
+    () => filterAndSort(rows, q, { category, pref, ptype, place, maxPrice: budget }, sort, min),
+    [rows, q, category, pref, ptype, place, budget, sort, min],
   );
-  useEffect(() => setVisible(24), [q, category, pref, ptype, place, sort]);
+  useEffect(() => setVisible(24), [q, category, pref, ptype, place, budget, sort]);
   // A chosen dish type that the new selection does not have falls back to "All dishes" instead of showing nothing.
   useEffect(() => { if (category !== "all" && !categories.some(([c]) => c === category)) setCategory("all"); }, [categories, category]);
   // Picking a place type that does not include the chosen outlet clears the outlet.
@@ -110,7 +112,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
           <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Outlet</span>
           <label className="sr-only" htmlFor="explore-outlet">Choose an outlet</label>
           <select id="explore-outlet" value={place} onChange={(e) => { setPlace(e.target.value); setCategory("all"); }}
-            className="chip !min-h-10 max-w-full cursor-pointer appearance-none bg-paper pr-8 font-semibold" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2324211e' stroke-width='2'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right 12px center" }}>
+            className="chip !min-h-10 max-w-full cursor-pointer appearance-none bg-paper pr-10 font-semibold" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2324211e' stroke-width='2'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right 12px center" }}>
             <option value="all">All outlets</option>
             {outlets.map((g) => (
               <optgroup key={g.type} label={g.label}>
@@ -119,6 +121,12 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
             ))}
           </select>
           {place !== "all" && <button type="button" className="text-sm font-semibold text-brand underline" onClick={() => setPlace("all")}>Show all outlets</button>}
+        </div>
+        <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Budget">
+          <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Budget</span>
+          {([null, 100, 150, 250] as const).map((b) => (
+            <button key={String(b)} className="chip" aria-pressed={budget === b} onClick={() => { setBudget(b); setCategory("all"); }}>{b == null ? "Any price" : `Under ₹${b}`}</button>
+          ))}
         </div>
         {categories.length > 1 && (
           <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Category">
@@ -135,7 +143,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
 
       <div className="flex items-end justify-between" aria-live="polite">
         <h2 className="font-display text-2xl font-bold">
-          {needle ? <>“{needle}” <span className="text-ink/40">·</span> </> : <>{place !== "all" ? (outlets.flatMap((g) => g.outlets).find((o) => o.slug === place)?.name ?? "") : "All dishes"}{category !== "all" ? ` · ${category}` : ""} · </>}
+          {needle ? <>“{needle}” <span className="text-ink/40">·</span> </> : <>{place !== "all" ? (outlets.flatMap((g) => g.outlets).find((o) => o.slug === place)?.name ?? "") : "All dishes"}{category !== "all" ? ` · ${category}` : ""}{budget != null ? ` · under ₹${budget}` : ""} · </>}
           <span className="text-brand">{placesCount} place{placesCount === 1 ? "" : "s"}</span>
         </h2>
         <p className="text-sm text-ink/50">{shown.length} item{shown.length === 1 ? "" : "s"}</p>
@@ -202,7 +210,8 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   {loved && <LovedBadge />}
                   {r.neverAgainCount > 0 && !isRest && <NeverAgainBadge count={r.neverAgainCount} />}
                   {!r.verified && <span className="text-[11px] text-ink/35">unverified, editable</span>}
-                  <Link href={`/rate?place=${r.placeSlug}&dish=${r.dishId}`} className="btn btn-ghost !min-h-9 ml-auto !px-4 text-sm">Rate <IconArrow size={15} /></Link>
+                  <ShareButton className="ml-auto" text={`Try ${r.dishName} at ${r.placeName}${r.avgQuality != null && ratingState(r.reviewCount, min) === "ok" ? `, rated ${r.avgQuality.toFixed(1)}/5 by Bennett students` : ""} on BU Craves`} path={`/places/${r.placeSlug}`} />
+                  <Link href={`/rate?place=${r.placeSlug}&dish=${r.dishId}`} className="btn btn-ghost !min-h-9 !px-4 text-sm">Rate <IconArrow size={15} /></Link>
                 </div>
               </motion.li>
             );
