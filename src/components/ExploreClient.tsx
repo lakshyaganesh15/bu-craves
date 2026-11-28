@@ -164,7 +164,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus-within/card:opacity-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={hoverImg.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover/card:scale-110" />
-                    <span className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,252,245,.05),rgba(255,252,245,.6)_38%,#fffcf5_68%)]" />
+                    <span className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,252,245,.02),rgba(255,252,245,.14)_55%,rgba(255,252,245,.3))]" />
                   </span>
                 )}
                 {top && (
@@ -188,7 +188,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-cream p-3 ring-1 ring-line">
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-cream p-3 ring-1 ring-line transition-colors duration-300 group-hover/card:bg-cream/65 group-hover/card:ring-0">
                   <ScoreRing value={r.avgQuality} count={r.reviewCount} min={min} size={60} label="Food" />
                   {isRest && <ScoreRing value={r.avgDelivery} count={r.deliveryCount} min={min} size={60} label="Delivery" />}
                   <div className="ml-auto text-right">
@@ -198,7 +198,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg p-1.5 -mx-1.5 transition-colors duration-300 group-hover/card:bg-paper/85">
                   {loved && <LovedBadge />}
                   {r.neverAgainCount > 0 && !isRest && <NeverAgainBadge count={r.neverAgainCount} />}
                   {!r.verified && <span className="text-[11px] text-ink/35">unverified, editable</span>}
