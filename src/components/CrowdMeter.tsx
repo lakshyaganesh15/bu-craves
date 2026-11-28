@@ -1,0 +1,43 @@
+"use client";
+import { useState, useTransition } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
+import { reportCrowd } from "@/actions/campus";
+import { CROWD_LEVELS, crowdLabel } from "@/lib/crowd";
+
+/** Live crowd meter: the last 45 minutes of student reports, plus four buttons to add yours. */
+export function CrowdMeter({ placeId, slug, level, reports, loggedIn }: { placeId: string; slug: string; level: number | null; reports: number; loggedIn: boolean }) {
+  const router = useRouter();
+  const reduce = useReducedMotion();
+  const [msg, setMsg] = useState("");
+  const [pending, start] = useTransition();
+  const cur = crowdLabel(level);
+  function report(l: number) {
+    setMsg("");
+    start(async () => { const r = await reportCrowd(placeId, l); setMsg(r.ok ? "Thanks! Your report helps everyone." : r.error ?? "Could not save."); if (r.ok) router.refresh(); });
+  }
+  return (
+    <section className="card p-5" aria-labelledby="crowd-h">
+      <div className="flex items-center justify-between gap-3">
+        <div><p className="kicker">Right now</p><h2 id="crowd-h" className="font-display text-xl font-bold tracking-[-0.02em]">How crowded is it?</h2></div>
+        {cur ? <span className="rounded-full px-3 py-1 text-sm font-bold text-white" style={{ background: cur.color }}>{cur.label}</span> : <span className="rounded-full bg-ink/8 px-3 py-1 text-sm font-semibold text-ink/55">No reports yet</span>}
+      </div>
+      <div className="mt-4 grid grid-cols-4 gap-1.5" aria-hidden="true">
+        {CROWD_LEVELS.map((c) => (
+          <motion.span key={c.level} className="h-2.5 rounded-full" style={{ background: level && c.level <= level ? c.color : "rgba(36,33,30,.1)", transformOrigin: "left" }}
+            initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: c.level * 0.08, duration: 0.4 }} />
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-ink/55">{cur ? `${cur.hint} · based on ${reports} report${reports === 1 ? "" : "s"} in the last 45 minutes` : "Be the first to tell others how it looks."}</p>
+      <div className="mt-4">
+        {loggedIn ? (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Report the crowd">
+            {CROWD_LEVELS.map((c) => <button key={c.level} type="button" disabled={pending} onClick={() => report(c.level)} className="chip !min-h-9 !px-3 text-sm"><span className="h-2 w-2 rounded-full" style={{ background: c.color }} />{c.label}</button>)}
+          </div>
+        ) : <p className="text-sm text-ink/60"><Link href={`/login?next=/places/${slug}`} className="font-semibold text-brand underline">Log in</Link> to report how crowded it is.</p>}
+        {msg && <p role="status" className="mt-2 text-xs font-semibold text-ink/65">{msg}</p>}
+      </div>
+    </section>
+  );
+}

@@ -11,6 +11,9 @@ import { PLACE_TYPE_LABEL, type PlaceType } from "@/lib/types";
 import { Stars } from "@/components/Stars";
 import { feedFor } from "@/lib/kitchen";
 import { AiReportPanel } from "@/components/AiReportPanel";
+import { UpdatesEditor } from "@/components/UpdatesEditor";
+import { HeadcountPanel, type Headcount } from "@/components/HeadcountPanel";
+import type { OutletUpdate } from "@/components/YouSaidWeDid";
 import { DishForm, type AdminDish, type AdminPlace } from "@/components/AdminForms";
 import { MenuEditor, type AdminMenuItem } from "@/components/MenuEditor";
 import type { Meal } from "@/lib/menu";
@@ -47,6 +50,16 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
     supabase.from("dishes").select("id, place_id, name, category, price_inr, price_note, food_pref, verified, active").eq("place_id", place.id).order("name").limit(1000),
     supabase.from("menu_items").select("id, place_id, dish_id, weekday, meal, menu_date").eq("place_id", place.id).limit(1000),
   ]);
+
+  // Campus features (fail soft until supabase/campus_features.sql has been run).
+  const tomorrowIso = todayIST(new Date(Date.now() + 86400000));
+  const [{ data: updRows, error: updErr }, hcToday, hcTomorrow] = await Promise.all([
+    supabase.from("outlet_updates").select("id, issue, action, created_at").eq("place_id", place.id).order("created_at", { ascending: false }).limit(10),
+    place.type === "mess" ? supabase.rpc("meal_headcount", { p_place: place.id, p_date: todayIST() }) : Promise.resolve(null),
+    place.type === "mess" ? supabase.rpc("meal_headcount", { p_place: place.id, p_date: tomorrowIso }) : Promise.resolve(null),
+  ]);
+  const updates: OutletUpdate[] = updErr ? [] : ((updRows ?? []) as OutletUpdate[]);
+  const showHeadcount = place.type === "mess" && hcToday && hcTomorrow && !hcToday.error && !hcTomorrow.error;
 
   const ap: AdminPlace[] = [{ id: place.id, name: place.name, type: place.type as PlaceType, description: place.description, active: place.active }];
   const ad: AdminDish[] = (allDishes ?? []).map((d) => ({
@@ -110,6 +123,10 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
           <Link href="/kitchen/live" className="btn btn-dark">Go live</Link>
         </section>
       )}
+
+      {showHeadcount && <HeadcountPanel today={(hcToday!.data ?? {}) as Headcount} tomorrow={(hcTomorrow!.data ?? {}) as Headcount} todayLabel="Today" tomorrowLabel="Tomorrow" />}
+
+      {!updErr && <UpdatesEditor placeId={place.id} updates={updates} />}
 
       <div id="ai-report" className="scroll-mt-24"><AiReportPanel placeId={place.id} placeName={place.name} loggedIn /></div>
 

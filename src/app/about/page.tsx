@@ -10,7 +10,7 @@ import { Reveal, ScrollWords, SpotCard, Stagger, StaggerItem, StepLine } from "@
 
 export const metadata = {
   title: "About BU Craves",
-  description: "Why BU Craves exists and everything it does: ratings, today's mess menu, nearby restaurants, Ask Food AI, outlet dashboards, counter billing with review QR slips and the kitchen view.",
+  description: "Why BU Craves exists and everything it does: ratings, today's mess menu, nearby restaurants, Ask Food AI, outlet dashboards, counter billing with review QR slips, meal planning, a live crowd meter and the kitchen view.",
 };
 
 type Icon = typeof IconStar;
@@ -22,11 +22,14 @@ const FEATURES: { Icon: Icon; tag: string; title: string; text: string }[] = [
   { Icon: IconSpark, tag: "Students", title: "Ask Food AI", text: "Tell it what you crave: “spicy veg lunch under ₹150”. It suggests real dishes from real menus." },
   { Icon: IconSearch, tag: "Kitchens", title: "Reports for kitchens", text: "Every outlet gets anonymous feedback, its top complaints and an AI summary that sticks to the numbers." },
   { Icon: IconUser, tag: "Kitchens", title: "A login for every outlet", text: "Each manager edits their own menu and reads their own feedback. Nothing else, nobody else's." },
+  { Icon: IconFlag, tag: "Students", title: "Plan your meals", text: "Tell the mess if you'll eat or skip a meal. Kitchens cook the right amount, so less food is wasted." },
+  { Icon: IconCompass, tag: "Students", title: "Live crowd meter", text: "Quiet, busy or packed? See how crowded an outlet is right now and skip the queue." },
+  { Icon: IconHeart, tag: "Trust", title: "You said, we did", text: "Managers publish what students complained about and exactly what they changed." },
   { Icon: IconCheck, tag: "Kitchens", title: "Counter billing + QR slips", text: "Tap the order, print a 5 × 5 cm slip with a review QR, and see how many of each dish sold today." },
   { Icon: IconFlag, tag: "Trust", title: "Kitchen view", text: "A demo window into how food is prepared: live from a phone camera, only with permission, faces blurred, never recorded." },
   { Icon: IconCheck, tag: "Trust", title: "Honest by design", text: "Bennett emails only, anonymous reviews, three reviews before a rating counts, and managers can't rate themselves." },
 ];
-const TICKER = ["Rate in 10 seconds", "Today's mess menu", "Ask Food AI", "Nearby restaurants", "Kitchen view", "Counter billing", "Outlet dashboards", "Honest by design", "Made by students"];
+const TICKER = ["Rate in 10 seconds", "Today's mess menu", "Ask Food AI", "Nearby restaurants", "Kitchen view", "Counter billing", "Plan your meals", "Live crowd meter", "You said, we did", "Outlet dashboards", "Honest by design", "Made by students"];
 const STEPS = [
   { n: "01", t: "Pick the meal", d: "Choose where you ate and what you had. On the mess, you'll see only today's dishes, in the meal they were served." },
   { n: "02", t: "Tap, tag, done", d: "Give stars, add a tag like “served cold” or “great value”, and a line if you want. Ten seconds." },

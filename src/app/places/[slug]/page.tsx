@@ -9,13 +9,16 @@ import { ZomatoButton } from "@/components/ZomatoButton";
 import { CallButton } from "@/components/CallButton";
 import { createClient } from "@/lib/supabase/server";
 import { feedFor } from "@/lib/kitchen";
-import { servingNowIST, weekdayIST } from "@/lib/menu";
+import { minutesIST, servingNowIST, weekdayIST } from "@/lib/menu";
+import { CrowdMeter } from "@/components/CrowdMeter";
+import { MealPlanner, type Plan } from "@/components/MealPlanner";
+import { YouSaidWeDid, type OutletUpdate } from "@/components/YouSaidWeDid";
 import { isNegativeTag, tagLabel } from "@/lib/tags";
 import { MenuByDay } from "@/components/MenuByDay";
 import { PlaceDishes } from "@/components/PlaceDishes";
 import { lovedByStudents, fmtPrice, ratingState } from "@/lib/rating";
 import { PLACE_TYPE_LABEL } from "@/lib/types";
-import { timeAgo } from "@/lib/dates";
+import { timeAgo, todayIST } from "@/lib/dates";
 import { LovedBadge, NeverAgainBadge, FoodPrefMark } from "@/components/RatingLine";
 import { Stars } from "@/components/Stars";
 import { ScoreRing } from "@/components/ScoreRing";
@@ -59,6 +62,19 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   });
   const dateLabel = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
   const [ga, gb] = placeGradient(place.name, place.type);
+
+  // Campus features. Each query fails soft (empty) so the page still works before supabase/campus_features.sql has been run.
+  const sb = await createClient();
+  const todayIso = todayIST(), tomorrowIso = todayIST(new Date(Date.now() + 86400000));
+  const [crowdRes, updatesRes, rsvpRes] = await Promise.all([
+    isRestaurant ? Promise.resolve(null) : sb.rpc("crowd_now", { p_place: place.id }),
+    sb.from("outlet_updates").select("id, issue, action, created_at").eq("place_id", place.id).order("created_at", { ascending: false }).limit(6),
+    me && place.type === "mess" ? sb.from("meal_rsvps").select("meal_date, meal, plan").eq("place_id", place.id).eq("user_id", me.id) : Promise.resolve(null),
+  ]);
+  const crowd = crowdRes && !crowdRes.error && crowdRes.data ? (crowdRes.data as { level: number | null; reports: number }) : null;
+  const updates: OutletUpdate[] = updatesRes.error ? [] : ((updatesRes.data ?? []) as OutletUpdate[]);
+  const initialPlans: Record<string, Plan> = {};
+  for (const r of (rsvpRes && !rsvpRes.error ? rsvpRes.data ?? [] : []) as { meal_date: string; meal: string; plan: Plan }[]) initialPlans[`${r.meal_date}|${r.meal}`] = r.plan;
 
   // Tag summaries (anonymous, from the database): top issues / praise for the place, top tags per dish.
   const placeTags = new Map<string, number>();
@@ -111,6 +127,13 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           </div>
         </div>
       </header>
+
+      {!isRestaurant && (crowd || place.type === "mess") && (
+        <div className={`grid gap-4 ${crowd && place.type === "mess" ? "md:grid-cols-2" : ""}`}>
+          {crowd && <CrowdMeter placeId={place.id} slug={place.slug} level={crowd.level} reports={Number(crowd.reports)} loggedIn={!!me} />}
+          {place.type === "mess" && <MealPlanner placeId={place.id} slug={place.slug} today={todayIso} tomorrow={tomorrowIso} nowMinutes={minutesIST()} initial={initialPlans} loggedIn={!!me} />}
+        </div>
+      )}
 
       {/* Highlights */}
       <section className="grid gap-4 sm:grid-cols-2" aria-label="Dish highlights">
@@ -197,6 +220,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <KitchenView feed={feedFor(place.slug)!} loggedIn={!!me} />
         </section>
       )}
+
+      <YouSaidWeDid updates={updates} placeName={place.name} />
 
       {/* Recent reviews */}
       <section aria-labelledby="reviews">
