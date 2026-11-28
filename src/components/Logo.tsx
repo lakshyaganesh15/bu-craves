@@ -31,7 +31,7 @@ function Bomb() {
 }
 
 /** The wordmark with its bomb and burst. The bomb and particles only show during the intro. */
-function Wordmark() {
+function Wordmark({ fx }: { fx: boolean }) {
   return (
     <span className="bc2-word" aria-hidden="true">
       <span className="bc2-tile">
@@ -40,11 +40,11 @@ function Wordmark() {
           style={{ ["--i" as string]: i, ["--s" as string]: s, transform: `translateY(${y}px) rotate(${r}deg)`, fontSize: `calc(22px * ${s})` }}>{ch}</span>
       ))}
       </span>
-      <span className="bc2-fx">
+      {fx && <span className="bc2-fx">
         <span className="bc2-flash" /><span className="bc2-shock" />
         <span className="bc2-bomb"><Bomb /></span>
         {BURST.map(([dx, dy, sz, c], i) => <i key={i} className="bc2-p" style={{ ["--dx" as string]: `${dx}px`, ["--dy" as string]: `${dy}px`, width: sz, height: sz, background: c, ["--k" as string]: i }} />)}
-      </span>
+      </span>}
     </span>
   );
 }
@@ -60,16 +60,23 @@ export function LogoMark({ size = 2, className = "" }: { size?: number; classNam
  */
 export function Logo({ className = "", light = false, animated = false }: { className?: string; light?: boolean; animated?: boolean }) {
   const [run, setRun] = useState(0);
+  const [fx, setFx] = useState(animated); // bomb + confetti exist only while the intro plays, then they are removed
+  useEffect(() => {
+    if (!animated) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setFx(false); return; }
+    const hide = setTimeout(() => setFx(false), 2800);
+    return () => clearTimeout(hide);
+  }, [animated, run]);
   useEffect(() => {
     if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => { if (document.visibilityState === "visible") setRun((r) => r + 1); }, 30000);
+    const t = setInterval(() => { if (document.visibilityState === "visible") { setFx(true); setRun((r) => r + 1); } }, 30000);
     return () => clearInterval(t);
   }, [animated]);
   return (
     <span className={`bc2 ${animated ? "bc2-anim" : ""} ${light ? "bc2-light" : ""} inline-flex items-center ${className}`} data-ambient={animated ? "" : undefined}>
       <span key={run} className="bc2-run inline-flex items-center">
         <span className="bc2-chef"><LogoMark /></span>
-        <Wordmark />
+        <Wordmark fx={fx} />
       </span>
       <span className="sr-only">BU Craves</span>
     </span>
