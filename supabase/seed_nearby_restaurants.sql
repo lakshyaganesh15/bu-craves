@@ -47,7 +47,11 @@ with r(slug, name, url, phone) as (values
   ('the-burger-club', 'The Burger Club', 'https://www.zomato.com/ncr/the-burger-club-phi-3-greater-noida/order', null::text),
   ('king-burger-caf', 'King Burger Café', 'https://www.zomato.com/ncr/king-burger-cafe-2-sigma-4-greater-noida/order', null::text),
   ('shaam-cafe-and-bistro', 'Shaam Café and Bistro', 'https://www.zomato.com/ncr/shaam-cafe-bistro-sigma-4-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gTWFsYWkgQ2hhYXAiLCJkaXNoX2lkcyI6WyI2MjcwNiJdLCJjdWlzaW5lX2lkcyI6W119fQ%3D%3D', null::text),
-  ('dostana-dhaba', 'Dostana Dhaba', 'https://www.zomato.com/ncr/dostana-dhabha-restaurant-sigma-3-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gQWZnaGFuaSBDaGlja2VuIiwiZGlzaF9pZHMiOlsiNTU0NDQiXSwiY3Vpc2luZV9pZHMiOltdfX0%3D', null::text)
+  ('dostana-dhaba', 'Dostana Dhaba', 'https://www.zomato.com/ncr/dostana-dhabha-restaurant-sigma-3-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gQWZnaGFuaSBDaGlja2VuIiwiZGlzaF9pZHMiOlsiNTU0NDQiXSwiY3Vpc2luZV9pZHMiOltdfX0%3D', null::text),
+  ('baap-of-rolls', 'Baap Of Rolls', 'https://www.zomato.com/ncr/baap-of-rolls-alpha-1-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gS2FhdGhpIFJvbGxzIiwiZGlzaF9pZHMiOlsiNjI5MjciXSwiY3Vpc2luZV9pZHMiOltdfX0%3D', null::text),
+  ('col-kathi-rolls', 'Col-Kathi Rolls', 'https://www.zomato.com/ncr/col-kathi-rolls-phi-2-greater-noida/order', null::text),
+  ('night-food-xprs', 'Night Food Xprs', 'https://www.zomato.com/night-food-xprs-1/order', null::text),
+  ('singh-kitchen', 'Singh Kitchen', 'https://www.zomato.com/ncr/singh-kitchen-phi-4-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gUm9sbHMiLCJkaXNoX2lkcyI6WyI1NjY5MSJdLCJjdWlzaW5lX2lkcyI6W119fQ%3D%3D', null::text)
 )
 insert into public.places (slug, name, type, description, external_source, external_url, contact_phone)
 select slug, name, 'restaurant', 'Outside restaurant delivering to the campus.', case when url is null then null else 'Zomato' end, url, phone from r
@@ -105,7 +109,12 @@ with d(slug, item, cuisine, pref, ord) as (values
   ('moti-mahal', 'Tandoori Starters', 'Tandoori', 'unspecified', 2),
   ('raja-hotel-and-restaurant', 'Tandoori Starters', 'Tandoori', 'unspecified', 3),
   ('shaam-cafe-and-bistro', 'Tandoori Starters', 'Tandoori', 'unspecified', 4),
-  ('dostana-dhaba', 'Tandoori Starters', 'Tandoori', 'unspecified', 5)
+  ('dostana-dhaba', 'Tandoori Starters', 'Tandoori', 'unspecified', 5),
+  ('baap-of-rolls', 'Kathi Rolls', 'Kathi Rolls', 'unspecified', 1),
+  ('col-kathi-rolls', 'Kathi Rolls', 'Kathi Rolls', 'unspecified', 2),
+  ('night-food-xprs', 'Kathi Rolls', 'Kathi Rolls', 'unspecified', 3),
+  ('singh-kitchen', 'Kathi Rolls', 'Kathi Rolls', 'unspecified', 4),
+  ('dostana-dhaba', 'Kathi Rolls', 'Kathi Rolls', 'unspecified', 5)
 )
 insert into public.dishes (place_id, name, category, food_pref, verified, price_inr, display_order)
 select p.id, d.item, d.cuisine, d.pref, false, null, d.ord from d join public.places p on p.slug = d.slug

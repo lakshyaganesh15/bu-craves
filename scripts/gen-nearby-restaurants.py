@@ -3,7 +3,7 @@
 ITEM = {  # cuisine -> the comparable item every restaurant of that cuisine gets (so they can be compared on /nearby)
   "North Indian": "North Indian Meal", "Tandoori": "Tandoori Starters", "Pizza": "Pizza", "Momos": "Momos",
   "Cakes, Waffles & Pancakes": "Cakes & Waffles", "South Indian": "Dosa & Idli", "Indian Sweets": "Indian Sweets",
-  "Biryani": "Biryani", "Burger": "Burger",
+  "Biryani": "Biryani", "Burger": "Burger", "Kathi Rolls": "Kathi Rolls",
 }
 FOOD_PREF = {"Indian Sweets": "veg", "South Indian": "veg", "Cakes, Waffles & Pancakes": "veg"}
 q = lambda s: "'" + s.replace("'", "''") + "'"

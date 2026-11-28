@@ -12,7 +12,7 @@ describe("supplied cuisine photos", () => {
   it("recognises biryani spellings and nothing else", () => {
     expect(cuisineKey("Hyderabadi Chicken Biryani")).toBe("biryani");
     expect(cuisineKey("Veg Biriyani")).toBe("biryani");
-    expect(cuisineKey("Paneer Roll")).toBeNull();
+    expect(cuisineKey("Pasta Alfredo")).toBeNull();
   });
   it("keeps diets honest: veg and egg dishes never get meat photos, non-veg never gets the veg one", () => {
     expect(cuisinePhotos("biryani", "md", "veg").every((p) => p.diet === "veg" || p.diet === "any")).toBe(true);
@@ -157,5 +157,18 @@ describe("tandoori photos (4 meat, 1 veg)", () => {
     expect(cuisinePhotos("tandoori", "md", "unspecified", "Tandoori Platter").map((p) => p.n)).toEqual([4]); // diet unknown: veg only
     expect(cuisinePhotos("tandoori", "md", "unspecified", "Chicken Seekh Kebab").map((p) => p.n).sort()).toEqual([1, 2, 5]);
     expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("Tandoori Starters", i)?.src)).size).toBe(5);
+  });
+});
+
+describe("kathi roll photos", () => {
+  it("kathi roll dishes use them; spring rolls and cream rolls do not; veg rolls never get the chicken one", () => {
+    expect(cuisineKey("Chicken Kathi Roll")).toBe("kathi-rolls");
+    expect(cuisineKey("Paneer Roll")).toBe("kathi-rolls");
+    expect(cuisineKey("Veg Spring Roll")).toBeNull();
+    expect(cuisineKey("Cream Roll")).toBeNull();
+    expect(cuisineKey("Kathi Rolls", "label")).toBe("kathi-rolls");
+    expect(cuisinePhotos("kathi-rolls", "md", "veg", "Paneer Kathi Roll").map((p) => p.n)).not.toContain(2);
+    expect(cuisinePhotos("kathi-rolls", "md", "non_veg", "Chicken Kathi Roll").map((p) => p.n)).not.toContain(1);
+    expect(new Set([0, 1, 2, 3].map((i) => rotateCuisinePhoto("Kathi Rolls", i)?.src)).size).toBe(4);
   });
 });

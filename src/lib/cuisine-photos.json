@@ -277,6 +277,34 @@
         }
       ],
       "unknownDiet": "veg"
+    },
+    {
+      "key": "kathi-rolls",
+      "match": "kathi|frankie|(chicken|paneer|egg|veg|mutton|aloo|soya|mushroom|schezwan|double egg|mixed)\\s+(kathi\\s+)?(roll|wrap)s?\\b",
+      "label": "kathi|roll|wrap|frankie",
+      "alt": "Kathi rolls",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "veg",
+          "tags": "paneer|soya|mushroom|veg"
+        },
+        {
+          "n": 2,
+          "diet": "meat",
+          "tags": "chicken|butter|egg|mutton"
+        },
+        {
+          "n": 3,
+          "diet": "any"
+        },
+        {
+          "n": 4,
+          "diet": "veg",
+          "tags": "veg|aloo|mixed|paneer"
+        }
+      ],
+      "unknownDiet": "veg"
     }
   ]
 }
