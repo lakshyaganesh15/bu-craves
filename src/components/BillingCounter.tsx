@@ -6,7 +6,7 @@ import QRCode from "qrcode";
 import { createBill, type CreatedBill } from "@/actions/billing";
 import { BillSlip, inr } from "./BillSlip";
 import { buildEscPos } from "@/lib/escpos";
-import { connectSerial, connectUsb, printerSupport, type PrinterConn } from "@/lib/printer";
+import { connectDemo, connectSerial, connectUsb, printerSupport, type PrinterConn } from "@/lib/printer";
 
 export interface BillDish { id: string; name: string; category: string; price: number; pref: string }
 export interface DaySummary { bills: number; revenue: number; items: { name: string; qty: number; bills: number }[] }
@@ -33,6 +33,7 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
     try { setPrinter(await (kind === "usb" ? connectUsb() : connectSerial())); }
     catch (e) { const m = e instanceof Error ? e.message : ""; setPMsg(/no device selected|cancel|aborted|No port selected/i.test(m) ? "" : /claim|access denied|busy/i.test(m) ? "Your computer is holding that printer. Close other apps using it, or use the normal print option." : m || "Could not connect."); }
   }
+  const [sent, setSent] = useState("");
   async function disconnect() { await printer?.close(); setPrinter(null); }
 
   const rateUrl = `${siteUrl.replace(/\/$/, "")}/rate?place=${place.slug}`;
@@ -62,6 +63,7 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
     try {
       await printer.send(buildEscPos({ no: bill.no, at: bill.at, total: bill.total, place: place.name, items: bill.items, rateUrl }));
       setPMsg("");
+      if (printer.kind === "demo") { setSent("Sent to the demo printer. A real printer would now print the slip."); setTimeout(() => setSent(""), 4000); }
     } catch { setPMsg("The printer did not respond. Check it is on and in range, reconnect it, or use the normal print dialog."); setPrinter(null); }
   }
   const max = Math.max(1, ...day.items.map((i) => i.qty));
@@ -110,6 +112,7 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
               {printer ? <button type="button" className="btn btn-ghost !min-h-9 !px-3 text-sm" onClick={disconnect}>Disconnect</button> : (
                 <div className="flex gap-2">
                   {support.usb && <button type="button" className="btn btn-dark !min-h-9 !px-3 text-sm" onClick={() => connect("usb")}>Connect USB printer</button>}
+                  <button type="button" className="btn btn-ghost !min-h-9 !px-3 text-sm" onClick={() => setPrinter(connectDemo((n) => setSent(`Sent ${n} bytes to the demo printer. A real printer would now print the slip.`)))}>Use demo printer</button>
                   {support.serial && <button type="button" className="btn btn-ghost !min-h-9 !px-3 text-sm" onClick={() => connect("serial")}>Connect Bluetooth</button>}
                 </div>
               )}
@@ -119,6 +122,7 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
                 ? "Works with standard ESC/POS thermal slip printers (the common 58 mm USB and Bluetooth ones). The slip is sent straight to the printer, so no printer driver is needed. Use Chrome or Edge on a computer or Android phone."
                 : "This browser can't talk to printers directly. Open BU Craves in Chrome or Edge for one-tap printing, or use Print bill below, which uses your computer's own printer driver."}
             </p>
+            {sent && <p role="status" className="mt-2 text-xs font-semibold text-leaf">{sent}</p>}
             {pMsg && <p role="alert" className="mt-2 text-xs font-semibold text-red-700">{pMsg}</p>}
           </div>
 
@@ -158,7 +162,7 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
                   <button type="button" className="btn flex-1" onClick={() => void printBill()}>{printer ? `Print bill on ${printer.name}` : "Print bill (5 × 5 cm)"}</button>
                   <button type="button" className="btn btn-ghost !text-cream" onClick={() => setBill(null)}>New order</button>
                 </div>
-                <p className="mt-2 text-xs text-cream/50">{printer ? "Sent straight to your slip printer, no dialog." : "No printer connected: this opens your computer's print dialog. Choose your slip printer, paper 50 × 50 mm, margins none."}</p>
+                <p className="mt-2 text-xs text-cream/50">{printer ? (printer.kind === "demo" ? "Demo mode: shows the flow without a real printer." : "Sent straight to your slip printer, no dialog.") : "No printer connected: this opens your computer's print dialog. Choose your slip printer, paper 50 × 50 mm, margins none."}</p>
               </motion.div>
             )}
           </AnimatePresence>
