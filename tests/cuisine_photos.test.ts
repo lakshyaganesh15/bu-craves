@@ -35,7 +35,7 @@ describe("supplied cuisine photos", () => {
     expect(rotateCuisinePhoto("Biryani", 0)?.src).not.toBe(rotateCuisinePhoto("Biryani", 1)?.src);
     expect(rowPhoto("Biryani", 5)?.src).toBe(rowPhoto("Biryani", 1)?.src); // 4 photos: 5 wraps to 1
     expect(cuisinePool("Biryani").slice(0, 4).every((p) => p.src.startsWith("/cuisines/"))).toBe(true);
-    expect(cuisinePool("Burger").length).toBeGreaterThan(0); // other cuisines keep working
+    expect(cuisinePool("Momos").length).toBeGreaterThan(0); // other cuisines keep working
   });
 });
 
@@ -57,7 +57,7 @@ describe("south indian photos", () => {
   it("biryani and south indian do not steal each other's labels", () => {
     expect(cuisineKey("Biryani", "label")).toBe("biryani");
     expect(cuisineKey("South Indian", "label")).toBe("south-indian");
-    expect(cuisineKey("Burger", "label")).toBeNull();
+    expect(cuisineKey("Momos", "label")).toBeNull();
   });
 });
 
@@ -75,5 +75,23 @@ describe("pizza photos", () => {
     expect(cuisineKey("Pizza", "label")).toBe("pizza");
     expect(imageFor("Pizza", "Margherita Pizza", "landscape", "veg").src).toBe("/cuisines/pizza-3-lg.webp");
     expect(new Set([0, 1, 2, 3].map((i) => rotateCuisinePhoto("Pizza", i)?.src)).size).toBe(4);
+  });
+});
+
+describe("burger photos (all meat photos)", () => {
+  it("a veg or unknown-diet burger never gets a meat photo; known non-veg ones do", () => {
+    expect(cuisineKey("Classic Veggie Burger")).toBe("burger");
+    expect(cuisinePhotos("burger", "md", "veg")).toEqual([]);
+    expect(cuisinePhotos("burger", "md", "unspecified", "Crunchy Paneer Burger")).toEqual([]);
+    expect(cuisinePhotos("burger", "md", "unspecified", "Retro Aloo Tikki Burger")).toEqual([]);
+    expect(cuisinePhotos("burger", "md", "unspecified", "Maharaja Burger")).toEqual([]); // diet unknown: play safe
+    expect(cuisinePhotos("burger", "md", "non_veg").length).toBe(4);
+    expect(cuisinePhotos("burger", "md", "unspecified", "Chicken Burger").length).toBeGreaterThan(0);
+    expect(cuisinePhotos("burger", "md", "unspecified", "BBQ Bacon Burger").map((p) => p.n)).toEqual([4]);
+  });
+  it("imageFor keeps a stock photo for veg burgers, and the cuisine label still rotates all four", () => {
+    expect(imageFor("Burger", "Classic Veggie Burger", "portrait", "veg").src).not.toContain("/cuisines/burger");
+    expect(imageFor("Burger", "Chicken Burger", "portrait", "non_veg").src).toContain("/cuisines/burger-");
+    expect(new Set([0, 1, 2, 3].map((i) => rotateCuisinePhoto("Burger", i)?.src)).size).toBe(4);
   });
 });

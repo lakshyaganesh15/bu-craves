@@ -4,7 +4,7 @@ import data from "./cuisine-photos.json";
 import type { FoodPref } from "./types";
 
 type Diet = "veg" | "egg" | "meat" | "any";
-interface Entry { key: string; match: string; label?: string; alt: string; photos: { n: number; diet: Diet; tags?: string; strict?: boolean }[] }
+interface Entry { key: string; match: string; label?: string; unknownDiet?: Diet; alt: string; photos: { n: number; diet: Diet; tags?: string; strict?: boolean }[] }
 // `match` decides which DISH names get these photos (kept narrow so an idli never shows a dosa); `label` is wider and decides which Nearby cuisine labels do.
 const CUISINES = (data.cuisines as Entry[]).map((c) => ({ ...c, re: new RegExp(c.match, "i"), labelRe: new RegExp(c.label ?? c.match, "i") }));
 
@@ -32,7 +32,9 @@ function dietFromName(name: string): Diet {
 export function cuisinePhotos(key: string, size: PhotoSize = "md", pref: FoodPref | Diet = "unspecified", name = ""): CuisinePhoto[] {
   const c = CUISINES.find((x) => x.key === key);
   if (!c) return [];
-  const want: Diet = pref === "veg" ? "veg" : pref === "egg" ? "egg" : pref === "non_veg" || pref === "meat" ? "meat" : dietFromName(name);
+  let want: Diet = pref === "veg" ? "veg" : pref === "egg" ? "egg" : pref === "non_veg" || pref === "meat" ? "meat" : dietFromName(name);
+  // For dishes whose diet cannot be told (most campus burgers are veg), play safe: never show a meat photo unless the dish is known to be non-veg.
+  if (want === "any" && name && c.unknownDiet) want = c.unknownDiet;
   let photos = c.photos;
   if (name) {
     const tagged = photos.filter((p) => p.tags && new RegExp(p.tags, "i").test(name));
@@ -40,8 +42,7 @@ export function cuisinePhotos(key: string, size: PhotoSize = "md", pref: FoodPre
   }
   const all = photos.map((p) => ({ src: url(c.key, p.n, size), alt: `${c.alt} (illustrative photo)`, diet: p.diet, n: p.n, key: c.key }));
   if (want === "any") return all;
-  const fit = all.filter((p) => p.diet === want || p.diet === "any");
-  return fit.length ? fit : all;
+  return all.filter((p) => p.diet === want || p.diet === "any"); // no suitable photo: empty, so the caller falls back to a stock photo of the right diet
 }
 
 /** One photo for a dish: stable for the same name, different across different names. null when no photo of that cuisine exists. */

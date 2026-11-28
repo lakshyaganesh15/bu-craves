@@ -21,6 +21,9 @@ export const CHIP_SLOTS = ["116", "11", "04", "32"] as const;
 
 /** Photo for a Nearby cuisine label: the normal dish matcher first, then a hand-picked fallback for labels it does not know. */
 export function cuisinePhoto(label: string, shape: "portrait" | "landscape" = "portrait"): { src: string } | null {
+  const ck = cuisineKey(label, "label");
+  const own = ck ? cuisinePhotos(ck, shape === "portrait" ? "md" : "lg") : [];
+  if (own.length) return { src: own[0].src };
   const img = imageFor("", label, shape);
   if (img.kind === "photo") return { src: img.src };
   const slot = /sweet|mithai|dessert/i.test(label) ? "32" : /tandoori|kebab|tikka|starter|grill/i.test(label) ? "118" : null;

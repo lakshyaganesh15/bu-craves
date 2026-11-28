@@ -80,6 +80,33 @@
           "tags": "keema|mince|chicken|bbq|meat|non.?veg"
         }
       ]
+    },
+    {
+      "key": "burger",
+      "match": "burger",
+      "label": "burger",
+      "alt": "Burger",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "meat"
+        },
+        {
+          "n": 2,
+          "diet": "meat",
+          "tags": "fries|meal|combo"
+        },
+        {
+          "n": 3,
+          "diet": "meat"
+        },
+        {
+          "n": 4,
+          "diet": "meat",
+          "tags": "bacon|bbq"
+        }
+      ],
+      "unknownDiet": "veg"
     }
   ]
 }
