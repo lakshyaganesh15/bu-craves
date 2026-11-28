@@ -5,6 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import QRCode from "qrcode";
 import { createBill, type CreatedBill } from "@/actions/billing";
 import { BillSlip, inr } from "./BillSlip";
+import { buildEscPos } from "@/lib/escpos";
+import { connectSerial, connectUsb, printerSupport, type PrinterConn } from "@/lib/printer";
 
 export interface BillDish { id: string; name: string; category: string; price: number; pref: string }
 export interface DaySummary { bills: number; revenue: number; items: { name: string; qty: number; bills: number }[] }
@@ -22,11 +24,21 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
   const [error, setError] = useState("");
   const [auto, setAuto] = useState(false);
   const [pending, start] = useTransition();
+  const [printer, setPrinter] = useState<PrinterConn | null>(null);
+  const [pMsg, setPMsg] = useState("");
+  const [support, setSupport] = useState({ usb: false, serial: false });
+  useEffect(() => { setSupport(printerSupport()); }, []);
+  async function connect(kind: "usb" | "serial") {
+    setPMsg("");
+    try { setPrinter(await (kind === "usb" ? connectUsb() : connectSerial())); }
+    catch (e) { const m = e instanceof Error ? e.message : ""; setPMsg(/no device selected|cancel|aborted|No port selected/i.test(m) ? "" : /claim|access denied|busy/i.test(m) ? "Your computer is holding that printer. Close other apps using it, or use the normal print option." : m || "Could not connect."); }
+  }
+  async function disconnect() { await printer?.close(); setPrinter(null); }
 
   const rateUrl = `${siteUrl.replace(/\/$/, "")}/rate?place=${place.slug}`;
   const host = rateUrl.replace(/^https?:\/\//, "").split("/")[0];
   useEffect(() => { QRCode.toDataURL(rateUrl, { margin: 0, width: 280, errorCorrectionLevel: "M" }).then(setQr).catch(() => setQr(null)); }, [rateUrl]);
-  useEffect(() => { if (bill && auto && qr) { const t = setTimeout(() => window.print(), 1300); return () => clearTimeout(t); } }, [bill, auto, qr]);
+  useEffect(() => { if (bill && auto && qr) { const t = setTimeout(() => void printBill(), 1300); return () => clearTimeout(t); } }, [bill, auto, qr]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cats = useMemo(() => ["All", ...[...new Set(dishes.map((d) => d.category))]], [dishes]);
   const shown = dishes.filter((d) => (cat === "All" || d.category === cat) && d.name.toLowerCase().includes(q.trim().toLowerCase()));
@@ -43,6 +55,14 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
       if (!r.ok) { setError(r.error); return; }
       setBill(r.bill); setCart({}); router.refresh();
     });
+  }
+  async function printBill() {
+    if (!bill) return;
+    if (!printer) { window.print(); return; }
+    try {
+      await printer.send(buildEscPos({ no: bill.no, at: bill.at, total: bill.total, place: place.name, items: bill.items, rateUrl }));
+      setPMsg("");
+    } catch { setPMsg("The printer did not respond. Check it is on and in range, reconnect it, or use the normal print dialog."); setPrinter(null); }
   }
   const max = Math.max(1, ...day.items.map((i) => i.qty));
   const slip = bill ? { no: bill.no, at: bill.at, total: bill.total, items: bill.items } : null;
@@ -82,6 +102,26 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
 
         {/* ORDER + SLIP */}
         <section className="space-y-4" aria-label="Current order">
+          <div className="card p-4 sm:p-5" aria-label="Printer">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${printer ? "bg-leaf" : "bg-ink/25"}`} aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold">Printer</h2>
+                <span className="text-sm text-ink/55">{printer ? `Connected: ${printer.name}` : "Not connected"}</span></div>
+              {printer ? <button type="button" className="btn btn-ghost !min-h-9 !px-3 text-sm" onClick={disconnect}>Disconnect</button> : (
+                <div className="flex gap-2">
+                  {support.usb && <button type="button" className="btn btn-dark !min-h-9 !px-3 text-sm" onClick={() => connect("usb")}>Connect USB printer</button>}
+                  {support.serial && <button type="button" className="btn btn-ghost !min-h-9 !px-3 text-sm" onClick={() => connect("serial")}>Connect Bluetooth</button>}
+                </div>
+              )}
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-ink/60">
+              {support.usb || support.serial
+                ? "Works with standard ESC/POS thermal slip printers (the common 58 mm USB and Bluetooth ones). The slip is sent straight to the printer, so no printer driver is needed. Use Chrome or Edge on a computer or Android phone."
+                : "This browser can't talk to printers directly. Open BU Craves in Chrome or Edge for one-tap printing, or use Print bill below, which uses your computer's own printer driver."}
+            </p>
+            {pMsg && <p role="alert" className="mt-2 text-xs font-semibold text-red-700">{pMsg}</p>}
+          </div>
+
           <div className="card p-4 sm:p-5">
             <div className="flex items-baseline justify-between"><h2 className="font-display text-xl font-bold">Current order</h2><span className="text-sm text-ink/50">{count} item{count === 1 ? "" : "s"}</span></div>
             {lines.length === 0 ? <p className="mt-3 text-sm text-ink/55">Tap a dish to start the bill.</p> : (
@@ -115,10 +155,10 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
                   </motion.div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <button type="button" className="btn flex-1" onClick={() => window.print()}>Print slip (5 × 5 cm)</button>
+                  <button type="button" className="btn flex-1" onClick={() => void printBill()}>{printer ? `Print bill on ${printer.name}` : "Print bill (5 × 5 cm)"}</button>
                   <button type="button" className="btn btn-ghost !text-cream" onClick={() => setBill(null)}>New order</button>
                 </div>
-                <p className="mt-2 text-xs text-cream/50">In the print dialog choose your slip printer and set the paper size to 50 × 50 mm, margins none.</p>
+                <p className="mt-2 text-xs text-cream/50">{printer ? "Sent straight to your slip printer, no dialog." : "No printer connected: this opens your computer's print dialog. Choose your slip printer, paper 50 × 50 mm, margins none."}</p>
               </motion.div>
             )}
           </AnimatePresence>
