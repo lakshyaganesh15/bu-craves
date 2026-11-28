@@ -5,6 +5,7 @@
 import manifest from "./photo-manifest.json";
 import { artKey } from "@/components/art/DishArt";
 import type { FoodPref } from "./types";
+import { pickCuisinePhoto } from "./cuisine-photos";
 
 export interface FoodTile { src: string; label: string; kind: "illustration" | "photo" }
 
@@ -44,6 +45,9 @@ export function slotsFor(name: string, pref: FoodPref = "unspecified"): string[]
 
 /** Best photo for a dish, or a pixel illustration when no photo fits. `pref` keeps meat photos off veg dishes and veg-only photos off non-veg ones. */
 export function imageFor(category: string, name: string, shape: "portrait" | "landscape" = "portrait", pref: FoodPref = "unspecified"): FoodTile {
+  // Real supplied photos for a whole cuisine (e.g. biryani) take priority and rotate by dish name, so outlets do not all show the same picture.
+  const custom = pickCuisinePhoto(name, pref, shape === "portrait" ? "md" : "lg");
+  if (custom) return { src: custom.src, label: `${name} (illustrative photo)`, kind: "photo" };
   for (const slot of slotsFor(name, pref)) {
     const e = M[slot];
     if (e) return { src: shape === "portrait" ? e.portrait : e.landscape, label: `${name} (illustrative photo)`, kind: "photo" };

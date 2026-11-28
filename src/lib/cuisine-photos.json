@@ -1,0 +1,15 @@
+{
+  "cuisines": [
+    {
+      "key": "biryani",
+      "match": "bi?r(i?y|i)ani",
+      "alt": "Biryani",
+      "photos": [
+        { "n": 1, "diet": "veg" },
+        { "n": 2, "diet": "meat" },
+        { "n": 3, "diet": "egg" },
+        { "n": 4, "diet": "meat" }
+      ]
+    }
+  ]
+}

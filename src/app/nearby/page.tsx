@@ -8,7 +8,7 @@ import { fmtPrice, toNum } from "@/lib/rating";
 import { IconArrow } from "@/components/art/icons";
 import { ZomatoButton } from "@/components/ZomatoButton";
 import { CallButton } from "@/components/CallButton";
-import { cuisinePhoto, cuisinePool } from "@/lib/craving";
+import { cuisinePhoto, cuisinePool, rowPhoto } from "@/lib/craving";
 import { BounceCards } from "@/components/food/BounceCards";
 import { FoodBackdrop } from "@/components/food/FoodBackdrop";
 import { monogram } from "@/lib/monogram";
@@ -90,9 +90,15 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
             {rows.map((r, i) => (
               <li key={r.dishId} className="reveal card grid gap-4 !bg-paper/90 p-5 backdrop-blur-sm md:grid-cols-[1.3fr_1fr_1fr_1fr] md:items-center" style={{ ["--i" as string]: Math.min(i, 8) }}>
                 <div className="flex items-center gap-4">
-                  {(() => { const m = monogram(r.placeName); return (
-                    <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold text-white shadow-sm ring-1 ring-black/5 sm:flex" style={{ background: `linear-gradient(135deg, ${m.from}, ${m.to})` }} aria-hidden="true">{m.letters}</span>
-                  ); })()}
+                  {(() => {
+                    const ph = rowPhoto(label, i);
+                    if (ph) return (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={ph.src} alt="" width={56} height={56} loading="lazy" decoding="async" className="hidden h-14 w-14 shrink-0 rounded-full object-cover shadow-sm ring-1 ring-black/5 sm:block" />
+                    );
+                    const m = monogram(r.placeName);
+                    return <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold text-white shadow-sm ring-1 ring-black/5 sm:flex" style={{ background: `linear-gradient(135deg, ${m.from}, ${m.to})` }} aria-hidden="true">{m.letters}</span>;
+                  })()}
                   <div>
                   <div className="flex items-center gap-2">
                     {i === 0 && r.overall != null && <span className="font-pixel rounded bg-brand px-2 py-0.5 text-[10px] text-cream">Students&apos; pick</span>}

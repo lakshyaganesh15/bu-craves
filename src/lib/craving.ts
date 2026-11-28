@@ -1,6 +1,7 @@
 // Real food photos picked by hand for the "craving" decorations (Ask AI and Nearby pages). Slot numbers match src/lib/photo-manifest.json.
 import manifest from "./photo-manifest.json";
 import { imageFor } from "./photos";
+import { cuisineKey, cuisinePhotos, rotateCuisinePhoto } from "./cuisine-photos";
 
 type Entry = { name: string; portrait: string; landscape: string };
 const M = manifest as Record<string, Entry>;
@@ -44,6 +45,17 @@ const GENERIC = ["04", "01", "02", "03", "07"];
 
 /** Up to five different real photos around a Nearby cuisine label, for the card fan. */
 export function cuisinePool(label: string): { src: string; name: string }[] {
+  const key = cuisineKey(label);
+  const custom = key ? cuisinePhotos(key, "md").map((p) => ({ src: p.src, name: p.alt })) : []; // supplied real photos first
   const slots = POOLS.find(([re]) => re.test(label))?.[1] ?? GENERIC;
-  return slots.map((s) => slotPhoto(s, "portrait")).filter((p): p is { src: string; name: string } => !!p).slice(0, 5);
+  const stock = slots.map((s) => slotPhoto(s, "portrait")).filter((p): p is { src: string; name: string } => !!p);
+  return [...custom, ...stock].slice(0, 5);
+}
+
+/** Small round photo for restaurant row number `index` of a cuisine: rotates through the cuisine's photos so neighbours differ. */
+export function rowPhoto(label: string, index: number): { src: string } | null {
+  const own = rotateCuisinePhoto(label, index, "sm");
+  if (own) return { src: own.src };
+  const pool = cuisinePool(label);
+  return pool.length ? { src: pool[index % pool.length].src } : null;
 }
