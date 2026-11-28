@@ -70,3 +70,7 @@ export function mixedCuisinePhotos(count = 9): string[] {
   for (const k of keys) { const p = cuisinePhotos(k, "md")[0]; if (p) out.push(p.src); }
   return out.slice(0, count);
 }
+
+/** Different photos for the Rate page's fading background (so it does not repeat the Ask AI or Nearby ones). */
+export const RATE_BACKDROP_SLOTS = ["02", "14", "26", "32", "35", "22", "40", "145", "118", "106"] as const;
+export const rateBackdropPhotos = (): string[] => RATE_BACKDROP_SLOTS.map((s) => slotPhoto(s, "portrait")?.src).filter((x): x is string => !!x);

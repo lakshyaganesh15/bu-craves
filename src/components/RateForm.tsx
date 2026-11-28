@@ -112,7 +112,7 @@ export function RateForm({ places, dishes, today, menuToday, initialPlaceId, ini
   }
 
   return (
-    <form onSubmit={submit} className="card mx-auto max-w-xl space-y-7 p-5 sm:p-8" noValidate>
+    <form onSubmit={submit} className="card mx-auto max-w-xl space-y-7 !bg-paper/90 p-5 backdrop-blur-sm sm:p-8" noValidate>
       <ol className="flex items-center gap-2 text-xs font-extrabold" aria-label="Progress">
         {["Place", "Dish", "Rate"].map((t, i) => (
           <li key={t} className="flex flex-1 items-center gap-2">

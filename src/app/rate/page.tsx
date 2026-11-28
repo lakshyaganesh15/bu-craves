@@ -3,7 +3,8 @@ import { getCurrentUser } from "@/lib/session";
 import { todayIST } from "@/lib/dates";
 import { toNum } from "@/lib/rating";
 import { PlateWheel } from "@/components/food/PlateWheel";
-import { mixedCuisinePhotos } from "@/lib/craving";
+import { mixedCuisinePhotos, rateBackdropPhotos } from "@/lib/craving";
+import { FoodBackdrop } from "@/components/food/FoodBackdrop";
 import { RateForm, type RateDish, type RatePlace, type TodayReview } from "@/components/RateForm";
 import { getMenuState } from "@/lib/queries";
 import { fetchAll } from "@/lib/fetch-all";
@@ -42,6 +43,7 @@ export default async function RatePage({ searchParams }: { searchParams: Promise
   const wheelPhotos = mixedCuisinePhotos();
   return (
     <div className="space-y-4">
+      <FoodBackdrop photos={rateBackdropPhotos()} />
       <section className="relative mx-auto max-w-xl overflow-hidden rounded-3xl bg-ink px-6 py-6 text-cream sm:px-8" aria-labelledby="rate-h">
         <span className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-brand/30 blur-3xl" aria-hidden="true" />
         <div className="relative grid grid-cols-[1fr_auto] items-center gap-3">
