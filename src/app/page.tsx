@@ -43,7 +43,7 @@ export default async function Home() {
         <div className="absolute inset-0 bg-ink/65" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/70 to-transparent" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-end px-4 pb-24 pt-28 md:pb-20">
-          <p className="flex items-center gap-3 font-serif text-[clamp(1.5rem,4.2vw,3rem)] italic leading-none text-star">
+          <p className="font-display flex items-center gap-3 text-[clamp(1.5rem,4.2vw,3rem)] font-semibold leading-none tracking-[-0.03em] text-star">
             <span className="h-px w-8 bg-star/70 md:w-14" aria-hidden="true" />
             Bennett University
           </p>
