@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { config } from "@/lib/config";
 import { createClient } from "@/lib/supabase/server";
+import { fetchAll } from "@/lib/fetch-all";
 import { getExploreItems } from "@/lib/queries";
 import { buildRows, itemKey, nearbyItems, type ExternalRating, type PortionTags } from "@/lib/nearby";
 import { fmtPrice, toNum } from "@/lib/rating";
@@ -24,7 +25,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
   // New columns are read on their own, so this page degrades gracefully (no external ratings) if the database update hasn't run yet.
   const [{ data: ext }, { data: tagRows }] = await Promise.all([
     supabase.from("places").select("id, external_source, external_rating, external_rating_count, external_rating_date, external_url, delivery_note, contact_phone").in("id", restaurantIds.length ? restaurantIds : ["00000000-0000-0000-0000-000000000000"]),
-    supabase.from("dish_tag_stats").select("dish_id, tag, uses").in("tag", ["good_portion", "small_portion"]).limit(2000),
+    fetchAll((a, b) => supabase.from("dish_tag_stats").select("dish_id, tag, uses").in("tag", ["good_portion", "small_portion"]).order("dish_id").order("tag").range(a, b)).then((data) => ({ data })),
   ]);
   const external = new Map<string, ExternalRating>();
   const deliveryNotes = new Map<string, string>();

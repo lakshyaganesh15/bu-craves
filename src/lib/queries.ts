@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { fetchAll } from "./fetch-all";
 import { todayIST } from "./dates";
 import { weekdayIST } from "./menu";
 import { createClient } from "@/lib/supabase/server";
@@ -50,17 +51,18 @@ export type ExploreItem = DishWithStats & { place: Pick<Place, "id" | "slug" | "
 
 export async function getExploreItems(): Promise<ExploreItem[]> {
   const supabase = await createClient();
-  const [places, { data: dishes }, { data: stats }] = await Promise.all([
+  // fetchAll: Supabase caps one request at 1000 rows and the app now has more dishes than that
+  const [places, dishes, stats] = await Promise.all([
     getPlaces(),
-    supabase.from("dishes").select("*").eq("active", true).limit(2000),
-    supabase.from("dish_stats").select("*").limit(2000),
+    fetchAll((a, b) => supabase.from("dishes").select("*").eq("active", true).order("id").range(a, b)),
+    fetchAll((a, b) => supabase.from("dish_stats").select("*").order("dish_id").range(a, b)),
   ]);
   const { datedPlaceIds, today } = await getMenuState();
   const onToday = new Set(today.map((t) => t.dishId));
   const placeById = new Map(places.map((p) => [p.id, p]));
-  const statById = new Map((stats ?? []).map((s) => [s.dish_id as string, normaliseStats(s) as DishStats]));
+  const statById = new Map(stats.map((s) => [s.dish_id as string, normaliseStats(s) as DishStats]));
   const items: ExploreItem[] = [];
-  for (const d of dishes ?? []) {
+  for (const d of dishes) {
     const p = placeById.get(d.place_id);
     if (!p) continue;
     if (datedPlaceIds.has(p.id) && !onToday.has(d.id)) continue; // dated-menu mess: only today's food is listed
@@ -173,8 +175,7 @@ export interface MenuState {
 /** One query per request: which places publish dated menus, and what is on today's menu everywhere. */
 export const getMenuState = cache(async (): Promise<MenuState> => {
   const supabase = await createClient();
-  const { data } = await supabase.from("menu_items").select("place_id, dish_id, meal, menu_date, weekday").limit(5000);
-  const rows = data ?? [];
+  const rows = await fetchAll((a, b) => supabase.from("menu_items").select("place_id, dish_id, meal, menu_date, weekday").order("id").range(a, b));
   const datedPlaceIds = new Set<string>(rows.filter((r) => r.menu_date).map((r) => r.place_id as string));
   const date = todayIST(), weekday = weekdayIST();
   const today = rows
@@ -233,15 +234,15 @@ export interface CampusPulse { reviews: number; places: number; dishes: number; 
 /** Real platform totals for the home page. Nothing here is estimated or invented. */
 export async function getCampusPulse(): Promise<CampusPulse> {
   const supabase = await createClient();
-  const [places, { data: dishes }, { data: reviewed }] = await Promise.all([
+  const [places, { count: dishCount }, reviewed] = await Promise.all([
     getPlaces(),
-    supabase.from("dishes").select("id").eq("active", true).limit(5000),
-    supabase.from("dish_stats").select("review_count").gt("review_count", 0).limit(5000),
+    supabase.from("dishes").select("id", { count: "exact", head: true }).eq("active", true), // a count, not rows: no 1000-row cap
+    fetchAll((a, b) => supabase.from("dish_stats").select("dish_id, review_count").gt("review_count", 0).order("dish_id").range(a, b)),
   ]);
   return {
     reviews: places.reduce((n, p) => n + p.stats.review_count, 0),
     places: places.length,
-    dishes: dishes?.length ?? 0,
-    dishesReviewed: (reviewed ?? []).filter((r) => Number(r.review_count) > 0).length,
+    dishes: dishCount ?? 0,
+    dishesReviewed: reviewed.filter((r) => Number(r.review_count) > 0).length,
   };
 }

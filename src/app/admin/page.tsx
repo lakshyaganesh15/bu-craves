@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
+import { fetchAll } from "@/lib/fetch-all";
 import { toNum } from "@/lib/rating";
 import { todayIST } from "@/lib/dates";
 import { AdminForms, type AdminDish, type AdminPlace } from "@/components/AdminForms";
@@ -18,20 +19,20 @@ export default async function AdminPage() {
   if (!me || me.role !== "admin") notFound(); // students never see the admin page
 
   const supabase = await createClient();
-  const [{ data: places }, { data: dishes }, { data: reports }, { data: menuRows }] = await Promise.all([
+  const [{ data: places }, dishes, { data: reports }, menuRows] = await Promise.all([
     supabase.from("places").select("id, name, type, description, active").order("name"),
-    supabase.from("dishes").select("id, place_id, name, category, price_inr, price_note, food_pref, verified, active").order("name").limit(2000),
+    fetchAll((a, b) => supabase.from("dishes").select("id, place_id, name, category, price_inr, price_note, food_pref, verified, active").order("id").range(a, b)),
     supabase.from("review_reports")
       .select("id, reason, created_at, reviews(quality_rating, delivery_rating, comment, dishes(name), places(name))")
       .eq("status", "pending").order("created_at", { ascending: false }).limit(100),
-    supabase.from("menu_items").select("id, place_id, dish_id, weekday, meal, menu_date").limit(2000),
+    fetchAll((a, b) => supabase.from("menu_items").select("id, place_id, dish_id, weekday, meal, menu_date").order("id").range(a, b)),
   ]);
 
   const ap: AdminPlace[] = (places ?? []).map((p) => ({ id: p.id, name: p.name, type: p.type, description: p.description, active: p.active }));
-  const ad: AdminDish[] = (dishes ?? []).map((d) => ({
+  const ad: AdminDish[] = dishes.map((d) => ({
     id: d.id, placeId: d.place_id, name: d.name, category: d.category, price: toNum(d.price_inr), priceNote: d.price_note ?? null, foodPref: d.food_pref, verified: d.verified, active: d.active,
   }));
-  const menuItems: AdminMenuItem[] = (menuRows ?? []).map((m) => ({ id: m.id, placeId: m.place_id, dishId: m.dish_id, weekday: Number(m.weekday), meal: m.meal as Meal, date: (m.menu_date as string | null) ?? null }));
+  const menuItems: AdminMenuItem[] = menuRows.map((m) => ({ id: m.id, placeId: m.place_id, dishId: m.dish_id, weekday: Number(m.weekday), meal: m.meal as Meal, date: (m.menu_date as string | null) ?? null }));
   const items: ReportItem[] = (reports ?? []).flatMap((r) => {
     const rev = one(r.reviews as One<{ quality_rating: number; delivery_rating: number | null; comment: string | null; dishes: One<{ name: string }>; places: One<{ name: string }> }>);
     if (!rev) return [];
