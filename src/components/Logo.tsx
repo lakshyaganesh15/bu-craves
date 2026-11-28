@@ -1,61 +1,77 @@
-import { useId } from "react";
+"use client";
+import React, { useEffect, useState } from "react";
+import { PixelSprite } from "./pixel/PixelSprite";
 
 /**
- * BU Craves brand mark: "the bite and the spark". A coral plate with a pixel-stepped bite (the same blocky language as the pixel chef),
- * a gold spark of craving sitting in the bite, and stepped pixel highlights that echo the bite.
- * The intro (spark -> energy trail draws the outline -> fill -> rim and pixels -> wordmark rises -> one pulse) is pure CSS on SVG paths:
- * GPU-friendly, no JavaScript, no layout shift, and instantly finished for people who prefer reduced motion (see globals.css, ".bc-").
+ * BU Craves logo: the pixel chef walks in with a cartoon bomb, the fuse sparks, BOOM (pixel confetti), and the bold chunky
+ * letters "BU Craves" pop out of the burst, big and small. The chef then stands beside the wordmark. The navbar logo replays every 30 s
+ * while the tab is visible. All motion is CSS (transform / opacity / scale only); reduced motion shows the finished logo at once (globals.css, ".bc2-").
  */
-const BODY = "M36 6.3V12h5v5h5v5h5v4H58.1A27 27 0 0 1 32 60A27 27 0 0 1 5 33A27 27 0 0 1 32 6A27 27 0 0 1 36 6.3z";
 
-export function LogoMark({ size = 36, animated = false, className = "", title }: { size?: number; animated?: boolean; className?: string; title?: string }) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  return (
-    <svg viewBox="0 0 64 64" width={size} height={size} className={`bc-mark shrink-0 overflow-visible ${animated ? "bc-anim" : ""} ${className}`} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false">
-      <defs>
-        <linearGradient id={`${id}f`} x1="10" y1="8" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#F9794F" /><stop offset="1" stopColor="#E2432A" /></linearGradient>
-        <linearGradient id={`${id}t`} x1="50" y1="8" x2="10" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#F5D27A" /><stop offset=".45" stopColor="#F7714B" /><stop offset="1" stopColor="#E2432A" /></linearGradient>
-        <clipPath id={`${id}c`}><path d={BODY} /></clipPath>
-      </defs>
-      <circle className="bc-flash" cx="48.5" cy="13" r="7" fill="#F5D27A" />
-      <path className="bc-body" d={BODY} fill={`url(#${id}f)`} />
-      <circle className="bc-plate" cx="32" cy="33" r="18" fill="#B6331B" fillOpacity=".22" />
-      <g fill="#F7F1E7" fillOpacity=".92">
-        <rect className="bc-px" style={{ ["--i" as string]: 0 }} x="13" y="27" width="3.5" height="3.5" />
-        <rect className="bc-px" style={{ ["--i" as string]: 1 }} x="16.5" y="22" width="3.5" height="3.5" />
-        <rect className="bc-px" style={{ ["--i" as string]: 2 }} x="21.5" y="17.5" width="3.5" height="3.5" />
-      </g>
-      <g clipPath={`url(#${id}c)`}><rect className="bc-shimmer" x="-6" y="0" width="14" height="64" fill="#fff" fillOpacity=".32" transform="skewX(-18)" /></g>
-      <path className="bc-trail" d={BODY} pathLength={1} fill="none" stroke={`url(#${id}t)`} strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
-      <path className="bc-pulse-glow" d={BODY} pathLength={1} fill="none" stroke="#F5D27A" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
-      <path className="bc-pulse" d={BODY} pathLength={1} fill="none" stroke="#FFF6DA" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-      <path className="bc-ring" d={BODY} fill="none" stroke="#F7714B" strokeWidth="1.5" strokeLinejoin="round" />
-      <g className="bc-spark-g"><path className="bc-spark" d="M48.5 5l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#F0BE4D" /></g>
-    </svg>
-  );
+// [letter, size multiplier, rotation deg, baseline shift px, colour]  — "bold little big characters"
+const LETTERS: [string, number, number, number, "ink" | "brand"][] = [
+  ["b", 1.12, -3, 0, "ink"], ["u", 0.92, 3, 1, "ink"],
+  ["c", 1.3, -4, -1, "brand"], ["r", 0.82, 4, 2, "brand"], ["a", 1.0, -2, 0, "brand"], ["v", 0.86, 4, 2, "brand"], ["e", 1.06, -3, 0, "brand"], ["s", 1.2, 3, -1, "brand"],
+];
+// confetti: [dx, dy, size, colour]  (fixed numbers: identical on server and client)
+const BURST: [number, number, number, string][] = [
+  [-46, -20, 5, "#E8502F"], [-30, -34, 4, "#F0BE4D"], [-12, -40, 6, "#F7F1E7"], [10, -38, 4, "#52613B"], [30, -32, 6, "#E8502F"], [48, -18, 4, "#F0BE4D"],
+  [54, 2, 5, "#F7F1E7"], [44, 22, 4, "#E8502F"], [24, 34, 6, "#F0BE4D"], [2, 38, 4, "#52613B"], [-20, 34, 5, "#E8502F"], [-40, 20, 4, "#F7F1E7"],
+  [-56, 0, 6, "#F0BE4D"], [-22, -8, 3, "#F7F1E7"], [26, -4, 3, "#F0BE4D"], [4, 14, 3, "#E8502F"],
+];
+const BOMB = [
+  ".......yY.", "......Bb..", ".....Bb...", "...kkkkk..", "..kKkkkkk.", ".kKwkkkkkk", ".kwkkkkkkk", ".kkkkkkkkk", ".kkkkkkkkk", "..kkkkkkk.", "...kkkkk..",
+];
+const PAL: Record<string, string> = { k: "#24211E", K: "#3F3A35", w: "#F7F1E7", b: "#8A5A33", B: "#6B4527", y: "#F0BE4D", Y: "#FFE39A" };
+
+function Bomb() {
+  const rects: React.ReactElement[] = [];
+  BOMB.forEach((row, y) => [...row].forEach((c, x) => { if (c !== ".") rects.push(<rect key={`${x}-${y}`} x={x} y={y} width="1.04" height="1.04" fill={PAL[c]} className={c === "y" || c === "Y" ? "bc2-fuse" : undefined} />); }));
+  return <svg viewBox="0 0 10 11" width="20" height="22" shapeRendering="crispEdges" aria-hidden="true">{rects}</svg>;
 }
 
-function Letters({ text, start, className = "" }: { text: string; start: number; className?: string }) {
+/** The wordmark with its bomb and burst. The bomb and particles only show during the intro. */
+function Wordmark() {
   return (
-    <span className={`bc-mask ${className}`} aria-hidden="true">
-      {[...text].map((ch, i) => <span key={i} className="bc-letter" style={{ ["--i" as string]: start + i }}>{ch}</span>)}
+    <span className="bc2-word" aria-hidden="true">
+      <span className="bc2-tile">
+      {LETTERS.map(([ch, s, r, y, col], i) => (
+        <span key={i} className={`bc2-l ${col === "brand" ? "bc2-brand" : "bc2-ink"} ${i === 2 ? "bc2-gapl" : ""}`}
+          style={{ ["--i" as string]: i, ["--s" as string]: s, transform: `translateY(${y}px) rotate(${r}deg)`, fontSize: `calc(20px * ${s})` }}>{ch}</span>
+      ))}
+      </span>
+      <span className="bc2-fx">
+        <span className="bc2-flash" /><span className="bc2-shock" />
+        <span className="bc2-bomb"><Bomb /></span>
+        {BURST.map(([dx, dy, sz, c], i) => <i key={i} className="bc2-p" style={{ ["--dx" as string]: `${dx}px`, ["--dy" as string]: `${dy}px`, width: sz, height: sz, background: c, ["--k" as string]: i }} />)}
+      </span>
     </span>
   );
 }
 
+/** The chef on its own: used as the compact logo (small screens) and in the favicon. */
+export function LogoMark({ size = 2, className = "" }: { size?: number; className?: string }) {
+  return <span className={`bc2-chef-in inline-block ${className}`}><PixelSprite name="chef" size={size} /></span>;
+}
+
 /**
- * The full logo: emblem + wordmark ("BU" in the display face, "Craves" in the italic serif from the hero).
- * - `light`: for dark backgrounds (cream wordmark). - `animated`: play the intro once (navbar). Below 380px the wordmark hides and only the emblem shows.
+ * - `animated`: play the intro (navbar) and replay it every 30 s while the tab is visible. - `light`: for dark backgrounds.
+ * Below 380px only the chef shows.
  */
-export function Logo({ className = "", light = false, animated = false, size = 36 }: { className?: string; light?: boolean; animated?: boolean; size?: number }) {
+export function Logo({ className = "", light = false, animated = false }: { className?: string; light?: boolean; animated?: boolean }) {
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => { if (document.visibilityState === "visible") setRun((r) => r + 1); }, 30000);
+    return () => clearInterval(t);
+  }, [animated]);
   return (
-    <span className={`bc-logo ${animated ? "bc-anim" : ""} ${light ? "bc-light" : ""} inline-flex items-center gap-2.5 ${className}`} data-ambient={animated ? "" : undefined}>
-      <LogoMark size={size} animated={animated} />
-      <span className="bc-word">
-        <Letters text="BU" start={0} className="bc-bu" />
-        <Letters text="Craves" start={2} className="bc-craves" />
-        <span className="sr-only">BU Craves</span>
+    <span className={`bc2 ${animated ? "bc2-anim" : ""} ${light ? "bc2-light" : ""} inline-flex items-center ${className}`} data-ambient={animated ? "" : undefined}>
+      <span key={run} className="bc2-run inline-flex items-center">
+        <span className="bc2-chef"><LogoMark /></span>
+        <Wordmark />
       </span>
+      <span className="sr-only">BU Craves</span>
     </span>
   );
 }
