@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { FeaturedCard } from "./FeaturedCard";
 import { DishThumb } from "./DishThumb";
 import { imageFor } from "@/lib/photos";
@@ -31,6 +31,7 @@ const PREFS: { key: "all" | FoodPref; label: string; dot?: string }[] = [
 export function ExploreClient({ rows, initialQuery, initialType, min }: {
   rows: ExploreRow[]; initialQuery: string; initialType: PlaceType | null; min: number;
 }) {
+  const reduce = useReducedMotion();
   const [q, setQ] = useState(initialQuery);
   const [sort, setSort] = useState<SortKey>("quality");
   const [category, setCategory] = useState("all");
@@ -133,9 +134,18 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
             const isRest = r.placeType === "restaurant";
             const top = leaderOk && idx === 0;
             const featured = idx < 2 && shown.length > 3 && !needle;
+            const hoverImg = featured ? null : imageFor(r.category, r.dishName, "landscape", r.foodPref);
             return (
               <motion.li key={r.dishId} layout={idx < 30 ? "position" : false} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.3, delay: Math.min(idx, 8) * 0.03, ease: [0.22, 0.7, 0.2, 1] }} className="card card-hover relative flex flex-col overflow-hidden p-4">
+                whileHover={reduce ? undefined : { scale: 1.03, transition: { type: "spring", stiffness: 260, damping: 22 } }}
+                transition={{ duration: 0.3, delay: Math.min(idx, 8) * 0.03, ease: [0.22, 0.7, 0.2, 1] }} className="card card-hover group/card relative isolate flex flex-col overflow-hidden p-4 hover:z-20 hover:shadow-[0_22px_40px_-18px_rgba(36,33,30,.45)]">
+                {hoverImg && hoverImg.kind === "photo" && (
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 group-focus-within/card:opacity-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={hoverImg.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover/card:scale-110" />
+                    <span className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,252,245,.05),rgba(255,252,245,.6)_38%,#fffcf5_68%)]" />
+                  </span>
+                )}
                 {top && (
                   <span className="font-pixel absolute right-3 top-3 z-10 rounded bg-brand px-2.5 py-1.5 text-[10px] text-cream">{crown}</span>
                 )}
@@ -147,7 +157,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
                 )}
                 <div className="flex items-start gap-4">
                   {!featured && <DishThumb category={r.category} name={r.dishName} pref={r.foodPref} className="h-[4.5rem] w-[4.5rem]" />}
-                  <div className="min-w-0 flex-1 pr-8">
+                  <div className="min-w-0 flex-1 rounded-lg py-1 pr-8 transition-colors duration-300 group-hover/card:bg-paper/90 group-hover/card:pl-2 group-focus-within/card:bg-paper/90">
                     <div className="flex items-center gap-2">
                       <FoodPrefMark pref={r.foodPref} />
                       <h3 className="truncate text-lg font-bold leading-tight">{r.dishName}</h3>
