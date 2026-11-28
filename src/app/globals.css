@@ -233,3 +233,10 @@ html, body { overflow-x: clip; }
   100% { opacity: 0; transform: translate3d(-14px, -36px, 0) scale(1.06) rotate(4deg); }
 }
 @media (prefers-reduced-motion: reduce) { .bg-food { animation: none !important; opacity: .25; } }
+
+/* Plate wheel (rate page): small plates orbit the big one. Each plate counter-rotates so it stays upright. */
+@keyframes wheel-spin { to { transform: rotate(360deg); } }
+@keyframes wheel-keep { to { transform: rotate(-360deg); } }
+.wheel-ring { animation: wheel-spin 38s linear infinite; }
+.wheel-dot { margin: -9.5% 0 0 -9.5%; }
+@media (prefers-reduced-motion: reduce) { .wheel-ring { animation: none !important; } }

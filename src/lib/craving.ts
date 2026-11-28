@@ -62,3 +62,11 @@ export function rowPhoto(label: string, index: number): { src: string } | null {
   const pool = cuisinePool(label);
   return pool.length ? { src: pool[index % pool.length].src } : null;
 }
+
+/** One real photo from each supplied cuisine, mixed, for decorative wheels and strips. */
+export function mixedCuisinePhotos(count = 9): string[] {
+  const keys = ["biryani", "pizza", "burger", "momos", "south-indian", "indian-sweets", "cakes", "north-indian", "tandoori", "kathi-rolls"];
+  const out: string[] = [];
+  for (const k of keys) { const p = cuisinePhotos(k, "md")[0]; if (p) out.push(p.src); }
+  return out.slice(0, count);
+}
