@@ -9,7 +9,7 @@ import { BillShowcase } from "@/components/about/BillShowcase";
 import { Reveal, ScrollWords, SpotCard, Stagger, StaggerItem, StepLine } from "@/components/about/AboutParts";
 
 export const metadata = {
-  title: "About BU Craves",
+  title: "About us",
   description: "Why BU Craves exists and everything it does: ratings, today's mess menu, nearby restaurants, Ask Food AI, outlet dashboards, counter billing with review QR slips, meal planning, a live crowd meter and the kitchen view.",
 };
 
@@ -28,6 +28,12 @@ const FEATURES: { Icon: Icon; tag: string; title: string; text: string }[] = [
   { Icon: IconCheck, tag: "Kitchens", title: "Counter billing + QR slips", text: "Tap the order, print a 5 × 5 cm slip with a review QR, and see how many of each dish sold today." },
   { Icon: IconFlag, tag: "Trust", title: "Kitchen view", text: "A demo window into how food is prepared: live from a phone camera, only with permission, faces blurred, never recorded." },
   { Icon: IconCheck, tag: "Trust", title: "Honest by design", text: "Bennett emails only, anonymous reviews, three reviews before a rating counts, and managers can't rate themselves." },
+];
+const PROBLEMS: { n: string; problem: string; fix: string; text: string; who: string }[] = [
+  { n: "01", problem: "Is there a queue right now?", fix: "Live crowd meter + wait time", text: "Students report Quiet to Packed. Managers post the official crowd, the expected wait in minutes and the time they take new orders again.", who: "Students and managers" },
+  { n: "02", problem: "Food gets cooked, then wasted.", fix: "Meal planner + headcount", text: "Students mark each mess meal as eating or skipping. The kitchen sees counts for today and tomorrow, never names, and cooks the right amount.", who: "Mess students and kitchens" },
+  { n: "03", problem: "Complaints vanish into thin air.", fix: "Replies + You said, we did", text: "Managers reply publicly to any review and post what they changed because of feedback. Students see that speaking up works.", who: "Everyone" },
+  { n: "04", problem: "Billing and feedback never meet.", fix: "Counter billing + review QR", text: "Tap the order, print a 5 × 5 cm slip, and the QR on it opens the rating page for that outlet. Every bill counts the dish, so sales are tracked too.", who: "Outlet counters" },
 ];
 const TICKER = ["Rate in 10 seconds", "Today's mess menu", "Ask Food AI", "Nearby restaurants", "Kitchen view", "Counter billing", "Plan your meals", "Live crowd meter", "You said, we did", "Outlet dashboards", "Honest by design", "Made by students"];
 const STEPS = [
@@ -121,6 +127,25 @@ export default async function AboutPage() {
                 </div>
                 <h3 className="font-display mt-5 text-xl font-bold tracking-[-0.01em]">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/65">{text}</p>
+              </SpotCard>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
+      {/* REAL CAMPUS PROBLEMS */}
+      <section aria-labelledby="prob-h" className="mx-auto max-w-5xl">
+        <Reveal className="text-center"><p className="kicker">Built for real campus problems</p><h2 id="prob-h" className="font-display mt-2 text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.035em]">Problems we <span className="font-serif font-normal italic text-brand">actually have</span></h2>
+          <p className="mx-auto mt-4 max-w-xl text-ink/65">Every feature starts from something a Bennett student or kitchen runs into every day.</p></Reveal>
+        <Stagger className="mt-10 grid gap-4 sm:grid-cols-2">
+          {PROBLEMS.map((p) => (
+            <StaggerItem key={p.n}>
+              <SpotCard className="h-full">
+                <span className="font-pixel text-xs text-brand">{p.n}</span>
+                <p className="font-display mt-3 text-2xl font-bold leading-tight tracking-[-0.02em]">{p.problem}</p>
+                <p className="mt-3 inline-block rounded-full bg-ink px-3 py-1 text-xs font-bold text-cream">{p.fix}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">{p.text}</p>
+                <p className="mt-4 text-xs font-semibold text-ink/45">For: {p.who}</p>
               </SpotCard>
             </StaggerItem>
           ))}

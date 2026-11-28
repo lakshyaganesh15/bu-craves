@@ -22,7 +22,7 @@ export function Footer() {
             <Link href="/explore" className="text-cream/80 hover:text-cream">Explore food</Link>
             <Link href="/rate" className="text-cream/80 hover:text-cream">Rate your meal</Link>
             <Link href="/profile" className="text-cream/80 hover:text-cream">My reviews</Link>
-            <Link href="/about" className="text-cream/80 hover:text-cream">About BU Craves</Link>
+            <Link href="/about" className="text-cream/80 hover:text-cream">About us</Link>
             <Link href="/credits" className="text-cream/80 hover:text-cream">Photo credits</Link>
           </nav>
           <nav aria-label="Places" className="grid gap-2 text-sm">
