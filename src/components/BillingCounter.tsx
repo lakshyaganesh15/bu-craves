@@ -151,7 +151,7 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
 
           <AnimatePresence mode="wait">
             {slip && (
-              <motion.div key={slip.no} className="card overflow-hidden bg-ink p-5 text-cream print:hidden" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <motion.div key={slip.no} className="overflow-hidden rounded-2xl border border-ink bg-ink p-5 text-cream print:hidden" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <div className="mx-auto h-1.5 w-56 rounded-full bg-cream/25" aria-hidden="true" />
                 <div className="flex justify-center overflow-hidden pb-1 pt-0" style={{ minHeight: "calc(50mm * 1.5)" }}>
                   <motion.div initial={reduce ? false : { y: "-100%" }} animate={{ y: 0 }} transition={{ duration: 1.1, ease: [0.22, 0.8, 0.3, 1] }} style={{ zoom: 1.5 }} className="slip-shadow">
@@ -159,8 +159,8 @@ export function BillingCounter({ place, dishes, day, siteUrl }: { place: { id: s
                   </motion.div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <button type="button" className="btn flex-1" onClick={() => void printBill()}>{printer ? `Print bill on ${printer.name}` : "Print bill (5 × 5 cm)"}</button>
-                  <button type="button" className="btn btn-ghost !text-cream" onClick={() => setBill(null)}>New order</button>
+                  <button type="button" className="btn btn-primary flex-1" onClick={() => void printBill()}>{printer ? `Print bill on ${printer.name}` : "Print bill (5 × 5 cm)"}</button>
+                  <button type="button" className="btn btn-ghost !border-cream/40 !text-cream hover:!bg-cream/10" onClick={() => setBill(null)}>New order</button>
                 </div>
                 <p className="mt-2 text-xs text-cream/50">{printer ? (printer.kind === "demo" ? "Demo mode: shows the flow without a real printer." : "Sent straight to your slip printer, no dialog.") : "No printer connected: this opens your computer's print dialog. Choose your slip printer, paper 50 × 50 mm, margins none."}</p>
               </motion.div>
