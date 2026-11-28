@@ -3,7 +3,8 @@ import { buildRows, itemKey, nearbyItems, overallScore, portionSignal } from "@/
 import type { ExploreItem } from "@/lib/queries";
 
 let n = 0;
-const dish = (place: string, ptype: "restaurant" | "food_point", name: string, o: { price?: number | null; food?: number | null; delivery?: number | null; reviews?: number } = {}): ExploreItem => ({
+const dish = (place: string, ptype: "restaurant" | "food_point", name: string, o: { price?: number | null; food?: number | null; delivery?: number | null; reviews?: number; order?: number } = {}): ExploreItem => ({
+  display_order: o.order ?? null,
   id: `d${++n}`, place_id: place, name, category: "Biryani", price_inr: o.price ?? null, price_note: null, food_pref: "unspecified", verified: true, active: true,
   place: { id: place, slug: place, name: place.toUpperCase(), type: ptype },
   stats: { dish_id: `d${n}`, place_id: place, review_count: o.reviews ?? 0, avg_quality: o.food ?? null, avg_delivery: o.delivery ?? null },
@@ -40,6 +41,13 @@ describe("nearby restaurants comparison", () => {
     expect(rows[2].overall).toBeNull(); // 1 review: "Limited reviews", its 4.9 is hidden
     expect(rows[2].food).toBeNull();
     expect(rows.some((r) => r.placeName === "SOUTHERN")).toBe(false);
+  });
+  it("before students rate, restaurants follow the listed order; rated ones come first", () => {
+    const items = [
+      dish("c", "restaurant", "Biryani", { order: 3 }), dish("a", "restaurant", "Biryani", { order: 1 }), dish("b", "restaurant", "Biryani", { order: 2 }),
+      dish("d", "restaurant", "Biryani", { order: 4, food: 4, delivery: 4, reviews: 5 }),
+    ];
+    expect(buildRows(items, "biryani", new Map(), new Map(), new Map(), 3).map((r) => r.placeName)).toEqual(["D", "A", "B", "C"]);
   });
   it("portion signal from the good/small portion tags", () => {
     expect(portionSignal(0, 0)).toBeNull();

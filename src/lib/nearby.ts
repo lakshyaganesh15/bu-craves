@@ -3,7 +3,7 @@
 import type { ExploreItem } from "./queries";
 import { ratingState } from "./rating";
 
-export interface ExternalRating { source: string; rating: number | null; count: number | null; date: string | null; url: string | null }
+export interface ExternalRating { source: string; rating: number | null; count: number | null; date: string | null; url: string | null; phone?: string | null }
 export interface PortionTags { good: number; small: number }
 export interface NearbyRow {
   placeId: string; placeSlug: string; placeName: string; dishId: string;
@@ -13,6 +13,8 @@ export interface NearbyRow {
   /** Average of food and delivery, only once the dish has enough student reviews. */
   overall: number | null;
   portion: "good" | "mixed" | "small" | null;
+  /** position in the hand-made list (1 = first); used before students have rated */
+  order: number;
 }
 
 export const itemKey = (name: string) => name.trim().toLowerCase().replace(/\s+/g, " ");
@@ -58,8 +60,9 @@ export function buildRows(
       food: ok ? i.stats.avg_quality : null, delivery: ok ? i.stats.avg_delivery : null, reviews: i.stats.review_count, ratingOk: ok,
       overall: ok ? overallScore(i.stats.avg_quality, i.stats.avg_delivery) : null,
       portion: portionSignal(p.good, p.small),
+      order: (i as unknown as { display_order?: number | null }).display_order ?? 999,
     };
   });
-  // best student score first, then best external rating, then cheapest
-  return rows.sort((a, b) => (b.overall ?? -1) - (a.overall ?? -1) || (b.external?.rating ?? -1) - (a.external?.rating ?? -1) || (a.price ?? 1e9) - (b.price ?? 1e9));
+  // students' score first (dishes with enough reviews); everything else in the listed order (the document's "best rated" order), then external rating, then price
+  return rows.sort((a, b) => (b.overall ?? -1) - (a.overall ?? -1) || a.order - b.order || (b.external?.rating ?? -1) - (a.external?.rating ?? -1) || (a.price ?? 1e9) - (b.price ?? 1e9));
 }

@@ -178,6 +178,10 @@ alter table public.places add column if not exists external_rating_count int che
 alter table public.places add column if not exists external_rating_date date;
 alter table public.places add column if not exists external_url text;
 alter table public.places add column if not exists delivery_note text check (delivery_note is null or char_length(delivery_note) <= 120);
+-- for a restaurant without a listing link: a phone number shown as a Call button (e.g. +91 80766 65991)
+alter table public.places add column if not exists contact_phone text check (contact_phone is null or char_length(contact_phone) <= 30);
+-- the order restaurants are listed in on the Nearby page before students have rated them (1 = first)
+alter table public.dishes add column if not exists display_order smallint;
 
 -- ---------------------------------------------------------------------
 -- 2b. Outlet managers: each outlet (Gobble Mess, Paid Mess, Quench ...) can have its

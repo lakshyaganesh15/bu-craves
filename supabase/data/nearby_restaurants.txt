@@ -2,6 +2,7 @@
 # Format:  Cuisine | Restaurant | slug | Zomato link      (the link is kept exactly as given, so it opens the same Zomato page)
 # A restaurant listed under several cuisines appears once per cuisine. Typos fixed: Pink Buger -> Pink Burger, Biryani Blue -> Biryani Blues.
 # Swaad Udupi is listed under both Momos and South Indian, as in the document, so every cuisine has at least 5 restaurants.
+# The order of the lines is the order shown on the Nearby page before students rate (Biryani: Grill is 7th). A value "tel:+91..." is a phone number (Call button) instead of a Zomato link.
 # Muradabadi, Red Bucket and Biryani Blues already exist on the site: they only gain their Zomato link.
 North Indian | Khadak Singh Ka Dhaba | khadak-singh-ka-dhaba | https://www.zomato.com/ncr/khadak-singh-da-dhaba-sector-pi-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gTm9ydGggSW5kaWFuIiwiZGlzaF9pZHMiOlsiMzU3OTgiXSwiY3Vpc2luZV9pZHMiOltdfX0%3D
 North Indian | Raja Hotel and Restaurant | raja-hotel-and-restaurant | https://www.zomato.com/ncr/raja-hotel-and-restaurant-sector-pi-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gTm9ydGggSW5kaWFuIiwiZGlzaF9pZHMiOlsiMzU3OTgiXSwiY3Vpc2luZV9pZHMiOltdfX0%3D
@@ -39,6 +40,10 @@ Biryani | Red Bucket | red-bucket | https://www.zomato.com/ncr/red-bucket-biryan
 Biryani | Biryani King | biryani-king | https://www.zomato.com/ncr/biryani-king-15-sigma-2-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gQmlyeWFuaSIsImRpc2hfaWRzIjpbIjMwMzA4Il0sImN1aXNpbmVfaWRzIjpbXX19
 Biryani | Ravi Biryani King | ravi-biryani-king | https://www.zomato.com/ncr/ravi-birayni-king-phi-3-greater-noida/order?contextual_menu_params=eyJkaXNoX3NlYXJjaCI6eyJ0aXRsZSI6IkJlc3QgaW4gQmlyeWFuaSIsImRpc2hfaWRzIjpbIjMwMzA4Il0sImN1aXNpbmVfaWRzIjpbXX19
 Biryani | Biryani Blues | biryani-blues | https://www.zomato.com/ncr/biryani-blues-phi-3-greater-noida/order
+Biryani | Thalaiva Kitchen | thalaiva-kitchen | https://www.zomato.com/ncr/thalaiva-biryani-phi-3-greater-noida/order
+Biryani | Grill | grill | tel:+918076665991
+Biryani | Night Food | night-food | https://www.zomato.com/ncr/the-night-food-1-prashant-vihar-new-delhi/order
+Biryani | Behrouz | behrouz | https://www.zomato.com/ncr/behrouzis-biryani-sigma-4-greater-noida/order
 Burger | Burger King | burger-king | https://www.zomato.com/ncr/burger-king-delta-1-greater-noida/order
 Burger | McDonald's | mcdonalds | https://www.zomato.com/ncr/mcdonalds-knowledge-park/order
 Burger | Pink Burger Café | pink-burger-cafe | https://www.zomato.com/ncr/pink-burger-cafe-sigma-2-greater-noida/order

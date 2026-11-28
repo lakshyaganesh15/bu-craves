@@ -6,6 +6,7 @@ import { buildRows, itemKey, nearbyItems, type ExternalRating, type PortionTags 
 import { fmtPrice, toNum } from "@/lib/rating";
 import { IconArrow } from "@/components/art/icons";
 import { ZomatoButton } from "@/components/ZomatoButton";
+import { CallButton } from "@/components/CallButton";
 
 export const metadata = { title: "Nearby restaurants", description: "Compare the same dish across restaurants that deliver to Bennett University." };
 
@@ -22,14 +23,14 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
   const restaurantIds = [...new Set(items.filter((i) => i.place.type === "restaurant").map((i) => i.place.id))];
   // New columns are read on their own, so this page degrades gracefully (no external ratings) if the database update hasn't run yet.
   const [{ data: ext }, { data: tagRows }] = await Promise.all([
-    supabase.from("places").select("id, external_source, external_rating, external_rating_count, external_rating_date, external_url, delivery_note").in("id", restaurantIds.length ? restaurantIds : ["00000000-0000-0000-0000-000000000000"]),
+    supabase.from("places").select("id, external_source, external_rating, external_rating_count, external_rating_date, external_url, delivery_note, contact_phone").in("id", restaurantIds.length ? restaurantIds : ["00000000-0000-0000-0000-000000000000"]),
     supabase.from("dish_tag_stats").select("dish_id, tag, uses").in("tag", ["good_portion", "small_portion"]).limit(2000),
   ]);
   const external = new Map<string, ExternalRating>();
   const deliveryNotes = new Map<string, string>();
   for (const e of ext ?? []) {
     const r = toNum(e.external_rating);
-    if (r != null || e.external_url) external.set(e.id, { source: e.external_source ?? "Zomato", rating: r, count: e.external_rating_count ?? null, date: e.external_rating_date ?? null, url: e.external_url ?? null });
+    if (r != null || e.external_url || e.contact_phone) external.set(e.id, { source: e.external_source ?? "Zomato", rating: r, count: e.external_rating_count ?? null, date: e.external_rating_date ?? null, url: e.external_url ?? null, phone: e.contact_phone ?? null });
     if (e.delivery_note) deliveryNotes.set(e.id, e.delivery_note);
   }
   const portions = new Map<string, PortionTags>();
@@ -81,7 +82,9 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
                       <p className="text-xs text-ink/50">{r.external.count != null ? `${r.external.count.toLocaleString("en-IN")} ratings · ` : ""}{r.external.date ? `as of ${new Date(r.external.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : "date not recorded"}</p>
                     </div>
                   )}
-                  {r.external?.url ? <ZomatoButton url={r.external.url} name={r.placeName} size="sm" /> : <p className="text-sm text-ink/45">Zomato link not added yet</p>}
+                  {r.external?.url ? <ZomatoButton url={r.external.url} name={r.placeName} size="sm" />
+                    : r.external?.phone ? <CallButton phone={r.external.phone} name={r.placeName} size="sm" />
+                    : <p className="text-sm text-ink/45">No link added yet</p>}
                 </div>
 
                 <div>

@@ -20,11 +20,11 @@ beforeAll(async () => {
 describe("nearby restaurants seed", () => {
   it("adds the restaurants once, each with its exact Zomato link", async () => {
     const data = readFileSync("supabase/data/nearby_restaurants.txt", "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split(" | "));
-    const slugs = new Set(data.map((r) => r[2]));
+    const withLink = new Set(data.filter((r) => r[3].startsWith("https://")).map((r) => r[2]));
     const r = await db.query<{ slug: string; external_url: string; type: string }>("select slug, external_url, type from places where external_url is not null");
-    expect(r.rows).toHaveLength(slugs.size);
+    expect(r.rows).toHaveLength(withLink.size);
     expect(r.rows.every((x) => x.type === "restaurant" && x.external_url.startsWith("https://www.zomato.com/"))).toBe(true);
-    for (const [, , slug, url] of data) {
+    for (const [, , slug, url] of data.filter((d) => d[3].startsWith("https://"))) {
       const row = r.rows.find((x) => x.slug === slug)!;
       expect(row, slug).toBeDefined();
       expect(["http", "https"].some((p) => row.external_url.startsWith(p))).toBe(true);
@@ -50,5 +50,24 @@ describe("nearby restaurants seed", () => {
     expect(m["Momos"]).toBe(5);
     const s = await db.query<{ name: string }>("select d.name from dishes d join places p on p.id=d.place_id where p.slug='swaad-udupi-restaurant'");
     expect(s.rows.map((x) => x.name).sort()).toEqual(["Dosa & Idli", "Momos"]);
+  });
+});
+
+describe("existing restaurants, phone number and listing order", () => {
+  it("Thalaiva, Night Food and Behrouz get their Zomato links", async () => {
+    const r = await db.query<{ slug: string; external_url: string }>("select slug, external_url from places where slug in ('thalaiva-kitchen','night-food','behrouz')");
+    const m = Object.fromEntries(r.rows.map((x) => [x.slug, x.external_url]));
+    expect(m["thalaiva-kitchen"]).toBe("https://www.zomato.com/ncr/thalaiva-biryani-phi-3-greater-noida/order");
+    expect(m["night-food"]).toBe("https://www.zomato.com/ncr/the-night-food-1-prashant-vihar-new-delhi/order");
+    expect(m["behrouz"]).toBe("https://www.zomato.com/ncr/behrouzis-biryani-sigma-4-greater-noida/order");
+  });
+  it("Grill has a phone number instead of a Zomato link", async () => {
+    const g = await db.query<{ external_url: string | null; contact_phone: string | null }>("select external_url, contact_phone from places where slug='grill'");
+    expect(g.rows[0]).toEqual({ external_url: null, contact_phone: "+91 80766 65991" });
+  });
+  it("Grill is 7th in the Biryani section, and the nine restaurants are listed in order", async () => {
+    const r = await db.query<{ slug: string; display_order: number }>("select p.slug, d.display_order from dishes d join places p on p.id=d.place_id where d.name='Biryani' and d.display_order is not null order by d.display_order");
+    expect(r.rows.map((x) => x.slug)).toEqual(["muradabadi-biryani", "red-bucket", "biryani-king", "ravi-biryani-king", "biryani-blues", "thalaiva-kitchen", "grill", "night-food", "behrouz"]);
+    expect(r.rows[6].slug).toBe("grill");
   });
 });

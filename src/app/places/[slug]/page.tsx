@@ -6,6 +6,7 @@ import { getDishesForPlace, getMenuState, getPlaceBySlug, getRecentReviews, getT
 import { TodayMessMenu, type TodayDish } from "@/components/TodayMessMenu";
 import { KitchenView } from "@/components/KitchenView";
 import { ZomatoButton } from "@/components/ZomatoButton";
+import { CallButton } from "@/components/CallButton";
 import { createClient } from "@/lib/supabase/server";
 import { feedFor } from "@/lib/kitchen";
 import { servingNowIST, weekdayIST } from "@/lib/menu";
@@ -42,10 +43,11 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   ]);
   const isRestaurant = place.type === "restaurant";
   // The restaurant's Zomato page (a separate query so the page still works before the database update has run).
-  let zomatoUrl: string | null = null;
+  let zomatoUrl: string | null = null, phone: string | null = null;
   if (isRestaurant) {
-    const { data: ext } = await (await createClient()).from("places").select("external_url").eq("id", place.id).maybeSingle();
+    const { data: ext } = await (await createClient()).from("places").select("external_url, contact_phone").eq("id", place.id).maybeSingle();
     zomatoUrl = (ext?.external_url as string | null) ?? null;
+    phone = (ext?.contact_phone as string | null) ?? null;
   }
   const dishById = new Map(dishes.map((d) => [d.id, d]));
   // A mess with a menu per date (Gobble Mess): show only today's food, split by meal; everything else is hidden.
@@ -105,6 +107,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             <Link href={`/rate?place=${place.slug}`} className="btn btn-primary">Rate {place.name}</Link>
             <a href="#ai-report" className="btn btn-ghost"><IconSpark size={16} className="text-brand" /> AI report</a>
             {zomatoUrl && <ZomatoButton url={zomatoUrl} name={place.name} />}
+            {!zomatoUrl && phone && <CallButton phone={phone} name={place.name} />}
           </div>
         </div>
       </header>
