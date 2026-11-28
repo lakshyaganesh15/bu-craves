@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
-import { KITCHEN_FEEDS } from "@/lib/kitchen";
+import { KITCHEN_FEEDS, feedFor } from "@/lib/kitchen";
+import { KitchenClipCard } from "@/components/KitchenView";
 import { KitchenBroadcast } from "@/components/KitchenBroadcast";
 
 export const metadata = { title: "Go live (kitchen demo)" };
@@ -25,6 +26,7 @@ export default async function KitchenLivePage() {
         <p className="mt-1 text-ink/60">Open this page on your phone, allow the camera, and press <strong>Go live</strong>. Students see it on your outlet&apos;s page while you are live.</p>
       </div>
       {feeds.length === 0 ? <p className="card p-5 text-ink/60">No live demo is set up for your outlet. <Link href="/manager" className="font-semibold text-brand underline">Back to your dashboard</Link></p> : <KitchenBroadcast feeds={feeds} />}
+      {feeds[0] && feedFor(feeds[0].slug)?.clip && <KitchenClipCard feed={feedFor(feeds[0].slug)!} />}
     </div>
   );
 }
