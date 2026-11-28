@@ -4,7 +4,7 @@ import { PixelSprite } from "./pixel/PixelSprite";
 
 /**
  * BU Craves logo: the pixel chef walks in with a cartoon bomb, the fuse sparks, BOOM (pixel confetti), and the bold chunky
- * letters "BU Craves" pop out of the burst, big and small. The chef then stands beside the wordmark. The navbar logo replays every 30 s
+ * letters "BU Craves" pop out of the burst, big and small. The chef then stands beside the wordmark. The navbar logo replays every 10 s
  * while the tab is visible. All motion is CSS (transform / opacity / scale only); reduced motion shows the finished logo at once (globals.css, ".bc2-").
  */
 
@@ -55,7 +55,7 @@ export function LogoMark({ size = 2, className = "" }: { size?: number; classNam
 }
 
 /**
- * - `animated`: play the intro (navbar) and replay it every 30 s while the tab is visible. - `light`: for dark backgrounds.
+ * - `animated`: play the intro (navbar) and replay it every 10 s while the tab is visible. - `light`: for dark backgrounds.
  * Below 380px only the chef shows.
  */
 export function Logo({ className = "", light = false, animated = false }: { className?: string; light?: boolean; animated?: boolean }) {
@@ -69,7 +69,7 @@ export function Logo({ className = "", light = false, animated = false }: { clas
   }, [animated, run]);
   useEffect(() => {
     if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => { if (document.visibilityState === "visible") { setFx(true); setRun((r) => r + 1); } }, 30000);
+    const t = setInterval(() => { if (document.visibilityState === "visible") { setFx(true); setRun((r) => r + 1); } }, 10000);
     return () => clearInterval(t);
   }, [animated]);
   return (
