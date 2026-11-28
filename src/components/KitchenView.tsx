@@ -12,13 +12,12 @@ export function KitchenView({ feed, loggedIn }: { feed: KitchenFeed; loggedIn: b
     {feed.live && !feed.clip && <p className="rounded-lg bg-cream/70 px-4 py-3 text-xs leading-relaxed text-ink/65 ring-1 ring-line" role="note">{KITCHEN_NOTICE}</p>}
     {feed.clip && <div className="card overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3">
-        <h3 className="font-display text-xl font-bold">{feed.title}</h3>
-        <span className="font-pixel rounded bg-amber-100 px-2 py-1 text-[10px] text-amber-800">DEMO</span>
+        <h3 className="font-display text-xl font-bold">Demo video</h3>
         <span className="ml-auto text-xs font-semibold text-ink/50">Recorded clip, not live</span>
       </div>
       {feed.clip && !failed ? (
         <video className="aspect-video w-full bg-ink object-cover" controls playsInline muted autoPlay loop preload="metadata" poster={feed.clip.poster}
-          aria-label={`${feed.title}: demo clip of how food is prepared`}>
+          aria-label="Demo video of how food is prepared">
           {/* a missing file fires "error" on the <source>, not on the <video> */}
           <source src={feed.clip.src} type="video/mp4" onError={() => setFailed(true)} />
         </video>
