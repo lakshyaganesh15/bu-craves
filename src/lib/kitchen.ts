@@ -15,6 +15,8 @@ export const KITCHEN_FEEDS: KitchenFeed[] = [
   { slug: "southern", title: "Southern kitchen", clip: null, live: true },
   { slug: "b2b", title: "B2B kitchen", clip: null, live: true },
   { slug: "house-of-chow", title: "House of Chow kitchen", clip: null, live: true },
+  { slug: "snapeatz", title: "Snapeatz kitchen", clip: null, live: true },
+  { slug: "kathi", title: "Kathi kitchen", clip: null, live: true },
 ];
 
 export const feedFor = (slug: string): KitchenFeed | undefined => KITCHEN_FEEDS.find((f) => f.slug === slug);
