@@ -2,7 +2,7 @@
 
 A mobile-first web app where Bennett University students rate food at the campus **mess**, campus **food points** and **outside restaurants** that deliver to the campus gate — and an **AI report** turns those reviews into something the mess committee or a restaurant owner can act on.
 
-> Status: **Phase 1** complete (see [Known limitations](#known-limitations) and [Future improvements](#future-improvements)).
+> Status: submitted for the AI Builderthon. Phase 1 (ratings, comparison, AI report) plus the Phase 2 features below are live at https://bu-craves-one.vercel.app. See [Known limitations](#known-limitations) and [Future improvements](#future-improvements).
 
 ## Campus problem
 
@@ -33,6 +33,26 @@ Food is a daily pain point on campus. Complaints about the mess live in WhatsApp
 - Profile: my reviews (edit / delete), logout. Admin: add/edit places & dishes (with prices), moderate reported reviews (Remove / Dismiss).
 - Honest ratings: "Not Yet Rated" (never 0 stars), review counts, "Limited Reviews" below the minimum (default 3) and excluded from Top Rated, "Loved by students" badge, no invented data. Seed data has **no fake reviews**.
 - AI report: server-side Gemini call, structured + validated output, graceful fallback to real statistics, copy button, retry, rate limiting.
+
+## What was added after Phase 1 (live now)
+
+**For students**
+- **Ask Food AI** (`/ask`): Gemini picks dishes from a shortlist the server builds from real dishes and real ratings; filters for diet, budget, place and "on today's menu". Output is validated (dish ids must be in the shortlist, numbers are stripped) and falls back to ratings-only suggestions if the AI is unavailable.
+- **Explore filters**: outlet (every mess, food point and restaurant), dish type, diet, place type, **budget** (under ₹100 / 150 / 250), search and sort; hovering a dish enlarges the card and shows its photo.
+- **Dated mess menus** (Gobble Mess): only today's dishes are shown and rateable, by meal; a meal opens for rating when it starts (enforced by database triggers).
+- **Nearby restaurants** by cuisine (including Kathi Rolls) with direct Zomato links and a call button where there is no link.
+- **Live crowd meter**, **meal planner** (eating / skipping a meal today or tomorrow), **"Now serving" timeline** on Home, **WhatsApp share** on dishes and outlets.
+- Animated About us page, animated logo, photo-led pages (real food photos per cuisine).
+
+**For managers (own outlet only, enforced by row-level security)**
+- Dashboard with reviews, tag statistics and the AI report.
+- **Queue status**: crowd level, expected wait, "not taking orders until" time, note.
+- **Meal headcount** from the students' plans (counts only, never names).
+- **Public replies** to reviews and a **"You said, we did"** board.
+- **Counter billing**: tap the order, get a numbered bill and a **5 x 5 cm slip with a QR code** to that outlet's rating page; daily tally of what was ordered. Prices are read from the database inside a database function, never from the browser. Printing: standard ESC/POS thermal printers over WebUSB or Web Serial (Chrome/Edge), a built-in **demo printer**, or the browser print dialog.
+- **Kitchen view (demo)**: a demo video on every outlet and a peer-to-peer live camera demo (WebRTC, Supabase Realtime for signalling, optional TURN relay). Intended to go live only with the kitchen team's permission.
+
+**Roles and dashboards**: student (profile and reviews), manager (own outlet) and admin (moderation, places, dishes, menus).
 
 ## Design and motion
 
@@ -116,13 +136,17 @@ No secrets are committed; `.env*` is git-ignored (only `.env.example` is tracked
 
 **Output validation** (`src/lib/ai/report.ts`): sentiment must be Positive / Mixed / Negative; at most 3 problems and 3 fixes; food-quality, delivery and other problems are tagged and displayed separately; disliked / appreciated dishes must be real dishes of that place; any percentage or number not present in the database statistics rejects the whole response. On rejection, timeout, HTTP error or a missing key the UI shows the **real database statistics** and a friendly message — never made-up AI text.
 
+**Ask Food AI** (`src/app/api/ask/route.ts`, `src/lib/ai/ask.ts`): the server builds a shortlist of real dishes (respecting diet, budget, place and today's menu), sends only that shortlist and the question to Gemini with a JSON schema, and accepts only dish ids that were in the shortlist; any other id or number is dropped. The Gemini key is read on the server only. Requests are rate-limited, a 503 is retried once on a lighter model, and if the AI is unavailable the page returns rating-based suggestions instead.
+
+**Photo selection (build-time script, not at runtime):** `scripts/fetch-photos.mjs` can ask Gemini vision to check candidate food photos found on Wikimedia Commons; the chosen photos are committed as static files.
+
 ## Deployment
 
 Push to GitHub → import in Vercel → add the env vars → deploy. Details in [docs/SETUP.md](docs/SETUP.md#7-deploy-on-vercel-free).
 
 ## Test cases
 
-Run the automated suite with `npm test` (64 tests) and the build with `npm run build`.
+Run the automated suite with `npm test` (151 tests) and the build with `npm run build`.
 
 | # | Case | How it is checked |
 | --- | --- | --- |
@@ -154,16 +178,24 @@ Manual smoke-test checklist (with a real Supabase project): [docs/SETUP.md §8](
 
 Ask-Food-AI recommendations · manager logins and dashboards · bill + QR sales tracker · richer admin analytics · downloadable report · PWA / installable app · shared rate-limit store · reviewer reputation signals.
 
-## AI tools, APIs and external resources used
+## AI tools, APIs and external resources used (originality declaration)
 
-- **Claude** (Anthropic, via Claude Code) — wrote the code, schema, tests and docs under human direction.
-- **Google Gemini API** — generates the management report (server-side only).
-- **Supabase** — Postgres, Auth, Row Level Security (free tier).
-- **Vercel** — hosting (free tier).
-- **Next.js, React, Tailwind CSS, TypeScript** — application framework (MIT licensed).
-- **@supabase/ssr, @supabase/supabase-js** — Supabase clients (MIT).
-- **sharp** — renders/compresses the hero WebP images (Apache-2.0). **Vitest** and **PGlite** — tests (MIT / Apache-2.0).
-- **Images:** no stock photos are used. The four hero images are original vector illustrations generated by `scripts/generate-hero.mjs` and are released with this project. **Fonts:** Bricolage Grotesque (headlines), Instrument Serif (accents), Geist (interface) and Silkscreen (pixel labels) via `@fontsource` npm packages, SIL Open Font License, bundled with the app (nothing loaded from Google at runtime). **Animation:** GSAP and Motion (npm), design inspiration from React Bits (MIT). **Dish / place artwork:** original inline SVG illustrations in `src/components/art/`.
+**AI tools**
+- **Claude** (Anthropic, via Claude Code) helped write the code, database schema, tests and documentation under the team's direction. The team chose the problem, features and design, tested the result, and supplied the photos and restaurant lists.
+- **Google Gemini API**: the AI management report, Ask Food AI, and (as a build-time helper only) checking candidate food photos. Server-side only.
+
+**Services and APIs**
+- **Supabase** (Postgres, Auth, Row Level Security, Realtime), free tier. **Vercel** (hosting), free tier.
+- **Metered** TURN relay (free trial credential) for the live kitchen camera demo. STUN: Google's public STUN server.
+- **Zomato**: we only link to restaurants' public Zomato pages. We are not affiliated with Zomato and do not use its API or its ratings.
+
+**Open-source code**: Next.js, React, Tailwind CSS, TypeScript, Motion, GSAP, `qrcode`, `@supabase/ssr`, `@supabase/supabase-js`, sharp, Vitest, PGlite. Animation ideas were inspired by React Bits (MIT); the components are our own implementations.
+
+**Images and data**
+- **Food photos**: photos supplied by the team (public/cuisines) and photos from Wikimedia Commons chosen by `scripts/fetch-photos.mjs` (author and licence for each one are listed on the site's `/credits` page and in `src/lib/photo-credits.json`). The hero images, pixel characters, logo and dish tiles are original artwork generated by scripts in this repository.
+- **Kitchen demo video**: a sample clip used only as a labelled demo.
+- **Menus and prices** were typed in by the team from the outlets' menus; restaurant names and Zomato links came from the team's list.
+- **Fonts**: Bricolage Grotesque, Instrument Serif, Geist and Silkscreen via `@fontsource` (SIL Open Font License), bundled with the app.
 
 ## Dated mess menus (Gobble Mess)
 
