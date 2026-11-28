@@ -8,6 +8,7 @@ A mobile-first web app where Bennett University students rate food at the campus
 
 - **Live site:** https://bu-craves-one.vercel.app
 - **Repository:** https://github.com/lakshyaganesh15/bu-craves
+- **Every feature, role and how they connect: [docs/FEATURES.md](docs/FEATURES.md)**
 - Team details and the demo video are submitted through the Builderthon form.
 
 ## Campus problem
