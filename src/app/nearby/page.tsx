@@ -9,6 +9,7 @@ import { IconArrow } from "@/components/art/icons";
 import { ZomatoButton } from "@/components/ZomatoButton";
 import { CallButton } from "@/components/CallButton";
 import { cuisinePhoto } from "@/lib/craving";
+import { monogram } from "@/lib/monogram";
 
 export const metadata = { title: "Nearby restaurants", description: "Compare the same dish across restaurants that deliver to Bennett University." };
 
@@ -42,7 +43,6 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
     if (t.tag === "good_portion") p.good += Number(t.uses); else p.small += Number(t.uses);
     portions.set(t.dish_id, p);
   }
-  const rowImg = label ? cuisinePhoto(label, "portrait") : null;
   const rows = key ? buildRows(items, key, external, deliveryNotes, portions, config.minReviewsForRating) : [];
 
   return (
@@ -86,10 +86,9 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
             {rows.map((r, i) => (
               <li key={r.dishId} className="reveal card grid gap-4 p-5 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:items-center" style={{ ["--i" as string]: Math.min(i, 8) }}>
                 <div className="flex items-center gap-4">
-                  {rowImg && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={rowImg.src} alt="" width={56} height={56} loading="lazy" decoding="async" className="hidden h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-line sm:block" />
-                  )}
+                  {(() => { const m = monogram(r.placeName); return (
+                    <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold text-white shadow-sm ring-1 ring-black/5 sm:flex" style={{ background: `linear-gradient(135deg, ${m.from}, ${m.to})` }} aria-hidden="true">{m.letters}</span>
+                  ); })()}
                   <div>
                   <div className="flex items-center gap-2">
                     {i === 0 && r.overall != null && <span className="font-pixel rounded bg-brand px-2 py-0.5 text-[10px] text-cream">Students&apos; pick</span>}
