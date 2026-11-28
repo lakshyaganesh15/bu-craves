@@ -8,6 +8,7 @@ import { fmtPrice, toNum } from "@/lib/rating";
 import { IconArrow } from "@/components/art/icons";
 import { ZomatoButton } from "@/components/ZomatoButton";
 import { CallButton } from "@/components/CallButton";
+import { cuisinePhoto } from "@/lib/craving";
 
 export const metadata = { title: "Nearby restaurants", description: "Compare the same dish across restaurants that deliver to Bennett University." };
 
@@ -19,6 +20,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
   const chips = nearbyItems(items);
   const key = chips.find((c) => c.key === itemKey(sp.item ?? ""))?.key ?? chips[0]?.key ?? "";
   const label = chips.find((c) => c.key === key)?.label ?? "";
+  const bannerImg = label ? cuisinePhoto(label, "landscape") : null;
 
   const supabase = await createClient();
   const restaurantIds = [...new Set(items.filter((i) => i.place.type === "restaurant").map((i) => i.place.id))];
@@ -40,39 +42,62 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
     if (t.tag === "good_portion") p.good += Number(t.uses); else p.small += Number(t.uses);
     portions.set(t.dish_id, p);
   }
+  const rowImg = label ? cuisinePhoto(label, "portrait") : null;
   const rows = key ? buildRows(items, key, external, deliveryNotes, portions, config.minReviewsForRating) : [];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="kicker">Outside food</p>
-        <h1 className="font-display text-3xl font-bold md:text-4xl">Nearby restaurants</h1>
-        <p className="mt-1 max-w-2xl text-ink/60">The same dish from restaurants that deliver to the campus gate: price, the restaurant&apos;s rating elsewhere, and what Bennett students say about the food, the portion and the delivery.</p>
-      </div>
+    <div className="space-y-7">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-ink px-6 py-9 text-cream sm:px-9 sm:py-12" aria-labelledby="nearby-h">
+        {bannerImg && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={key} src={bannerImg.src} alt="" width={960} height={540} decoding="async" className="banner-img absolute inset-0 -z-20 h-full w-full object-cover" aria-hidden="true" />
+        )}
+        <span className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/35" aria-hidden="true" />
+        <p className="font-pixel text-[0.7rem] uppercase tracking-widest text-star">Outside food</p>
+        <h1 id="nearby-h" className="font-display mt-3 text-[clamp(2.2rem,6vw,3.4rem)] font-semibold leading-[0.98] tracking-[-0.04em]">Nearby <span className="font-serif font-normal italic text-flame">restaurants</span></h1>
+        <p className="mt-3 max-w-xl text-cream/75">The same dish from restaurants that deliver to the campus gate: price, the restaurant&apos;s rating elsewhere, and what Bennett students say about the food, the portion and the delivery.</p>
+      </section>
 
       {chips.length === 0 ? (
         <p className="card p-6 text-ink/60">No restaurant dishes are listed yet.</p>
       ) : (
         <>
-          <nav className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Choose a dish">
-            {chips.map((c) => (
-              <Link key={c.key} href={`/nearby?item=${encodeURIComponent(c.label)}`} className="chip whitespace-nowrap" aria-pressed={c.key === key} aria-current={c.key === key ? "page" : undefined}>
-                {c.label} <span className="opacity-50">· {c.restaurants}</span>
-              </Link>
-            ))}
+          <nav className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 pt-1" aria-label="Choose a dish">
+            {chips.map((c) => {
+              const ph = cuisinePhoto(c.label, "portrait");
+              const on = c.key === key;
+              return (
+                <Link key={c.key} href={`/nearby?item=${encodeURIComponent(c.label)}`} scroll={false} aria-current={on ? "page" : undefined}
+                  className="group flex w-[4.75rem] shrink-0 flex-col items-center gap-1.5 text-center">
+                  <span className={`block h-[4.25rem] w-[4.25rem] overflow-hidden rounded-full bg-sand transition-all duration-300 ${on ? "scale-110 ring-[3px] ring-brand ring-offset-2 ring-offset-cream" : "ring-1 ring-line group-hover:scale-105"}`}>
+                    {ph
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={ph.src} alt="" width={68} height={68} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                      : <span className="flex h-full w-full items-center justify-center font-display text-xl font-bold text-ink/40">{c.label.charAt(0)}</span>}
+                  </span>
+                  <span className={`text-[11px] font-semibold leading-tight ${on ? "text-ink" : "text-ink/60"}`}>{c.label}</span>
+                </Link>
+              );
+            })}
           </nav>
 
-          <h2 className="font-display text-2xl font-bold">{label} <span className="text-base font-medium text-ink/45">at {rows.length} restaurant{rows.length === 1 ? "" : "s"}</span></h2>
+          <h2 className="font-display mt-2 text-2xl font-bold">{label} <span className="text-base font-medium text-ink/45">at {rows.length} restaurant{rows.length === 1 ? "" : "s"}</span></h2>
           <ul className="grid gap-3">
             {rows.map((r, i) => (
-              <li key={r.dishId} className="card grid gap-4 p-5 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:items-center">
-                <div>
+              <li key={r.dishId} className="reveal card grid gap-4 p-5 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:items-center" style={{ ["--i" as string]: Math.min(i, 8) }}>
+                <div className="flex items-center gap-4">
+                  {rowImg && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={rowImg.src} alt="" width={56} height={56} loading="lazy" decoding="async" className="hidden h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-line sm:block" />
+                  )}
+                  <div>
                   <div className="flex items-center gap-2">
                     {i === 0 && r.overall != null && <span className="font-pixel rounded bg-brand px-2 py-0.5 text-[10px] text-cream">Students&apos; pick</span>}
                     <Link href={`/places/${r.placeSlug}`} className="font-display text-xl font-bold hover:text-brand">{r.placeName}</Link>
                   </div>
                   <p className="mt-0.5 text-sm font-semibold">{fmtPrice(r.price)}{r.priceNote ? <span className="font-normal text-ink/45"> · {r.priceNote}</span> : null}</p>
                   {r.deliveryNote && <p className="text-xs text-ink/50">Delivery: {r.deliveryNote}</p>}
+                  </div>
                 </div>
 
                 <div className="space-y-2">

@@ -6,7 +6,9 @@ import { DishThumb } from "./DishThumb";
 import { FoodPrefMark } from "./RatingLine";
 import { ScoreRing } from "./ScoreRing";
 import { IconArrow, IconSpark } from "./art/icons";
-import { ChefFlipping } from "./pixel/PixelSprite";
+import { ReelLoader } from "./food/ReelLoader";
+import { CHIP_SLOTS, slotPhoto } from "@/lib/craving";
+import { imageFor } from "@/lib/photos";
 import { fmtPrice } from "@/lib/rating";
 import type { Diet, Where } from "@/lib/ai/ask";
 
@@ -56,7 +58,16 @@ export function AskFood({ minReviews }: { minReviews: number }) {
             <button className="btn btn-primary shrink-0" disabled={state.phase === "loading"}><IconSpark size={16} /> Ask</button>
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
-            {EXAMPLES.map((ex) => <button key={ex} type="button" className="chip !text-xs" onClick={() => { setQuestion(ex); void ask(ex); }}>{ex}</button>)}
+            {EXAMPLES.map((ex, i) => {
+              const ph = slotPhoto(CHIP_SLOTS[i], "portrait");
+              return (
+                <button key={ex} type="button" className="chip group !gap-2 !pl-1.5 !text-xs" onClick={() => { setQuestion(ex); void ask(ex); }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {ph && <img src={ph.src} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 rounded-full object-cover transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6" />}
+                  {ex}
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="space-y-2 border-t border-line pt-4">
@@ -72,7 +83,7 @@ export function AskFood({ minReviews }: { minReviews: number }) {
 
       <div aria-live="polite">
         {state.phase === "loading" && (
-          <div className="card flex items-center gap-4 p-6" role="status"><ChefFlipping size={4} /><p className="font-semibold">Looking through the menus…</p></div>
+          <div className="card flex flex-wrap items-center gap-5 p-6" role="status"><ReelLoader /><div><p className="font-display text-lg font-bold">Looking through the menus…</p><p className="text-sm text-ink/55">Matching your craving with dishes students rate well.</p></div></div>
         )}
         {state.phase === "failed" && <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm font-semibold text-red-700">{state.message}</p>}
         {state.phase === "done" && (
@@ -81,24 +92,37 @@ export function AskFood({ minReviews }: { minReviews: number }) {
             {state.data.intro && <p className="font-display text-xl font-bold">{state.data.intro}</p>}
             {state.data.picks.length > 0 && (
               <ul className="grid gap-4 md:grid-cols-2">
-                {state.data.picks.map((p) => (
-                  <li key={p.dishId} className="card p-4">
-                    <div className="flex items-start gap-4">
-                      <DishThumb category={p.category} name={p.name} pref={p.foodPref} className="h-[4.25rem] w-[4.25rem]" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2"><FoodPrefMark pref={p.foodPref} /><h3 className="truncate text-lg font-bold">{p.name}</h3></div>
-                        <p className="text-xs text-ink/50">{p.placeName} · {p.category}</p>
-                        <p className="mt-1 text-sm font-bold">{fmtPrice(p.price)}</p>
-                        {p.priceNote && <p className="text-[11px] leading-tight text-ink/45">{p.priceNote}</p>}
+                {state.data.picks.map((p, i) => {
+                  const img = imageFor(p.category, p.name, "landscape", p.foodPref);
+                  const photo = img.kind === "photo";
+                  return (
+                    <li key={p.dishId} className="reveal card group overflow-hidden" style={{ ["--i" as string]: i }}>
+                      {photo && (
+                        <div className="relative h-36 overflow-hidden bg-ink">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={img.src} alt={img.label} width={480} height={270} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                          <span className="font-pixel absolute left-3 top-3 rounded bg-ink/70 px-2 py-1 text-[10px] text-cream backdrop-blur">#{i + 1}</span>
+                        </div>
+                      )}
+                      <div className="p-4">
+                        <div className="flex items-start gap-4">
+                          {!photo && <DishThumb category={p.category} name={p.name} pref={p.foodPref} className="h-[4.25rem] w-[4.25rem]" />}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2"><FoodPrefMark pref={p.foodPref} /><h3 className="truncate text-lg font-bold">{p.name}</h3></div>
+                            <p className="text-xs text-ink/50">{p.placeName} · {p.category}</p>
+                            <p className="mt-1 text-sm font-bold">{fmtPrice(p.price)}</p>
+                            {p.priceNote && <p className="text-[11px] leading-tight text-ink/45">{p.priceNote}</p>}
+                          </div>
+                        </div>
+                        <p className="mt-3 text-sm text-ink/75">{p.reason}</p>
+                        <div className="mt-3 flex items-center gap-2 rounded-lg bg-cream p-3 ring-1 ring-line">
+                          <ScoreRing value={p.avgQuality} count={p.reviewCount} min={minReviews} size={52} label="Food" />
+                          <Link href={`/places/${p.placeSlug}`} className="btn btn-ghost !min-h-9 ml-auto !px-4 text-sm">See place <IconArrow size={15} /></Link>
+                        </div>
                       </div>
-                    </div>
-                    <p className="mt-3 text-sm text-ink/75">{p.reason}</p>
-                    <div className="mt-3 flex items-center gap-2 rounded-lg bg-cream p-3 ring-1 ring-line">
-                      <ScoreRing value={p.avgQuality} count={p.reviewCount} min={minReviews} size={52} label="Food" />
-                      <Link href={`/places/${p.placeSlug}`} className="btn btn-ghost !min-h-9 ml-auto !px-4 text-sm">See place <IconArrow size={15} /></Link>
-                    </div>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             )}
             <p className="text-xs text-ink/45">Suggestions come from the dishes and student ratings in BU Craves. Prices and ratings are real data, the one-line reasons are written by AI.</p>

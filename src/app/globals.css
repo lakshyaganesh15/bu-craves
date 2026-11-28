@@ -207,3 +207,19 @@ html, body { overflow-x: clip; }
   .slip-print, .slip-print * { visibility: visible !important; }
   .slip-print { display: block !important; position: fixed; left: 0; top: 0; width: 50mm; height: 50mm; }
 }
+
+/* ---------- Craving visuals: floating plates, slot-machine reels, cuisine banner, shine ---------- */
+@keyframes plate-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+.plate { animation: plate-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); transition: transform .4s var(--ease-out), filter .4s; }
+.plate:hover { filter: brightness(1.12) saturate(1.1); }
+.reel { width: 72px; height: 72px; overflow: hidden; border-radius: 16px; background: var(--color-ink); box-shadow: 0 6px 16px -8px rgba(0,0,0,.5); flex: none; }
+.reel-strip { animation: reel var(--t, 1s) steps(4) infinite; }
+.reel-strip img { display: block; width: 72px; height: 72px; object-fit: cover; }
+@keyframes reel { to { transform: translateY(-288px); } }
+@keyframes banner-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+.banner-img { animation: banner-in .7s var(--ease-out) both, kenburns 22s ease-in-out .7s infinite alternate; }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.38) 50%, transparent 65%); transform: translateX(-120%); animation: shine 7s ease-in-out infinite; pointer-events: none; }
+@keyframes shine { 0%, 72% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .plate, .reel-strip, .banner-img, .btn-shine::after { animation: none !important; } }
