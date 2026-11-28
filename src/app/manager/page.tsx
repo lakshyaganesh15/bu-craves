@@ -12,6 +12,8 @@ import { Stars } from "@/components/Stars";
 import { feedFor } from "@/lib/kitchen";
 import { AiReportPanel } from "@/components/AiReportPanel";
 import { UpdatesEditor } from "@/components/UpdatesEditor";
+import { OutletStatusEditor } from "@/components/OutletStatusEditor";
+import { activeStatus } from "@/lib/status";
 import { HeadcountPanel, type Headcount } from "@/components/HeadcountPanel";
 import type { OutletUpdate } from "@/components/YouSaidWeDid";
 import { DishForm, type AdminDish, type AdminPlace } from "@/components/AdminForms";
@@ -53,11 +55,14 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
 
   // Campus features (fail soft until supabase/campus_features.sql has been run).
   const tomorrowIso = todayIST(new Date(Date.now() + 86400000));
-  const [{ data: updRows, error: updErr }, hcToday, hcTomorrow] = await Promise.all([
+  const [{ data: updRows, error: updErr }, hcToday, hcTomorrow, statusRes] = await Promise.all([
     supabase.from("outlet_updates").select("id, issue, action, created_at").eq("place_id", place.id).order("created_at", { ascending: false }).limit(10),
     place.type === "mess" ? supabase.rpc("meal_headcount", { p_place: place.id, p_date: todayIST() }) : Promise.resolve(null),
     place.type === "mess" ? supabase.rpc("meal_headcount", { p_place: place.id, p_date: tomorrowIso }) : Promise.resolve(null),
+    supabase.from("outlet_status").select("level, wait_minutes, paused_until, note, updated_at").eq("place_id", place.id).maybeSingle(),
   ]);
+  const sr = statusRes.error ? undefined : statusRes.data;
+  const currentStatus = activeStatus(sr ? { level: sr.level as number | null, waitMinutes: sr.wait_minutes as number | null, pausedUntil: sr.paused_until as string | null, note: sr.note as string | null, updatedAt: sr.updated_at as string } : null);
   const updates: OutletUpdate[] = updErr ? [] : ((updRows ?? []) as OutletUpdate[]);
   const showHeadcount = place.type === "mess" && hcToday && hcTomorrow && !hcToday.error && !hcTomorrow.error;
 
@@ -123,6 +128,8 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
           <Link href="/kitchen/live" className="btn btn-dark">Go live</Link>
         </section>
       )}
+
+      {!isRestaurant && !statusRes.error && <OutletStatusEditor placeId={place.id} current={currentStatus} />}
 
       {showHeadcount && <HeadcountPanel today={(hcToday!.data ?? {}) as Headcount} tomorrow={(hcTomorrow!.data ?? {}) as Headcount} todayLabel="Today" tomorrowLabel="Tomorrow" />}
 

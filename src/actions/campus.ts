@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/session";
 import { isUuid } from "@/lib/validation";
 import { isMeal } from "@/lib/menu";
+import { istTimeToIso } from "@/lib/status";
+import { todayIST } from "@/lib/dates";
 
 export interface CampusResult { ok: boolean; error?: string }
 
@@ -60,6 +62,41 @@ export async function deleteUpdate(id: string): Promise<CampusResult> {
   const supabase = await createClient();
   const { error } = await supabase.from("outlet_updates").delete().eq("id", id); // RLS: only your own outlet's rows
   if (error) return { ok: false, error: "Could not remove it." };
+  revalidatePath("/manager"); revalidatePath("/places", "layout");
+  return { ok: true };
+}
+
+/** Manager: post the official crowd level, expected wait, and when new orders open again (today, India time). */
+export async function setOutletStatus(placeId: string, input: { level: number | null; waitMinutes: number | null; pausedAt: string; note: string }): Promise<CampusResult> {
+  if (!isUuid(placeId)) return { ok: false, error: "Invalid outlet." };
+  const { level, waitMinutes } = input;
+  const note = String(input.note ?? "").trim();
+  if (level !== null && (!Number.isInteger(level) || level < 1 || level > 4)) return { ok: false, error: "Pick a crowd level." };
+  if (waitMinutes !== null && (!Number.isInteger(waitMinutes) || waitMinutes < 0 || waitMinutes > 180)) return { ok: false, error: "Wait time must be 0 to 180 minutes." };
+  if (note.length > 100) return { ok: false, error: "Keep the note under 100 characters." };
+  let pausedUntil: string | null = null;
+  if (input.pausedAt) {
+    pausedUntil = istTimeToIso(input.pausedAt, todayIST());
+    if (!pausedUntil) return { ok: false, error: "Pick a time later today for when orders open again." };
+  }
+  if (level === null && waitMinutes === null && !pausedUntil && !note) return { ok: false, error: "Set at least one thing: crowd, wait time, a reopen time or a note." };
+  const me = await getCurrentUser();
+  if (!me || !(me.role === "admin" || (me.role === "manager" && me.managedPlaceIds.includes(placeId)))) return { ok: false, error: "Only the outlet manager can post a status." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("outlet_status").upsert(
+    { place_id: placeId, level, wait_minutes: waitMinutes, paused_until: pausedUntil, note: note || null, updated_at: new Date().toISOString(), updated_by: me.id }, { onConflict: "place_id" });
+  if (error) return { ok: false, error: "Could not save. Please try again." };
+  revalidatePath("/manager"); revalidatePath("/places", "layout");
+  return { ok: true };
+}
+
+export async function clearOutletStatus(placeId: string): Promise<CampusResult> {
+  if (!isUuid(placeId)) return { ok: false, error: "Invalid outlet." };
+  const me = await getCurrentUser();
+  if (!me || !(me.role === "admin" || (me.role === "manager" && me.managedPlaceIds.includes(placeId)))) return { ok: false, error: "Only the outlet manager can clear the status." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("outlet_status").delete().eq("place_id", placeId);
+  if (error) return { ok: false, error: "Could not clear it." };
   revalidatePath("/manager"); revalidatePath("/places", "layout");
   return { ok: true };
 }

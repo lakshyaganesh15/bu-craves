@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { feedFor } from "@/lib/kitchen";
 import { minutesIST, servingNowIST, weekdayIST } from "@/lib/menu";
 import { CrowdMeter } from "@/components/CrowdMeter";
+import { activeStatus, type OfficialStatus } from "@/lib/status";
 import { MealPlanner, type Plan } from "@/components/MealPlanner";
 import { YouSaidWeDid, type OutletUpdate } from "@/components/YouSaidWeDid";
 import { isNegativeTag, tagLabel } from "@/lib/tags";
@@ -66,13 +67,16 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   // Campus features. Each query fails soft (empty) so the page still works before supabase/campus_features.sql has been run.
   const sb = await createClient();
   const todayIso = todayIST(), tomorrowIso = todayIST(new Date(Date.now() + 86400000));
-  const [crowdRes, updatesRes, rsvpRes] = await Promise.all([
+  const [crowdRes, updatesRes, statusRes, rsvpRes] = await Promise.all([
     isRestaurant ? Promise.resolve(null) : sb.rpc("crowd_now", { p_place: place.id }),
     sb.from("outlet_updates").select("id, issue, action, created_at").eq("place_id", place.id).order("created_at", { ascending: false }).limit(6),
+    sb.from("outlet_status").select("level, wait_minutes, paused_until, note, updated_at").eq("place_id", place.id).maybeSingle(),
     me && place.type === "mess" ? sb.from("meal_rsvps").select("meal_date, meal, plan").eq("place_id", place.id).eq("user_id", me.id) : Promise.resolve(null),
   ]);
   const crowd = crowdRes && !crowdRes.error && crowdRes.data ? (crowdRes.data as { level: number | null; reports: number }) : null;
   const updates: OutletUpdate[] = updatesRes.error ? [] : ((updatesRes.data ?? []) as OutletUpdate[]);
+  const sr = statusRes && !statusRes.error ? statusRes.data : null;
+  const official = activeStatus(sr ? { level: sr.level as number | null, waitMinutes: sr.wait_minutes as number | null, pausedUntil: sr.paused_until as string | null, note: sr.note as string | null, updatedAt: sr.updated_at as string } : null);
   const initialPlans: Record<string, Plan> = {};
   for (const r of (rsvpRes && !rsvpRes.error ? rsvpRes.data ?? [] : []) as { meal_date: string; meal: string; plan: Plan }[]) initialPlans[`${r.meal_date}|${r.meal}`] = r.plan;
 
@@ -130,7 +134,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
 
       {!isRestaurant && (crowd || place.type === "mess") && (
         <div className={`grid gap-4 ${crowd && place.type === "mess" ? "md:grid-cols-2" : ""}`}>
-          {crowd && <CrowdMeter placeId={place.id} slug={place.slug} level={crowd.level} reports={Number(crowd.reports)} loggedIn={!!me} />}
+          {crowd && <CrowdMeter placeId={place.id} slug={place.slug} level={crowd.level} reports={Number(crowd.reports)} loggedIn={!!me} official={official} />}
           {place.type === "mess" && <MealPlanner placeId={place.id} slug={place.slug} today={todayIso} tomorrow={tomorrowIso} nowMinutes={minutesIST()} initial={initialPlans} loggedIn={!!me} />}
         </div>
       )}

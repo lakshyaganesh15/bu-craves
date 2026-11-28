@@ -22,6 +22,7 @@ beforeAll(async () => {
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;`);
   await db.exec(readFileSync("supabase/schema.sql", "utf8"));
   await db.exec(readFileSync("supabase/campus_features.sql", "utf8")); // standalone file also runs on top of the schema
+  await db.exec(readFileSync("supabase/outlet_status.sql", "utf8"));
   await db.exec(readFileSync("supabase/seed.sql", "utf8"));
   await db.exec(`grant usage on schema public to anon, authenticated; grant all on all tables in schema public to anon, authenticated; grant execute on all functions in schema public to authenticated;`);
   await db.exec(`grant execute on function public.crowd_now(uuid) to anon;`);
@@ -90,5 +91,23 @@ describe("You said, we did", () => {
     await as(ids.mgr);
     await expect(db.query(`insert into outlet_updates (place_id, issue, action) values ($1, 'ab', 'Fixed it')`, [ids.mess])).rejects.toThrow(); // too short
     await expect(db.query(`insert into outlet_updates (place_id, issue, action) values ($1, 'Long queue', 'Second counter')`, [ids.other])).rejects.toThrow(); // not their outlet
+  });
+});
+
+describe("official outlet status", () => {
+  it("anyone can read it; only that outlet's manager can set it", async () => {
+    await as(ids.mgr);
+    await db.query(`insert into outlet_status (place_id, level, wait_minutes, paused_until, note) values ($1, 3, 15, now() + interval '30 minutes', 'Rush hour')`, [ids.mess]);
+    await db.query(`update outlet_status set level = 4 where place_id = $1`, [ids.mess]);
+    await as(null);
+    const r = (await db.query<{ level: number; wait_minutes: number }>(`select level, wait_minutes from outlet_status`)).rows;
+    expect(r).toEqual([{ level: 4, wait_minutes: 15 }]);
+    await as(ids.stu);
+    await expect(db.query(`insert into outlet_status (place_id, level) values ($1, 1)`, [ids.other])).rejects.toThrow();
+    await db.query(`update outlet_status set level = 1 where place_id = $1`, [ids.mess]);
+    await as(null);
+    expect((await db.query<{ level: number }>(`select level from outlet_status`)).rows[0].level).toBe(4); // the student's update changed nothing
+    await as(ids.mgr);
+    await expect(db.query(`update outlet_status set wait_minutes = 500 where place_id = $1`, [ids.mess])).rejects.toThrow();
   });
 });
