@@ -107,6 +107,41 @@
         }
       ],
       "unknownDiet": "veg"
+    },
+    {
+      "key": "indian-sweets",
+      "match": "laddu|laddoo|ladoo|barfi|burfi|modak|peda\\b|mithai|motichoor|kaju katli|sohan|halwa",
+      "label": "sweet|mithai",
+      "alt": "Indian sweets",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "veg",
+          "tags": "laddu|laddoo|ladoo|motichoor"
+        },
+        {
+          "n": 2,
+          "diet": "veg",
+          "tags": "barfi|burfi|katli|kaju|peda"
+        },
+        {
+          "n": 3,
+          "diet": "veg",
+          "strict": true,
+          "tags": "modak"
+        },
+        {
+          "n": 4,
+          "diet": "veg",
+          "strict": true,
+          "tags": "sohan|papdi|assorted|mithai|sweets"
+        },
+        {
+          "n": 5,
+          "diet": "veg",
+          "tags": "laddu|laddoo|ladoo|coconut|nariyal"
+        }
+      ]
     }
   ]
 }

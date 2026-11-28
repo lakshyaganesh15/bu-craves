@@ -95,3 +95,16 @@ describe("burger photos (all meat photos)", () => {
     expect(new Set([0, 1, 2, 3].map((i) => rotateCuisinePhoto("Burger", i)?.src)).size).toBe(4);
   });
 });
+
+describe("indian sweets photos", () => {
+  it("laddu, barfi and modak dishes get the right photo; gulab jamun and kheer keep their own", () => {
+    expect(cuisinePhotos("indian-sweets", "md", "veg", "Motichoor Laddu").map((p) => p.n)).toEqual([1, 5]);
+    expect(cuisinePhotos("indian-sweets", "md", "veg", "Kaju Barfi").map((p) => p.n)).toEqual([2]);
+    expect(cuisinePhotos("indian-sweets", "md", "veg", "Ganesh Modak").map((p) => p.n)).toEqual([3]);
+    expect(cuisinePhotos("indian-sweets", "md", "veg", "Boondi Laddu").every((p) => p.n !== 3 && p.n !== 4)).toBe(true);
+    expect(cuisineKey("Gulab Jamun")).toBeNull();
+    expect(cuisineKey("Rice Kheer")).toBeNull();
+    expect(cuisineKey("Indian Sweets", "label")).toBe("indian-sweets");
+    expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("Indian Sweets", i)?.src)).size).toBe(5);
+  });
+});
