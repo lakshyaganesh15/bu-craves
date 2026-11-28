@@ -10,15 +10,16 @@ const ITEMS: [number, number, number, string, number, number][] = [
  * Soft food photos that drift and fade in and out behind the page (light, never dark, text stays easy to read).
  * Fixed behind the content; decorative only. Phones show fewer; reduced motion shows them still and very faint.
  */
-export function FoodBackdrop() {
+export function FoodBackdrop({ photos }: { photos?: string[] }) {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true" data-ambient>
       {ITEMS.map(([x, y, s, slot, t, d], i) => {
-        const p = slotPhoto(slot, "portrait");
+        // With `photos` (e.g. a cuisine), only those pictures are used, repeated around the page; otherwise the default mix.
+        const p = photos?.length ? { src: photos[i % photos.length] } : slotPhoto(slot, "portrait");
         if (!p) return null;
         return (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={slot} src={p.src} alt="" width={s} height={s} loading="lazy" decoding="async" fetchPriority="low"
+          <img key={`${slot}-${p.src}`} src={p.src} alt="" width={s} height={s} loading="lazy" decoding="async" fetchPriority="low"
             className={`bg-food absolute rounded-full object-cover ${i > 4 ? "hidden sm:block" : ""}`}
             style={{ left: `${x}%`, top: `${y}%`, width: s, height: s, ["--t" as string]: `${t}s`, ["--d" as string]: `${d}s` }} />
         );

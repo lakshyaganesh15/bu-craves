@@ -9,6 +9,7 @@ import { IconArrow } from "@/components/art/icons";
 import { ZomatoButton } from "@/components/ZomatoButton";
 import { CallButton } from "@/components/CallButton";
 import { cuisinePhoto, cuisinePool, rowPhoto } from "@/lib/craving";
+import { cuisineKey, cuisinePhotos } from "@/lib/cuisine-photos";
 import { BounceCards } from "@/components/food/BounceCards";
 import { FoodBackdrop } from "@/components/food/FoodBackdrop";
 import { monogram } from "@/lib/monogram";
@@ -24,6 +25,10 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
   const key = chips.find((c) => c.key === itemKey(sp.item ?? ""))?.key ?? chips[0]?.key ?? "";
   const label = chips.find((c) => c.key === key)?.label ?? "";
   const pool = label ? cuisinePool(label) : [];
+  // Background fade shows only the selected cuisine: its supplied photos, else its matching stock photos.
+  const ck = label ? cuisineKey(label, "label") : null;
+  const own = ck ? cuisinePhotos(ck, "md").map((p) => p.src) : [];
+  const backdropPhotos = own.length ? own : pool.map((p) => p.src);
 
   const supabase = await createClient();
   const restaurantIds = [...new Set(items.filter((i) => i.place.type === "restaurant").map((i) => i.place.id))];
@@ -49,7 +54,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
 
   return (
     <div className="space-y-7">
-      <FoodBackdrop />
+      <FoodBackdrop key={key} photos={backdropPhotos} />
       <section className="relative isolate overflow-hidden rounded-3xl bg-ink px-6 py-8 text-cream sm:px-9 sm:py-10" aria-labelledby="nearby-h">
         <span className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl" aria-hidden="true" />
         <div className="relative grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
