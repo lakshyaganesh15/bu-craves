@@ -4,6 +4,17 @@ A mobile-first web app where Bennett University students rate food at the campus
 
 > Status: submitted for the AI Builderthon. Phase 1 (ratings, comparison, AI report) plus the Phase 2 features below are live at https://bu-craves-one.vercel.app. See [Known limitations](#known-limitations) and [Future improvements](#future-improvements).
 
+## Team
+
+| | |
+| --- | --- |
+| **Team name** | [TEAM NAME] |
+| **Members** | [MEMBER 1: name, enrollment no.] · [MEMBER 2: name, enrollment no.] · [MEMBER 3: name, enrollment no.] |
+| **Contact email** | [EMAIL] |
+| **Live site** | https://bu-craves-one.vercel.app |
+| **Demo video** | [VIDEO LINK] |
+| **Repository** | https://github.com/lakshyaganesh15/bu-craves |
+
 ## Campus problem
 
 Food is a daily pain point on campus. Complaints about the mess live in WhatsApp groups and disappear; students ordering from outside have no way to compare *the same dish* across restaurants (is Behrouz's biryani worth it vs. Biryani Blues — and does it actually arrive on time?); and the people who run the food never see structured, honest feedback.
@@ -173,12 +184,13 @@ Run the automated suite with `npm test` (151 tests) and the build with `npm run 
 
 Manual smoke-test checklist (with a real Supabase project): [docs/SETUP.md §8](docs/SETUP.md#8-smoke-test-checklist).
 
-**Honest note on coverage:** the database tests run the real `schema.sql` / `seed.sql` on PGlite (Postgres compiled to WASM) with a minimal stand-in for Supabase's `auth` schema; the route tests mock Supabase and Gemini. A live Supabase project and a real Gemini key were not available while building, so the end-to-end flow against those services should be checked once with the smoke-test list above.
+**How it is tested:** the database tests run the real `schema.sql` / `seed.sql` on PGlite (Postgres compiled to WASM) with a minimal stand-in for Supabase's `auth` schema; the route tests mock Supabase and Gemini so they run without accounts or keys. The deployed app (Supabase, Gemini, Vercel) was also checked by hand with the smoke-test list above. The kitchen live camera, and printing to a real thermal printer, are demonstrated as **demos** and were not tested on real kitchen or printer hardware.
 
 ## Known limitations
 
 - Rate limiting is in-memory per server instance (on Vercel each warm instance counts separately). A shared store (Upstash/Redis) would make it exact.
-- Hero visuals are **self-generated illustrations**, not photographs (no stock-photo source was reachable while building). Drop real, free-licensed photos in `public/hero/` and edit `src/lib/hero.ts`.
+- Food photos are illustrative (the same photo can stand for any dish of that kind); dishes without a matching photo show a pixel illustration. Photo credits are on the `/credits` page.
+- The kitchen camera and thermal-printer features are demos: the kitchen camera is meant to go live only with the kitchen team's permission, and printing was not tested on real printer hardware.
 - The email domain exists twice (env + `app_settings` table) because a database trigger cannot read env vars; keep them in sync.
 - No password-reset or email-change screens yet.
 - Names a student types *inside a comment* about someone else are not masked before the AI call.
@@ -188,7 +200,7 @@ Manual smoke-test checklist (with a real Supabase project): [docs/SETUP.md §8](
 
 ## Future improvements (Phase 2+)
 
-Ask-Food-AI recommendations · manager logins and dashboards · bill + QR sales tracker · richer admin analytics · downloadable report · PWA / installable app · shared rate-limit store · reviewer reputation signals.
+richer admin analytics · downloadable reports · PWA / installable app · shared rate-limit store (Redis) · reviewer reputation signals · real kitchen camera feeds with permission · sales trends from counter billing.
 
 ## AI tools, APIs and external resources used (originality declaration)
 
