@@ -10,6 +10,7 @@ import { ZomatoButton } from "@/components/ZomatoButton";
 import { CallButton } from "@/components/CallButton";
 import { cuisinePhoto, cuisinePool } from "@/lib/craving";
 import { BounceCards } from "@/components/food/BounceCards";
+import { FoodBackdrop } from "@/components/food/FoodBackdrop";
 import { monogram } from "@/lib/monogram";
 
 export const metadata = { title: "Nearby restaurants", description: "Compare the same dish across restaurants that deliver to Bennett University." };
@@ -48,6 +49,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
 
   return (
     <div className="space-y-7">
+      <FoodBackdrop />
       <section className="relative isolate overflow-hidden rounded-3xl bg-ink px-6 py-8 text-cream sm:px-9 sm:py-10" aria-labelledby="nearby-h">
         <span className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl" aria-hidden="true" />
         <div className="relative grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
@@ -86,7 +88,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
           <h2 className="font-display mt-2 text-2xl font-bold">{label} <span className="text-base font-medium text-ink/45">at {rows.length} restaurant{rows.length === 1 ? "" : "s"}</span></h2>
           <ul className="grid gap-3">
             {rows.map((r, i) => (
-              <li key={r.dishId} className="reveal card grid gap-4 p-5 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:items-center" style={{ ["--i" as string]: Math.min(i, 8) }}>
+              <li key={r.dishId} className="reveal card grid gap-4 !bg-paper/90 p-5 backdrop-blur-sm md:grid-cols-[1.3fr_1fr_1fr_1fr] md:items-center" style={{ ["--i" as string]: Math.min(i, 8) }}>
                 <div className="flex items-center gap-4">
                   {(() => { const m = monogram(r.placeName); return (
                     <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold text-white shadow-sm ring-1 ring-black/5 sm:flex" style={{ background: `linear-gradient(135deg, ${m.from}, ${m.to})` }} aria-hidden="true">{m.letters}</span>
