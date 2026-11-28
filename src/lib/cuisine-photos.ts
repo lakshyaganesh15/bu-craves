@@ -20,8 +20,8 @@ export function cuisineKey(text: string, mode: "dish" | "label" = "dish"): strin
 /** What the dish name itself says about diet, when the database has no preference recorded. */
 function dietFromName(name: string): Diet {
   if (/\b(egg|anda|omelette)\b/i.test(name)) return "egg";
-  if (/chicken|mutton|lamb|fish|prawn|keema|beef|seekh|tikka(?!.*paneer)|kebab|murgh|gosht/i.test(name) && !/paneer|veg\b/i.test(name)) return "meat";
-  if (/\b(veg|paneer|aloo|mushroom|soya|vegetable)\b/i.test(name)) return "veg";
+  if (/paneer|\bveg\b|veggie|vegetable|margherita|margarita|farmhouse|aloo|mushroom|soya|corn|cheese\b(?!.*(chicken|pepperoni|sausage))/i.test(name) && !/chicken|mutton|pepperoni|sausage|salami|keema|mince|\bnon.?veg/i.test(name)) return "veg";
+  if (/chicken|mutton|lamb|fish|prawn|keema|mince|beef|pork|ham\b|bacon|salami|pepperoni|sausage|seekh|kebab|murgh|gosht|\bnon.?veg/i.test(name)) return "meat";
   return "any";
 }
 

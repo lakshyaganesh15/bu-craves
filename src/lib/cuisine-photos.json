@@ -52,6 +52,34 @@
           "tags": "dosa|dosai"
         }
       ]
+    },
+    {
+      "key": "pizza",
+      "match": "pizza",
+      "label": "pizza",
+      "alt": "Pizza",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "meat",
+          "tags": "pepperoni|sausage|non.?veg"
+        },
+        {
+          "n": 2,
+          "diet": "meat",
+          "tags": "olive|mushroom|salami|supreme"
+        },
+        {
+          "n": 3,
+          "diet": "veg",
+          "tags": "margherita|margarita|cheese|veg|paneer|farmhouse|veggie|corn|tomato"
+        },
+        {
+          "n": 4,
+          "diet": "meat",
+          "tags": "keema|mince|chicken|bbq|meat|non.?veg"
+        }
+      ]
     }
   ]
 }

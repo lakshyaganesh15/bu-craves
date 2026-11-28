@@ -35,7 +35,7 @@ describe("supplied cuisine photos", () => {
     expect(rotateCuisinePhoto("Biryani", 0)?.src).not.toBe(rotateCuisinePhoto("Biryani", 1)?.src);
     expect(rowPhoto("Biryani", 5)?.src).toBe(rowPhoto("Biryani", 1)?.src); // 4 photos: 5 wraps to 1
     expect(cuisinePool("Biryani").slice(0, 4).every((p) => p.src.startsWith("/cuisines/"))).toBe(true);
-    expect(cuisinePool("Pizza").length).toBeGreaterThan(0); // other cuisines keep working
+    expect(cuisinePool("Burger").length).toBeGreaterThan(0); // other cuisines keep working
   });
 });
 
@@ -57,6 +57,23 @@ describe("south indian photos", () => {
   it("biryani and south indian do not steal each other's labels", () => {
     expect(cuisineKey("Biryani", "label")).toBe("biryani");
     expect(cuisineKey("South Indian", "label")).toBe("south-indian");
-    expect(cuisineKey("Pizza", "label")).toBeNull();
+    expect(cuisineKey("Burger", "label")).toBeNull();
+  });
+});
+
+describe("pizza photos", () => {
+  it("veg pizzas only get the margherita photo; meat pizzas never get it", () => {
+    expect(cuisineKey("Margherita Pizza")).toBe("pizza");
+    expect(cuisinePhotos("pizza", "md", "veg").map((p) => p.n)).toEqual([3]);
+    expect(cuisinePhotos("pizza", "md", "non_veg").map((p) => p.n).sort()).toEqual([1, 2, 4]);
+    expect(cuisinePhotos("pizza", "md", "unspecified", "Margherita Pizza").map((p) => p.n)).toEqual([3]);
+    expect(cuisinePhotos("pizza", "md", "unspecified", "Peppy Paneer Pizza").map((p) => p.n)).toEqual([3]);
+    expect(cuisinePhotos("pizza", "md", "unspecified", "Pepperoni Pizza").map((p) => p.n)).toEqual([1]);
+    expect(cuisinePhotos("pizza", "md", "unspecified", "Chicken Keema Pizza").every((p) => p.n !== 3)).toBe(true);
+  });
+  it("labels and dishes", () => {
+    expect(cuisineKey("Pizza", "label")).toBe("pizza");
+    expect(imageFor("Pizza", "Margherita Pizza", "landscape", "veg").src).toBe("/cuisines/pizza-3-lg.webp");
+    expect(new Set([0, 1, 2, 3].map((i) => rotateCuisinePhoto("Pizza", i)?.src)).size).toBe(4);
   });
 });
