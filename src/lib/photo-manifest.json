@@ -569,6 +569,81 @@
   "portrait": "/photos/132-cream-roll-p.webp",
   "landscape": "/photos/132-cream-roll-l.webp"
  },
+ "133": {
+  "name": "poha",
+  "portrait": "/photos/133-poha-p.webp",
+  "landscape": "/photos/133-poha-l.webp"
+ },
+ "134": {
+  "name": "watermelon",
+  "portrait": "/photos/134-watermelon-p.webp",
+  "landscape": "/photos/134-watermelon-l.webp"
+ },
+ "135": {
+  "name": "banana",
+  "portrait": "/photos/135-banana-p.webp",
+  "landscape": "/photos/135-banana-l.webp"
+ },
+ "136": {
+  "name": "mixed-fruit",
+  "portrait": "/photos/136-mixed-fruit-p.webp",
+  "landscape": "/photos/136-mixed-fruit-l.webp"
+ },
+ "137": {
+  "name": "cornflakes",
+  "portrait": "/photos/137-cornflakes-p.webp",
+  "landscape": "/photos/137-cornflakes-l.webp"
+ },
+ "138": {
+  "name": "daliya",
+  "portrait": "/photos/138-daliya-p.webp",
+  "landscape": "/photos/138-daliya-l.webp"
+ },
+ "140": {
+  "name": "bread-jam",
+  "portrait": "/photos/140-bread-jam-p.webp",
+  "landscape": "/photos/140-bread-jam-l.webp"
+ },
+ "141": {
+  "name": "boiled-egg",
+  "portrait": "/photos/141-boiled-egg-p.webp",
+  "landscape": "/photos/141-boiled-egg-l.webp"
+ },
+ "142": {
+  "name": "egg-bhurji",
+  "portrait": "/photos/142-egg-bhurji-p.webp",
+  "landscape": "/photos/142-egg-bhurji-l.webp"
+ },
+ "143": {
+  "name": "roti",
+  "portrait": "/photos/143-roti-p.webp",
+  "landscape": "/photos/143-roti-l.webp"
+ },
+ "144": {
+  "name": "jhalmuri",
+  "portrait": "/photos/144-jhalmuri-p.webp",
+  "landscape": "/photos/144-jhalmuri-l.webp"
+ },
+ "145": {
+  "name": "paani-poori",
+  "portrait": "/photos/145-paani-poori-p.webp",
+  "landscape": "/photos/145-paani-poori-l.webp"
+ },
+ "146": {
+  "name": "sprouts-chaat",
+  "portrait": "/photos/146-sprouts-chaat-p.webp",
+  "landscape": "/photos/146-sprouts-chaat-l.webp"
+ },
+ "147": {
+  "name": "laddoo",
+  "portrait": "/photos/147-laddoo-p.webp",
+  "landscape": "/photos/147-laddoo-l.webp"
+ },
+ "148": {
+  "name": "kheer",
+  "portrait": "/photos/148-kheer-p.webp",
+  "landscape": "/photos/148-kheer-l.webp"
+ },
  "01": {
   "name": "pizza",
   "portrait": "/photos/01-pizza-p.webp",
