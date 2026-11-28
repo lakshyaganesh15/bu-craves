@@ -108,3 +108,17 @@ describe("indian sweets photos", () => {
     expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("Indian Sweets", i)?.src)).size).toBe(5);
   });
 });
+
+describe("cake photos", () => {
+  it("cake dishes get cake photos by flavour; the Cakes & Waffles label rotates all five; waffles and brownies keep their own", () => {
+    expect(cuisineKey("Chocolate Truffle Cake")).toBe("cakes");
+    expect(cuisinePhotos("cakes", "md", "unspecified", "Chocolate Truffle Cake").map((p) => p.n)).toEqual([3]);
+    expect(cuisinePhotos("cakes", "md", "unspecified", "Red Velvet Cake").map((p) => p.n)).toEqual([4]);
+    expect(cuisinePhotos("cakes", "md", "unspecified", "Black Forest Cake").length).toBe(5);
+    expect(cuisineKey("Cakes & Waffles", "label")).toBe("cakes");
+    expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("Cakes & Waffles", i)?.src)).size).toBe(5);
+    expect(cuisineKey("Belgian Waffle")).toBeNull();
+    expect(cuisineKey("Brownie")).toBeNull();
+  });
+  it("Indian Sweets still resolves to sweets, not cakes", () => expect(cuisineKey("Indian Sweets", "label")).toBe("indian-sweets"));
+});

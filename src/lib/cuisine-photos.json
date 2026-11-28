@@ -142,6 +142,39 @@
           "tags": "laddu|laddoo|ladoo|coconut|nariyal"
         }
       ]
+    },
+    {
+      "key": "cakes",
+      "match": "cake|pastry|pastries|cheesecake|tiramisu|gateau|\\bpie\\b",
+      "label": "cake|waffle|pastr|dessert",
+      "alt": "Cakes",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "any",
+          "tags": "fruit|strawberry|berry|sponge"
+        },
+        {
+          "n": 2,
+          "diet": "any",
+          "tags": "honey|layer|vanilla|cream|butterscotch"
+        },
+        {
+          "n": 3,
+          "diet": "any",
+          "tags": "chocolate|truffle|mango|pastry|pastries"
+        },
+        {
+          "n": 4,
+          "diet": "any",
+          "tags": "red velvet|velvet|slice|pastry|matcha|carrot"
+        },
+        {
+          "n": 5,
+          "diet": "any",
+          "tags": "strawberry|tiramisu|slice|pastry|coffee"
+        }
+      ]
     }
   ]
 }
