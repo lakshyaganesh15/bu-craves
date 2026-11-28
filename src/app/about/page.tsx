@@ -5,11 +5,12 @@ import { SplitReveal } from "@/components/home/SplitReveal";
 import { MagneticLink } from "@/components/home/MagneticLink";
 import { PixelSprite, type SpriteName } from "@/components/pixel/PixelSprite";
 import { IconArrow, IconCheck, IconCompass, IconFlag, IconHeart, IconSearch, IconSpark, IconStar, IconUser } from "@/components/art/icons";
+import { BillShowcase } from "@/components/about/BillShowcase";
 import { Reveal, ScrollWords, SpotCard, Stagger, StaggerItem, StepLine } from "@/components/about/AboutParts";
 
 export const metadata = {
   title: "About BU Craves",
-  description: "Why BU Craves exists and everything it does: ratings, today's mess menu, nearby restaurants, Ask Food AI, outlet dashboards and the kitchen view.",
+  description: "Why BU Craves exists and everything it does: ratings, today's mess menu, nearby restaurants, Ask Food AI, outlet dashboards, counter billing with review QR slips and the kitchen view.",
 };
 
 type Icon = typeof IconStar;
@@ -21,10 +22,11 @@ const FEATURES: { Icon: Icon; tag: string; title: string; text: string }[] = [
   { Icon: IconSpark, tag: "Students", title: "Ask Food AI", text: "Tell it what you crave: “spicy veg lunch under ₹150”. It suggests real dishes from real menus." },
   { Icon: IconSearch, tag: "Kitchens", title: "Reports for kitchens", text: "Every outlet gets anonymous feedback, its top complaints and an AI summary that sticks to the numbers." },
   { Icon: IconUser, tag: "Kitchens", title: "A login for every outlet", text: "Each manager edits their own menu and reads their own feedback. Nothing else, nobody else's." },
+  { Icon: IconCheck, tag: "Kitchens", title: "Counter billing + QR slips", text: "Tap the order, print a 5 × 5 cm slip with a review QR, and see how many of each dish sold today." },
   { Icon: IconFlag, tag: "Trust", title: "Kitchen view", text: "A demo window into how food is prepared: live from a phone camera, only with permission, faces blurred, never recorded." },
   { Icon: IconCheck, tag: "Trust", title: "Honest by design", text: "Bennett emails only, anonymous reviews, three reviews before a rating counts, and managers can't rate themselves." },
 ];
-const TICKER = ["Rate in 10 seconds", "Today's mess menu", "Ask Food AI", "Nearby restaurants", "Kitchen view", "Outlet dashboards", "Honest by design", "Made by students"];
+const TICKER = ["Rate in 10 seconds", "Today's mess menu", "Ask Food AI", "Nearby restaurants", "Kitchen view", "Counter billing", "Outlet dashboards", "Honest by design", "Made by students"];
 const STEPS = [
   { n: "01", t: "Pick the meal", d: "Choose where you ate and what you had. On the mess, you'll see only today's dishes, in the meal they were served." },
   { n: "02", t: "Tap, tag, done", d: "Give stars, add a tag like “served cold” or “great value”, and a line if you want. Ten seconds." },
@@ -120,6 +122,13 @@ export default async function AboutPage() {
             </StaggerItem>
           ))}
         </Stagger>
+      </section>
+
+      {/* COUNTER BILLING */}
+      <section aria-labelledby="bill-h" className="mx-auto max-w-5xl">
+        <Reveal className="mb-10 text-center"><p className="kicker">New for outlets</p><h2 id="bill-h" className="font-display mt-2 text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.035em]">A bill that asks for <span className="font-serif font-normal italic text-brand">your review</span></h2>
+          <p className="mx-auto mt-4 max-w-xl text-ink/65">Counter billing for campus outlets: the order is counted, a tiny 5 × 5 cm slip prints, and the QR on it takes the student straight to rating that meal.</p></Reveal>
+        <BillShowcase />
       </section>
 
       {/* HOW IT WORKS */}

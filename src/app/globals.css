@@ -179,3 +179,31 @@ body { background: var(--color-cream); color: var(--color-ink); font-family: var
 html, body { overflow-x: clip; }
 .btn-light-ghost { background: transparent; color: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-cream) 45%, transparent); }
 .btn-light-ghost:hover { background: color-mix(in srgb, var(--color-cream) 12%, transparent); border-color: var(--color-cream); }
+
+/* ---------- Counter billing: the 5 x 5 cm slip (BillSlip.tsx). Sized in mm so preview and printout match. ---------- */
+.slip { width: 50mm; height: 50mm; box-sizing: border-box; padding: 2.4mm 2.6mm 2.2mm; background: #fffdf7; color: #24211e; display: flex; flex-direction: column; overflow: hidden; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 6.2pt; line-height: 1.25; }
+.slip-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: .25mm dashed #24211e; padding-bottom: .8mm; }
+.slip-brand { font-family: var(--font-display, sans-serif); font-weight: 800; font-size: 10.5pt; letter-spacing: -.04em; line-height: 1; }
+.slip-brand b { color: #d94f30; font-weight: 800; }
+.slip-no { font-weight: 700; font-size: 8pt; }
+.slip-meta { display: flex; justify-content: space-between; gap: 1mm; margin: .8mm 0 .6mm; font-size: 5.2pt; color: #555; white-space: nowrap; }
+.slip-place { overflow: hidden; text-overflow: ellipsis; font-weight: 700; color: #24211e; }
+.slip-items { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; }
+.slip-items li { display: grid; grid-template-columns: 4.4mm minmax(0, 1fr) auto; gap: .8mm; }
+.slip-q { font-weight: 700; }
+.slip-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slip-p { text-align: right; font-variant-numeric: tabular-nums; }
+.slip-total { display: flex; justify-content: space-between; margin: .6mm 0; padding: .6mm 0; border-top: .25mm dashed #24211e; border-bottom: .25mm dashed #24211e; font-weight: 800; font-size: 8pt; }
+.slip-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5mm; }
+.slip-cta { margin: 0; font-family: var(--font-pixel, monospace); font-size: 5pt; line-height: 1.4; text-transform: uppercase; }
+.slip-cta b { font-size: 6pt; color: #d94f30; }
+.slip-cta span { font-family: ui-monospace, Menlo, monospace; text-transform: none; color: #555; font-size: 4.4pt; }
+.slip-qr { width: 15mm; height: 15mm; display: block; image-rendering: pixelated; flex: none; }
+.slip-shadow { filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+@media print {
+  @page { size: 50mm 50mm; margin: 0; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  .slip-print, .slip-print * { visibility: visible !important; }
+  .slip-print { display: block !important; position: fixed; left: 0; top: 0; width: 50mm; height: 50mm; }
+}

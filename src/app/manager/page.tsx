@@ -99,6 +99,11 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
         </section>
       )}
 
+      <section className="card flex flex-wrap items-center justify-between gap-3 p-5" aria-label="Counter billing">
+        <div><h2 className="font-display text-xl font-bold">Counter billing</h2><p className="text-sm text-ink/60">Tap what the student ordered, print a 5 × 5 cm slip with a review QR, and see how many of each dish you sold today.</p></div>
+        <Link href={`/manager/billing?place=${place.slug}`} className="btn btn-dark">Open billing</Link>
+      </section>
+
       {feedFor(place.slug)?.live && (
         <section className="card flex flex-wrap items-center justify-between gap-3 p-5" aria-label="Kitchen view">
           <div><h2 className="font-display text-xl font-bold">Kitchen view (demo)</h2><p className="text-sm text-ink/60">Show students how food is prepared. Go live from your phone, only with the kitchen team&apos;s permission.</p></div>
