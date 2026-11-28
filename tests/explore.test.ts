@@ -2,7 +2,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { filterAndSort, type ExploreRow } from "@/lib/explore";
+import { filterAndSort, outletOptions, type ExploreRow } from "@/lib/explore";
 
 let rows: ExploreRow[] = [];
 
@@ -75,3 +75,22 @@ describe("Explore: Biryani", () => {
     expect(filterAndSort(rows, "Biryani", { ...F, category: "Rolls" }, "quality", 3)).toHaveLength(0);
   });
 });
+
+describe("Explore: outlet filter", () => {
+  it("one outlet + one dish type works, and does not touch the other outlets", () => {
+    const rows = [
+      { ...mkRow("a", "Cold Coffee", "Drinks", "b2b", "B2B", "food_point") },
+      { ...mkRow("b", "Biryani", "Main", "b2b", "B2B", "food_point") },
+      { ...mkRow("c", "Mojito", "Drinks", "quench", "Quench", "food_point") },
+      { ...mkRow("d", "Dal", "Main", "gobble-mess", "Gobble Mess", "mess") },
+    ];
+    expect(filterAndSort(rows, "", { ...F, place: "b2b", category: "Drinks" }, "quality", 3).map((r) => r.dishName)).toEqual(["Cold Coffee"]);
+    expect(filterAndSort(rows, "", { ...F, place: "b2b" }, "quality", 3)).toHaveLength(2);
+    expect(filterAndSort(rows, "", { ...F, category: "Drinks" }, "quality", 3)).toHaveLength(2);
+    expect(filterAndSort(rows, "", { ...F, place: "all" }, "quality", 3)).toHaveLength(4);
+    expect(outletOptions(rows).map((g) => [g.label, g.outlets.map((o) => o.name)])).toEqual([["Campus mess", ["Gobble Mess"]], ["Campus food points", ["B2B", "Quench"]]]);
+  });
+});
+function mkRow(id: string, dishName: string, category: string, placeSlug: string, placeName: string, placeType: "mess" | "food_point" | "restaurant"): ExploreRow {
+  return { dishId: id, dishName, category, price: 100, priceNote: null, foodPref: "veg", verified: false, placeSlug, placeName, placeType, reviewCount: 1, avgQuality: 5, avgDelivery: null, deliveryCount: 0, neverAgainCount: 0 };
+}

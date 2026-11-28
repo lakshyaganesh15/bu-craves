@@ -28,6 +28,8 @@ export interface ExploreFilters {
   category: string;
   pref: "all" | FoodPref;
   ptype: PlaceType | "all";
+  /** one outlet (place slug), or "all" */
+  place?: string;
 }
 
 export function filterAndSort(rows: ExploreRow[], q: string, f: ExploreFilters, sort: SortKey, min: number): ExploreRow[] {
@@ -38,6 +40,14 @@ export function filterAndSort(rows: ExploreRow[], q: string, f: ExploreFilters, 
   });
   return rows
     .filter((r) => matchesQuery(r, q))
-    .filter((r) => (f.category === "all" || r.category === f.category) && (f.pref === "all" || r.foodPref === f.pref) && (f.ptype === "all" || r.placeType === f.ptype))
+    .filter((r) => (f.category === "all" || r.category === f.category) && (f.pref === "all" || r.foodPref === f.pref) && (f.ptype === "all" || r.placeType === f.ptype) && (!f.place || f.place === "all" || r.placeSlug === f.place))
     .sort((a, b) => cmp(rank(a), rank(b)) || a.placeName.localeCompare(b.placeName));
+}
+
+/** Outlets present in the rows, grouped for a dropdown: messes, campus food points, then restaurants (A-Z inside each). */
+export function outletOptions(rows: ExploreRow[]): { type: PlaceType; label: string; outlets: { slug: string; name: string; count: number }[] }[] {
+  const m = new Map<string, { slug: string; name: string; type: PlaceType; count: number }>();
+  for (const r of rows) { const o = m.get(r.placeSlug); if (o) o.count++; else m.set(r.placeSlug, { slug: r.placeSlug, name: r.placeName, type: r.placeType, count: 1 }); }
+  const groups: [PlaceType, string][] = [["mess", "Campus mess"], ["food_point", "Campus food points"], ["restaurant", "Outside restaurants"]];
+  return groups.map(([type, label]) => ({ type, label, outlets: [...m.values()].filter((o) => o.type === type).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.outlets.length);
 }

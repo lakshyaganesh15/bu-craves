@@ -10,7 +10,7 @@ import { ScoreRing } from "./ScoreRing";
 import { DishArt } from "./art/DishArt";
 import { IconArrow, IconSearch } from "./art/icons";
 import { fmtPrice, lovedByStudents, ratingState, type SortKey } from "@/lib/rating";
-import { filterAndSort, matchesQuery, type ExploreRow } from "@/lib/explore";
+import { outletOptions, filterAndSort, matchesQuery, type ExploreRow } from "@/lib/explore";
 import { FOOD_PREF_LABEL, PLACE_TYPE_LABEL, type FoodPref, type PlaceType } from "@/lib/types";
 export type { ExploreRow };
 
@@ -37,20 +37,27 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
   const [category, setCategory] = useState("all");
   const [pref, setPref] = useState<"all" | FoodPref>("all");
   const [ptype, setPtype] = useState<PlaceType | "all">(initialType ?? "all");
+  const [place, setPlace] = useState("all");
 
   const [visible, setVisible] = useState(24);
   const needle = q.trim();
-  const matched = useMemo(() => rows.filter((r) => matchesQuery(r, q)), [rows, q]);
+  const outlets = useMemo(() => outletOptions(rows).map((g) => ({ ...g, outlets: ptype === "all" || g.type === ptype ? g.outlets : [] })).filter((g) => g.outlets.length), [rows, ptype]);
+  // Dish chips and their counts follow the search, the outlet, the place type and the veg filter, so "B2B" + "Drinks" works in two taps.
+  const matched = useMemo(() => rows.filter((r) => matchesQuery(r, q) && (place === "all" || r.placeSlug === place) && (ptype === "all" || r.placeType === ptype) && (pref === "all" || r.foodPref === pref)), [rows, q, place, ptype, pref]);
   const categories = useMemo(() => {
     const m = new Map<string, number>();
     matched.forEach((r) => m.set(r.category, (m.get(r.category) ?? 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [matched]);
   const shown = useMemo(
-    () => filterAndSort(rows, q, { category, pref, ptype }, sort, min),
-    [rows, q, category, pref, ptype, sort, min],
+    () => filterAndSort(rows, q, { category, pref, ptype, place }, sort, min),
+    [rows, q, category, pref, ptype, place, sort, min],
   );
-  useEffect(() => setVisible(24), [q, category, pref, ptype, sort]);
+  useEffect(() => setVisible(24), [q, category, pref, ptype, place, sort]);
+  // A chosen dish type that the new selection does not have falls back to "All dishes" instead of showing nothing.
+  useEffect(() => { if (category !== "all" && !categories.some(([c]) => c === category)) setCategory("all"); }, [categories, category]);
+  // Picking a place type that does not include the chosen outlet clears the outlet.
+  useEffect(() => { if (place !== "all" && !outlets.some((g) => g.outlets.some((o) => o.slug === place))) setPlace("all"); }, [outlets, place]);
   const placesCount = new Set(shown.map((r) => r.placeSlug)).size;
 
   // "Top pick" ribbon: only when the leader really has data for the chosen sort.
@@ -99,6 +106,20 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
             </button>
           ))}
         </div>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Outlet">
+          <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Outlet</span>
+          <label className="sr-only" htmlFor="explore-outlet">Choose an outlet</label>
+          <select id="explore-outlet" value={place} onChange={(e) => { setPlace(e.target.value); setCategory("all"); }}
+            className="chip !min-h-10 max-w-full cursor-pointer appearance-none bg-paper pr-8 font-semibold" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2324211e' stroke-width='2'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right 12px center" }}>
+            <option value="all">All outlets</option>
+            {outlets.map((g) => (
+              <optgroup key={g.type} label={g.label}>
+                {g.outlets.map((o) => <option key={o.slug} value={o.slug}>{o.name} ({o.count})</option>)}
+              </optgroup>
+            ))}
+          </select>
+          {place !== "all" && <button type="button" className="text-sm font-semibold text-brand underline" onClick={() => setPlace("all")}>Show all outlets</button>}
+        </div>
         {categories.length > 1 && (
           <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Category">
             <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">Dish</span>
@@ -114,7 +135,7 @@ export function ExploreClient({ rows, initialQuery, initialType, min }: {
 
       <div className="flex items-end justify-between" aria-live="polite">
         <h2 className="font-display text-2xl font-bold">
-          {needle ? <>“{needle}” <span className="text-ink/40">·</span> </> : "All dishes · "}
+          {needle ? <>“{needle}” <span className="text-ink/40">·</span> </> : <>{place !== "all" ? (outlets.flatMap((g) => g.outlets).find((o) => o.slug === place)?.name ?? "") : "All dishes"}{category !== "all" ? ` · ${category}` : ""} · </>}
           <span className="text-brand">{placesCount} place{placesCount === 1 ? "" : "s"}</span>
         </h2>
         <p className="text-sm text-ink/50">{shown.length} item{shown.length === 1 ? "" : "s"}</p>
