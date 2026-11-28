@@ -5,10 +5,52 @@
       "match": "bi?r(i?y|i)ani",
       "alt": "Biryani",
       "photos": [
-        { "n": 1, "diet": "veg" },
-        { "n": 2, "diet": "meat" },
-        { "n": 3, "diet": "egg" },
-        { "n": 4, "diet": "meat" }
+        {
+          "n": 1,
+          "diet": "veg"
+        },
+        {
+          "n": 2,
+          "diet": "meat"
+        },
+        {
+          "n": 3,
+          "diet": "egg"
+        },
+        {
+          "n": 4,
+          "diet": "meat"
+        }
+      ],
+      "label": "bi?r(i?y|i)ani"
+    },
+    {
+      "key": "south-indian",
+      "match": "dosa|dosai|uttapam|uttappam|uthappam",
+      "label": "dosa|idli|idly|south|uttapam|uttappam|vada|sambar|udupi|appam",
+      "alt": "South Indian",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "veg",
+          "tags": "dosa|dosai"
+        },
+        {
+          "n": 2,
+          "diet": "veg",
+          "tags": "uttapam|uttappam|uthappam"
+        },
+        {
+          "n": 3,
+          "diet": "veg",
+          "strict": true,
+          "tags": "meal|thali|sadya|combo|platter"
+        },
+        {
+          "n": 4,
+          "diet": "veg",
+          "tags": "dosa|dosai"
+        }
       ]
     }
   ]

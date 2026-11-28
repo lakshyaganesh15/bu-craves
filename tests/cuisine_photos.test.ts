@@ -38,3 +38,25 @@ describe("supplied cuisine photos", () => {
     expect(cuisinePool("Pizza").length).toBeGreaterThan(0); // other cuisines keep working
   });
 });
+
+describe("south indian photos", () => {
+  it("dosa and uttapam dishes get matching photos; a meal photo is never used for a dosa", () => {
+    expect(cuisineKey("Masala Dosa")).toBe("south-indian");
+    expect(cuisineKey("Onion Uttapam")).toBe("south-indian");
+    for (const n of ["Masala Dosa", "Paper Dosa", "Mysore Masala Dosa", "Cheese Dosa"]) expect(cuisinePhotos("south-indian", "md", "veg", n).every((p) => p.n !== 3)).toBe(true);
+    expect(cuisinePhotos("south-indian", "md", "veg", "Onion Uttapam").map((p) => p.n)).toEqual([2]);
+    expect(cuisinePhotos("south-indian", "md", "veg", "South Indian Meal").some((p) => p.n === 3)).toBe(true);
+  });
+  it("an idli or vada dish keeps its own photo (no dosa picture for it), but the cuisine label still rotates all four", () => {
+    expect(cuisineKey("Idli Sambar")).toBeNull();
+    expect(imageFor("Breakfast", "Idli Sambar").src).not.toContain("/cuisines/south-indian");
+    expect(imageFor("Breakfast", "Masala Dosa").src).toMatch(/\/cuisines\/south-indian-[14]-md\.webp$/);
+    expect(cuisineKey("Dosa & Idli", "label")).toBe("south-indian");
+    expect(new Set([0, 1, 2, 3].map((i) => rotateCuisinePhoto("Dosa & Idli", i)?.src)).size).toBe(4);
+  });
+  it("biryani and south indian do not steal each other's labels", () => {
+    expect(cuisineKey("Biryani", "label")).toBe("biryani");
+    expect(cuisineKey("South Indian", "label")).toBe("south-indian");
+    expect(cuisineKey("Pizza", "label")).toBeNull();
+  });
+});

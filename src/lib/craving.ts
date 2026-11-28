@@ -45,7 +45,7 @@ const GENERIC = ["04", "01", "02", "03", "07"];
 
 /** Up to five different real photos around a Nearby cuisine label, for the card fan. */
 export function cuisinePool(label: string): { src: string; name: string }[] {
-  const key = cuisineKey(label);
+  const key = cuisineKey(label, "label");
   const custom = key ? cuisinePhotos(key, "md").map((p) => ({ src: p.src, name: p.alt })) : []; // supplied real photos first
   const slots = POOLS.find(([re]) => re.test(label))?.[1] ?? GENERIC;
   const stock = slots.map((s) => slotPhoto(s, "portrait")).filter((p): p is { src: string; name: string } => !!p);
