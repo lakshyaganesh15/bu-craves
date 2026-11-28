@@ -35,7 +35,7 @@ describe("supplied cuisine photos", () => {
     expect(rotateCuisinePhoto("Biryani", 0)?.src).not.toBe(rotateCuisinePhoto("Biryani", 1)?.src);
     expect(rowPhoto("Biryani", 5)?.src).toBe(rowPhoto("Biryani", 1)?.src); // 4 photos: 5 wraps to 1
     expect(cuisinePool("Biryani").slice(0, 4).every((p) => p.src.startsWith("/cuisines/"))).toBe(true);
-    expect(cuisinePool("Momos").length).toBeGreaterThan(0); // other cuisines keep working
+    expect(cuisinePool("Tandoori Starters").length).toBeGreaterThan(0); // other cuisines keep working
   });
 });
 
@@ -57,7 +57,7 @@ describe("south indian photos", () => {
   it("biryani and south indian do not steal each other's labels", () => {
     expect(cuisineKey("Biryani", "label")).toBe("biryani");
     expect(cuisineKey("South Indian", "label")).toBe("south-indian");
-    expect(cuisineKey("Momos", "label")).toBeNull();
+    expect(cuisineKey("Tandoori Starters", "label")).toBeNull();
   });
 });
 
@@ -121,4 +121,15 @@ describe("cake photos", () => {
     expect(cuisineKey("Brownie")).toBeNull();
   });
   it("Indian Sweets still resolves to sweets, not cakes", () => expect(cuisineKey("Indian Sweets", "label")).toBe("indian-sweets"));
+});
+
+describe("momos photos", () => {
+  it("momo dishes and the Momos label use the five photos; gravy momos get the afghani photo", () => {
+    expect(cuisineKey("Chicken Steamed Momos")).toBe("momos");
+    expect(cuisineKey("Momos", "label")).toBe("momos");
+    expect(cuisinePhotos("momos", "md", "unspecified", "Afghani Momos").map((p) => p.n)).toEqual([1]);
+    expect(cuisinePhotos("momos", "md", "veg", "Veg Momos").length).toBeGreaterThan(1);
+    expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("Momos", i)?.src)).size).toBe(5);
+    expect(imageFor("Snacks", "Chicken Momos", "portrait", "non_veg").src).toContain("/cuisines/momos-");
+  });
 });

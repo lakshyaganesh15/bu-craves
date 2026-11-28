@@ -175,6 +175,39 @@
           "tags": "strawberry|tiramisu|slice|pastry|coffee"
         }
       ]
+    },
+    {
+      "key": "momos",
+      "match": "momo|dumpling|dimsum|dim sum",
+      "label": "momo|dumpling|dim ?sum",
+      "alt": "Momos",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "any",
+          "tags": "afghani|gravy|curry|malai"
+        },
+        {
+          "n": 2,
+          "diet": "any",
+          "tags": "steam|veg"
+        },
+        {
+          "n": 3,
+          "diet": "any",
+          "tags": "street|chicken|steam"
+        },
+        {
+          "n": 4,
+          "diet": "any",
+          "tags": "veg|steam|coriander"
+        },
+        {
+          "n": 5,
+          "diet": "any",
+          "tags": "fried|pan|dumpling|wonton|dimsum|dim sum"
+        }
+      ]
     }
   ]
 }
