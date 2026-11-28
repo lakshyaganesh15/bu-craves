@@ -9,6 +9,12 @@ export interface KitchenFeed {
 
 export const KITCHEN_FEEDS: KitchenFeed[] = [
   { slug: "gobble-mess", title: "Gobble Mess kitchen", clip: { src: "/kitchen/demo.mp4", poster: "/kitchen/demo-poster.jpg" }, live: true },
+  // every outlet with a manager login can run the live demo; add a clip later with  clip: { src: "/kitchen/<slug>.mp4" }
+  { slug: "paid-mess", title: "Paid Mess kitchen", clip: null, live: true },
+  { slug: "quench", title: "Quench kitchen", clip: null, live: true },
+  { slug: "southern", title: "Southern kitchen", clip: null, live: true },
+  { slug: "b2b", title: "B2B kitchen", clip: null, live: true },
+  { slug: "house-of-chow", title: "House of Chow kitchen", clip: null, live: true },
 ];
 
 export const feedFor = (slug: string): KitchenFeed | undefined => KITCHEN_FEEDS.find((f) => f.slug === slug);
