@@ -10,7 +10,10 @@ export interface OpenBus { bus: Bus; close: () => void }
  */
 export async function openBus(slug: string, role: "host" | "viewer"): Promise<OpenBus> {
   const supabase = createBrowserSupabase();
-  await supabase.realtime.setAuth(); // use the logged-in user's token for the private channels
+  // Private channels check the logged-in user's token, so hand it to Realtime explicitly.
+  const { data: sess } = await supabase.auth.getSession();
+  if (!sess.session) throw new Error("Not logged in: please log in again");
+  await supabase.realtime.setAuth(sess.session.access_token);
   const opts = { config: { private: true, broadcast: { self: false } } };
   const host = supabase.channel(`kitchen:${slug}:host`, opts);
   const viewers = supabase.channel(`kitchen:${slug}:viewers`, opts);
@@ -20,10 +23,13 @@ export async function openBus(slug: string, role: "host" | "viewer"): Promise<Op
 
   const join = (ch: ReturnType<typeof supabase.channel>) =>
     new Promise<void>((resolve, reject) => {
-      const t = setTimeout(() => reject(new Error("Timed out connecting")), 12000);
+      const t = setTimeout(() => reject(new Error(`Timed out connecting to ${ch.topic}`)), 12000);
       ch.subscribe((status, err) => {
         if (status === "SUBSCRIBED") { clearTimeout(t); resolve(); }
-        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") { clearTimeout(t); reject(err ?? new Error(status)); }
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          clearTimeout(t);
+          reject(new Error(`${status} on ${ch.topic}${err ? `: ${err.message ?? String(err)}` : ""}`));
+        }
       });
     });
   // The host must read `viewers` and send on `host`; a viewer must read `host` (it may only be allowed to SEND on `viewers`).

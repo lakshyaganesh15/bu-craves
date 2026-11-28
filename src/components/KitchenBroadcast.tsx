@@ -27,8 +27,8 @@ export function KitchenBroadcast({ feeds }: { feeds: { slug: string; title: stri
     } catch (e) {
       stop();
       const msg = e instanceof Error ? e.message : "";
-      setError(/permission|denied|notallowed/i.test(msg) ? "Camera permission was denied. Allow the camera for this site and try again."
-        : /timed out|channel|closed/i.test(msg) ? "Couldn't connect to the live channel. Ask the admin to run supabase/kitchen_realtime.sql, and check you are logged in as this outlet's manager."
+      setError(/permission|denied|notallowed/i.test(msg) && !/channel/i.test(msg) ? "Camera permission was denied. Allow the camera for this site and try again."
+        : /timed out|channel|closed|logged in/i.test(msg) ? `Couldn't connect to the live channel. Detail: ${msg}`
         : msg || "Couldn't start the camera.");
     }
   }

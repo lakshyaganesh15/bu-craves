@@ -9,6 +9,7 @@ type Status = ViewerState | "login" | "setup";
 /** Viewer side of the live demo: shows the outlet manager's phone camera when they are live. Logged-in students only. */
 export function KitchenLive({ slug, title, loggedIn }: { slug: string; title: string; loggedIn: boolean }) {
   const [status, setStatus] = useState<Status>(loggedIn ? "searching" : "login");
+  const [detail, setDetail] = useState("");
   const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -25,7 +26,8 @@ export function KitchenLive({ slug, title, loggedIn }: { slug: string; title: st
         viewer.onState = (s) => { setStatus(s); if (timer) clearTimeout(timer); };
         // nothing heard for a while = the camera is not live
         timer = setTimeout(() => setStatus((s) => (s === "searching" ? "ended" : s)), 9000);
-      } catch {
+      } catch (e) {
+        setDetail(e instanceof Error ? e.message : String(e));
         setStatus("setup");
       }
     })();
@@ -46,7 +48,7 @@ export function KitchenLive({ slug, title, loggedIn }: { slug: string; title: st
         {!live && (
           <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-cream/75">
             {status === "login" ? <p><span className="font-display block text-xl text-cream">Log in to watch</span><Link href={`/login?next=/places/${slug}`} className="btn btn-primary mt-3">Log in</Link></p>
-              : status === "setup" ? <p><span className="font-display block text-xl text-cream">Live view isn&apos;t set up yet</span><span className="mt-1 block text-sm">The admin needs to run supabase/kitchen_realtime.sql once.</span></p>
+              : status === "setup" ? <p><span className="font-display block text-xl text-cream">Live view isn&apos;t set up yet</span><span className="mt-1 block text-sm">The admin needs to run supabase/kitchen_realtime.sql once.</span>{detail && <span className="mt-2 block text-xs text-cream/50">Detail: {detail}</span>}</p>
               : status === "connecting" ? <p className="font-display text-xl text-cream">Connecting to the camera…</p>
               : status === "searching" ? <p className="font-display text-xl text-cream">Looking for the camera…</p>
               : <p><span className="font-display block text-xl text-cream">Not live right now</span><span className="mt-1 block text-sm">When the outlet starts its demo camera, it appears here by itself.</span></p>}
