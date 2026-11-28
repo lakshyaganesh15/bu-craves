@@ -96,14 +96,24 @@ Key decisions:
 
 ## Setup
 
-Full guide with screenshots-free step-by-step: **[docs/SETUP.md](docs/SETUP.md)**. Short version:
+Full guide: **[docs/SETUP.md](docs/SETUP.md)**. Short version:
 
 ```bash
 npm install
 cp .env.example .env.local     # fill in Supabase URL + anon key (+ Gemini key)
-# run supabase/schema.sql then supabase/seed.sql in the Supabase SQL editor
-npm run dev
+npm run dev                    # http://localhost:3000
+npm test                       # automated tests (database rules run on PGlite, no account needed)
 ```
+
+**Database (Supabase SQL editor, run in this order; every file is safe to run again):**
+1. `supabase/schema.sql` (tables, row-level security, triggers; it already includes counter billing, crowd meter, meal plans, replies, "You said, we did" and outlet status)
+2. `supabase/seed.sql` (campus outlets and starter dishes)
+3. `supabase/seed_outlet_menus.sql` (outlet menus and prices)
+4. `supabase/seed_gobble_dated_menu.sql` (Gobble Mess dated menu)
+5. `supabase/seed_nearby_restaurants.sql` (delivery restaurants by cuisine with Zomato links)
+6. `supabase/kitchen_realtime.sql` (only for the live kitchen camera demo)
+
+Then set a user's role from the SQL editor, e.g. `select public.assign_place_manager('manager@bennett.edu.in', 'gobble-mess');` for a manager, or `update profiles set role = 'admin' where ...` for an admin (see docs/MANAGERS.md).
 
 ## Environment variables
 
@@ -117,6 +127,8 @@ npm run dev
 | `AI_MODEL` | no | `gemini-flash-latest` | Gemini model id |
 | `MIN_REVIEWS_FOR_AI_REPORT` | no | `3` | Minimum reviews in the window to generate a report |
 | `AI_REPORT_DAYS` | no | `7` | Report window |
+| `NEXT_PUBLIC_SITE_URL` | no | request host | Public site address used inside the billing QR code |
+| `TURN_USERNAME`, `TURN_CREDENTIAL` (or `METERED_DOMAIN` + `METERED_API_KEY`, or `CLOUDFLARE_TURN_*`) | no | – | Optional TURN relay so the live kitchen camera demo works across different mobile networks. Server-only |
 
 No secrets are committed; `.env*` is git-ignored (only `.env.example` is tracked).
 
