@@ -114,3 +114,13 @@ export class KitchenViewer {
     }
   }
 }
+
+/** Asks the server for STUN + (if configured) TURN servers, so the demo also works across different mobile networks. Never throws. */
+export async function fetchIceServers(): Promise<RTCIceServer[]> {
+  try {
+    const r = await fetch("/api/turn", { cache: "no-store" });
+    const j = (await r.json()) as { iceServers?: RTCIceServer[] };
+    if (Array.isArray(j.iceServers) && j.iceServers.length) return j.iceServers;
+  } catch { /* offline or blocked: use STUN only */ }
+  return ICE_SERVERS;
+}

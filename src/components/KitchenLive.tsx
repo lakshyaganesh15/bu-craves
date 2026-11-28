@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { openBus, type OpenBus } from "@/lib/kitchen-bus";
-import { KitchenViewer, type ViewerState } from "@/lib/kitchen-rtc";
+import { KitchenViewer, fetchIceServers, type ViewerState } from "@/lib/kitchen-rtc";
 
 type Status = ViewerState | "login" | "setup";
 
@@ -21,7 +21,7 @@ export function KitchenLive({ slug, title, loggedIn }: { slug: string; title: st
         const o = await openBus(slug, "viewer");
         if (off) { o.close(); return; }
         closed = o;
-        viewer = new KitchenViewer(o.bus);
+        viewer = new KitchenViewer(o.bus, await fetchIceServers());
         viewer.onStream = (s) => { if (video.current) { video.current.srcObject = s; void video.current.play().catch(() => undefined); } };
         viewer.onState = (s) => { setStatus(s); if (timer) clearTimeout(timer); };
         // nothing heard for a while = the camera is not live

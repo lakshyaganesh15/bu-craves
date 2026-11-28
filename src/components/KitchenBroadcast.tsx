@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { openBus, type OpenBus } from "@/lib/kitchen-bus";
-import { KitchenHost } from "@/lib/kitchen-rtc";
+import { KitchenHost, fetchIceServers } from "@/lib/kitchen-rtc";
 
 /** Host side: the outlet manager opens this on a phone, allows the camera and presses Go live. Nothing is recorded or stored. */
 export function KitchenBroadcast({ feeds }: { feeds: { slug: string; title: string }[] }) {
@@ -19,7 +19,7 @@ export function KitchenBroadcast({ feeds }: { feeds: { slug: string; title: stri
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 24 } }, audio: false });
       if (preview.current) { preview.current.srcObject = stream; void preview.current.play().catch(() => undefined); }
       const bus = await openBus(slug, "host");
-      const host = new KitchenHost(bus.bus, stream);
+      const host = new KitchenHost(bus.bus, stream, await fetchIceServers());
       host.onViewers = setViewers;
       host.start();
       state.current = { stream, host, bus };
