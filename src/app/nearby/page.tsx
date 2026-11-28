@@ -8,7 +8,8 @@ import { fmtPrice, toNum } from "@/lib/rating";
 import { IconArrow } from "@/components/art/icons";
 import { ZomatoButton } from "@/components/ZomatoButton";
 import { CallButton } from "@/components/CallButton";
-import { cuisinePhoto } from "@/lib/craving";
+import { cuisinePhoto, cuisinePool } from "@/lib/craving";
+import { BounceCards } from "@/components/food/BounceCards";
 import { monogram } from "@/lib/monogram";
 
 export const metadata = { title: "Nearby restaurants", description: "Compare the same dish across restaurants that deliver to Bennett University." };
@@ -21,7 +22,7 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
   const chips = nearbyItems(items);
   const key = chips.find((c) => c.key === itemKey(sp.item ?? ""))?.key ?? chips[0]?.key ?? "";
   const label = chips.find((c) => c.key === key)?.label ?? "";
-  const bannerImg = label ? cuisinePhoto(label, "landscape") : null;
+  const pool = label ? cuisinePool(label) : [];
 
   const supabase = await createClient();
   const restaurantIds = [...new Set(items.filter((i) => i.place.type === "restaurant").map((i) => i.place.id))];
@@ -47,15 +48,16 @@ export default async function NearbyPage({ searchParams }: { searchParams: Promi
 
   return (
     <div className="space-y-7">
-      <section className="relative isolate overflow-hidden rounded-3xl bg-ink px-6 py-9 text-cream sm:px-9 sm:py-12" aria-labelledby="nearby-h">
-        {bannerImg && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={key} src={bannerImg.src} alt="" width={960} height={540} decoding="async" className="banner-img absolute inset-0 -z-20 h-full w-full object-cover" aria-hidden="true" />
-        )}
-        <span className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/35" aria-hidden="true" />
-        <p className="font-pixel text-[0.7rem] uppercase tracking-widest text-star">Outside food</p>
-        <h1 id="nearby-h" className="font-display mt-3 text-[clamp(2.2rem,6vw,3.4rem)] font-semibold leading-[0.98] tracking-[-0.04em]">Nearby <span className="font-serif font-normal italic text-flame">restaurants</span></h1>
-        <p className="mt-3 max-w-xl text-cream/75">The same dish from restaurants that deliver to the campus gate: price, the restaurant&apos;s rating elsewhere, and what Bennett students say about the food, the portion and the delivery.</p>
+      <section className="relative isolate overflow-hidden rounded-3xl bg-ink px-6 py-8 text-cream sm:px-9 sm:py-10" aria-labelledby="nearby-h">
+        <span className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl" aria-hidden="true" />
+        <div className="relative grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="font-pixel text-[0.7rem] uppercase tracking-widest text-star">Outside food</p>
+            <h1 id="nearby-h" className="font-display mt-3 text-[clamp(2.2rem,6vw,3.3rem)] font-semibold leading-[0.98] tracking-[-0.04em]">Nearby <span className="font-serif font-normal italic text-flame">restaurants</span></h1>
+            <p className="mt-3 max-w-md text-cream/75">The same dish from restaurants that deliver to the campus gate: price, the restaurant&apos;s rating elsewhere, and what Bennett students say about the food, the portion and the delivery.</p>
+          </div>
+          {pool.length > 0 && <BounceCards key={key} photos={pool} className="mx-auto md:ml-auto md:mr-0" />}
+        </div>
       </section>
 
       {chips.length === 0 ? (

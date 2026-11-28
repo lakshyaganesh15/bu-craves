@@ -228,8 +228,8 @@ html, body { overflow-x: clip; }
 .bg-food { opacity: 0; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 74%); mask-image: radial-gradient(circle, #000 52%, transparent 74%); filter: saturate(1.05) blur(.4px); animation: bg-food var(--t, 22s) ease-in-out var(--d, 0s) infinite backwards; will-change: opacity, transform; }
 @keyframes bg-food {
   0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(.94) rotate(-4deg); }
-  22% { opacity: .3; }
-  78% { opacity: .3; }
+  22% { opacity: .5; }
+  78% { opacity: .5; }
   100% { opacity: 0; transform: translate3d(-14px, -36px, 0) scale(1.06) rotate(4deg); }
 }
-@media (prefers-reduced-motion: reduce) { .bg-food { animation: none !important; opacity: .14; } }
+@media (prefers-reduced-motion: reduce) { .bg-food { animation: none !important; opacity: .25; } }

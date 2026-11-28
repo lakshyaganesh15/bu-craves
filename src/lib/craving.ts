@@ -25,3 +25,25 @@ export function cuisinePhoto(label: string, shape: "portrait" | "landscape" = "p
   const slot = /sweet|mithai|dessert/i.test(label) ? "32" : /tandoori|kebab|tikka|starter|grill/i.test(label) ? "118" : null;
   return slot ? slotPhoto(slot, shape) : null;
 }
+
+const POOLS: [RegExp, string[]][] = [
+  [/biryani/i, ["04", "23", "128", "52", "143"]],
+  [/north indian|thali|meal/i, ["06", "26", "112", "27", "29"]],
+  [/burger/i, ["02", "45", "16", "123", "13"]],
+  [/cake|waffle/i, ["33", "47", "48", "132", "32"]],
+  [/dosa|idli|south/i, ["07", "22", "11", "133", "143"]],
+  [/sweet|mithai/i, ["32", "147", "148", "47", "55"]],
+  [/momo/i, ["03", "41", "131", "09", "30"]],
+  [/pizza/i, ["01", "14", "126", "127", "16"]],
+  [/tandoori|kebab|tikka|starter|grill/i, ["118", "119", "43", "31", "120"]],
+  [/chinese|noodle|rice/i, ["09", "125", "49", "50", "107"]],
+  [/roll|wrap/i, ["08", "46", "21", "43", "16"]],
+  [/drink|shake|coffee|beverage|dessert/i, ["13", "35", "102", "42", "34"]],
+];
+const GENERIC = ["04", "01", "02", "03", "07"];
+
+/** Up to five different real photos around a Nearby cuisine label, for the card fan. */
+export function cuisinePool(label: string): { src: string; name: string }[] {
+  const slots = POOLS.find(([re]) => re.test(label))?.[1] ?? GENERIC;
+  return slots.map((s) => slotPhoto(s, "portrait")).filter((p): p is { src: string; name: string } => !!p).slice(0, 5);
+}
