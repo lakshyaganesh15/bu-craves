@@ -24,7 +24,7 @@ const FEATURES: { Icon: Icon; tag: string; title: string; text: string }[] = [
   { Icon: IconUser, tag: "Kitchens", title: "A login for every outlet", text: "Each manager edits their own menu and reads their own feedback. Nothing else, nobody else's." },
   { Icon: IconFlag, tag: "Students", title: "Plan your meals", text: "Tell the mess if you'll eat or skip a meal. Kitchens cook the right amount, so less food is wasted." },
   { Icon: IconCompass, tag: "Students", title: "Live crowd meter", text: "Quiet, busy or packed? See how crowded an outlet is, the expected wait, and when it takes orders again. Managers post it themselves." },
-  { Icon: IconHeart, tag: "Trust", title: "You said, we did", text: "Managers publish what students complained about and exactly what they changed." },
+  { Icon: IconHeart, tag: "Trust", title: "You said, we did", text: "Managers publish what students complained about and exactly what they changed. They can also reply to any review, publicly and kindly, while the student stays anonymous." },
   { Icon: IconCheck, tag: "Kitchens", title: "Counter billing + QR slips", text: "Tap the order, print a 5 × 5 cm slip with a review QR, and see how many of each dish sold today." },
   { Icon: IconFlag, tag: "Trust", title: "Kitchen view", text: "A demo window into how food is prepared: live from a phone camera, only with permission, faces blurred, never recorded." },
   { Icon: IconCheck, tag: "Trust", title: "Honest by design", text: "Bennett emails only, anonymous reviews, three reviews before a rating counts, and managers can't rate themselves." },

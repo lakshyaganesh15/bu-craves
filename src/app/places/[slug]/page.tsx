@@ -75,6 +75,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   ]);
   const crowd = crowdRes && !crowdRes.error && crowdRes.data ? (crowdRes.data as { level: number | null; reports: number }) : null;
   const updates: OutletUpdate[] = updatesRes.error ? [] : ((updatesRes.data ?? []) as OutletUpdate[]);
+  const repRes = reviews.length ? await sb.from("review_replies").select("review_id, body").in("review_id", reviews.map((r) => r.id)) : null;
+  const replyOf = new Map<string, string>(repRes && !repRes.error ? (repRes.data ?? []).map((r) => [r.review_id as string, r.body as string]) : []);
   const sr = statusRes && !statusRes.error ? statusRes.data : null;
   const official = activeStatus(sr ? { level: sr.level as number | null, waitMinutes: sr.wait_minutes as number | null, pausedUntil: sr.paused_until as string | null, note: sr.note as string | null, updatedAt: sr.updated_at as string } : null);
   const initialPlans: Record<string, Plan> = {};
@@ -255,6 +257,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
                       </div>
                     )}
                     {r.comment && <p className="mt-2 whitespace-pre-line break-words leading-relaxed text-ink/80">{r.comment}</p>}
+                    {replyOf.get(r.id) && <p className="mt-2 rounded-lg bg-olive-50 px-3 py-2 text-sm text-ink/80"><span className="font-pixel mr-2 text-[10px] text-leaf">REPLY FROM {place.name.toUpperCase()}</span>{replyOf.get(r.id)}</p>}
                     <div className="mt-1 flex items-center justify-between">
                       <span className="text-xs text-ink/40">{r.is_mine ? "Your review" : "A Bennett student"}</span>
                       {r.is_mine ? <Link href="/profile" className="text-xs font-bold text-brand underline">Edit</Link>

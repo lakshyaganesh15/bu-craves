@@ -100,3 +100,29 @@ export async function clearOutletStatus(placeId: string): Promise<CampusResult> 
   revalidatePath("/manager"); revalidatePath("/places", "layout");
   return { ok: true };
 }
+
+/** Manager: one public reply per review. Saving again edits it. */
+export async function replyToReview(reviewId: string, placeId: string, body: string): Promise<CampusResult> {
+  const text = String(body ?? "").trim();
+  if (!isUuid(reviewId) || !isUuid(placeId)) return { ok: false, error: "Invalid request." };
+  if (text.length < 2 || text.length > 300) return { ok: false, error: "Write a reply of 2 to 300 characters." };
+  const me = await getCurrentUser();
+  if (!me || !(me.role === "admin" || (me.role === "manager" && me.managedPlaceIds.includes(placeId)))) return { ok: false, error: "Only the outlet manager can reply." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("review_replies").upsert(
+    { review_id: reviewId, place_id: placeId, body: text, created_by: me.id, updated_at: new Date().toISOString() }, { onConflict: "review_id" });
+  if (error) return { ok: false, error: "Could not save the reply. Please try again." };
+  revalidatePath("/manager"); revalidatePath("/places", "layout");
+  return { ok: true };
+}
+
+export async function deleteReply(reviewId: string): Promise<CampusResult> {
+  if (!isUuid(reviewId)) return { ok: false, error: "Invalid request." };
+  const me = await getCurrentUser();
+  if (!me || (me.role !== "manager" && me.role !== "admin")) return { ok: false, error: "Only the outlet manager can remove replies." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("review_replies").delete().eq("review_id", reviewId); // RLS: own outlet only
+  if (error) return { ok: false, error: "Could not remove it." };
+  revalidatePath("/manager"); revalidatePath("/places", "layout");
+  return { ok: true };
+}

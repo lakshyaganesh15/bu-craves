@@ -23,6 +23,7 @@ beforeAll(async () => {
   await db.exec(readFileSync("supabase/schema.sql", "utf8"));
   await db.exec(readFileSync("supabase/campus_features.sql", "utf8")); // standalone file also runs on top of the schema
   await db.exec(readFileSync("supabase/outlet_status.sql", "utf8"));
+  await db.exec(readFileSync("supabase/review_replies.sql", "utf8"));
   await db.exec(readFileSync("supabase/seed.sql", "utf8"));
   await db.exec(`grant usage on schema public to anon, authenticated; grant all on all tables in schema public to anon, authenticated; grant execute on all functions in schema public to authenticated;`);
   await db.exec(`grant execute on function public.crowd_now(uuid) to anon;`);
@@ -109,5 +110,26 @@ describe("official outlet status", () => {
     expect((await db.query<{ level: number }>(`select level from outlet_status`)).rows[0].level).toBe(4); // the student's update changed nothing
     await as(ids.mgr);
     await expect(db.query(`update outlet_status set wait_minutes = 500 where place_id = $1`, [ids.mess])).rejects.toThrow();
+  });
+});
+
+describe("manager replies to reviews", () => {
+  it("only the outlet's manager replies; everyone reads; one reply per review; other outlets are refused", async () => {
+    await root();
+    const dish = (await db.query<{ id: string }>(`select id from dishes where place_id = $1 limit 1`, [ids.mess])).rows[0].id;
+    const otherDish = (await db.query<{ id: string }>(`select id from dishes where place_id = $1 limit 1`, [ids.other])).rows[0].id;
+    const rid = (await db.query<{ id: string }>(`insert into reviews (user_id, place_id, dish_id, quality_rating, comment) values ($1,$2,$3,2,'Cold food') returning id`, [ids.stu, ids.mess, dish])).rows[0].id;
+    const orid = (await db.query<{ id: string }>(`insert into reviews (user_id, place_id, dish_id, quality_rating, comment) values ($1,$2,$3,2,'Slow') returning id`, [ids.stu2, ids.other, otherDish])).rows[0].id;
+    await as(ids.mgr);
+    await db.query(`insert into review_replies (review_id, place_id, body) values ($1,$2,'Sorry about that, we added a hot plate.')`, [rid, ids.mess]);
+    await db.query(`update review_replies set body = 'Sorry! We have fixed it.' where review_id = $1`, [rid]);
+    await expect(db.query(`insert into review_replies (review_id, place_id, body) values ($1,$2,'again')`, [rid, ids.mess])).rejects.toThrow(); // one per review
+    await expect(db.query(`insert into review_replies (review_id, place_id, body) values ($1,$2,'not mine')`, [orid, ids.other])).rejects.toThrow(); // another outlet's review
+    await expect(db.query(`insert into review_replies (review_id, place_id, body) values ($1,$2,'wrong place')`, [orid, ids.mess])).rejects.toThrow(); // review is not at this place
+    await expect(db.query(`update review_replies set body = 'x' where review_id = $1`, [rid])).rejects.toThrow(); // too short
+    await as(null);
+    expect((await db.query<{ body: string }>(`select body from review_replies`)).rows[0].body).toBe("Sorry! We have fixed it.");
+    await as(ids.stu);
+    await expect(db.query(`insert into review_replies (review_id, place_id, body) values ($1,$2,'I am a student')`, [orid, ids.other])).rejects.toThrow();
   });
 });

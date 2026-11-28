@@ -13,6 +13,7 @@ import { feedFor } from "@/lib/kitchen";
 import { AiReportPanel } from "@/components/AiReportPanel";
 import { UpdatesEditor } from "@/components/UpdatesEditor";
 import { OutletStatusEditor } from "@/components/OutletStatusEditor";
+import { ReplyBox } from "@/components/ReplyBox";
 import { activeStatus } from "@/lib/status";
 import { HeadcountPanel, type Headcount } from "@/components/HeadcountPanel";
 import type { OutletUpdate } from "@/components/YouSaidWeDid";
@@ -65,6 +66,10 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
   const currentStatus = activeStatus(sr ? { level: sr.level as number | null, waitMinutes: sr.wait_minutes as number | null, pausedUntil: sr.paused_until as string | null, note: sr.note as string | null, updatedAt: sr.updated_at as string } : null);
   const updates: OutletUpdate[] = updErr ? [] : ((updRows ?? []) as OutletUpdate[]);
   const showHeadcount = place.type === "mess" && hcToday && hcTomorrow && !hcToday.error && !hcTomorrow.error;
+
+  const replyRes = reviews.length ? await supabase.from("review_replies").select("review_id, body").in("review_id", reviews.map((r) => r.id)) : { data: [] as { review_id: string; body: string }[], error: null };
+  const replyOf = new Map<string, string>(replyRes.error ? [] : (replyRes.data ?? []).map((r) => [r.review_id as string, r.body as string]));
+  const canReply = !replyRes.error;
 
   const ap: AdminPlace[] = [{ id: place.id, name: place.name, type: place.type as PlaceType, description: place.description, active: place.active }];
   const ad: AdminDish[] = (allDishes ?? []).map((d) => ({
@@ -165,6 +170,7 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
                 </div>
                 {(r.tags?.length ?? 0) > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{r.tags.map((t) => <span key={t} className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isNegativeTag(t) ? "bg-red-50 text-red-700" : "bg-olive-50 text-leaf"}`}>{tagLabel(t)}</span>)}</div>}
                 {r.comment && <p className="mt-2 whitespace-pre-line break-words text-ink/80">{r.comment}</p>}
+                {canReply && <ReplyBox reviewId={r.id} placeId={place.id} existing={replyOf.get(r.id) ?? null} />}
               </li>
             ))}
           </ul>
