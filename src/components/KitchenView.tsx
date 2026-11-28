@@ -17,7 +17,7 @@ export function KitchenView({ feed, loggedIn }: { feed: KitchenFeed; loggedIn: b
         <span className="ml-auto text-xs font-semibold text-ink/50">Recorded clip, not live</span>
       </div>
       {feed.clip && !failed ? (
-        <video className="aspect-video w-full bg-ink object-cover" controls playsInline muted preload="metadata" poster={feed.clip.poster}
+        <video className="aspect-video w-full bg-ink object-cover" controls playsInline muted autoPlay loop preload="metadata" poster={feed.clip.poster}
           aria-label={`${feed.title}: demo clip of how food is prepared`}>
           {/* a missing file fires "error" on the <source>, not on the <video> */}
           <source src={feed.clip.src} type="video/mp4" onError={() => setFailed(true)} />
