@@ -42,13 +42,13 @@ describe("nearby restaurants seed", () => {
     expect(d.rows[0].n).toBe(1);
     expect((await db.query<{ n: number }>("select count(*)::int as n from places where name in ('Pink Buger Café','Biryani Blue')")).rows[0].n).toBe(0); // typos not created
   });
-  it("every cuisine becomes a comparable item with 4+ restaurants; Swaad Udupi is South Indian only", async () => {
+  it("every cuisine becomes a comparable item with at least 5 restaurants; Swaad Udupi is in both Momos and South Indian", async () => {
     const r = await db.query<{ name: string; n: number }>("select d.name, count(distinct p.id)::int as n from dishes d join places p on p.id=d.place_id where p.type='restaurant' and d.category in ('North Indian','Tandoori','Pizza','Momos','Cakes, Waffles & Pancakes','South Indian','Indian Sweets','Biryani','Burger') group by d.name");
     const m = Object.fromEntries(r.rows.map((x) => [x.name, x.n]));
     expect(Object.keys(m).sort()).toEqual(["Biryani", "Burger", "Cakes & Waffles", "Dosa & Idli", "Indian Sweets", "Momos", "North Indian Meal", "Pizza", "Tandoori Starters"]);
-    expect(Math.min(...Object.values(m))).toBeGreaterThanOrEqual(4);
-    expect(m["Momos"]).toBe(4);
+    expect(Math.min(...Object.values(m))).toBeGreaterThanOrEqual(5);
+    expect(m["Momos"]).toBe(5);
     const s = await db.query<{ name: string }>("select d.name from dishes d join places p on p.id=d.place_id where p.slug='swaad-udupi-restaurant'");
-    expect(s.rows.map((x) => x.name)).toEqual(["Dosa & Idli"]);
+    expect(s.rows.map((x) => x.name).sort()).toEqual(["Dosa & Idli", "Momos"]);
   });
 });
