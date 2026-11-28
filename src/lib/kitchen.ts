@@ -1,0 +1,16 @@
+// Kitchen view (demo). A real feed only goes live with the written permission of the concerned authorities and the kitchen team,
+// with workers' faces blurred and no audio. Until then every clip is a clearly labelled DEMO.
+export interface KitchenFeed {
+  /** place slug */ slug: string;
+  title: string;
+  /** a short pre-recorded demo clip, put the file in public/kitchen/ */ clip: { src: string; poster?: string } | null;
+}
+
+export const KITCHEN_FEEDS: KitchenFeed[] = [
+  { slug: "gobble-mess", title: "Gobble Mess kitchen", clip: { src: "/kitchen/demo.mp4", poster: "/kitchen/demo-poster.jpg" } },
+];
+
+export const feedFor = (slug: string): KitchenFeed | undefined => KITCHEN_FEEDS.find((f) => f.slug === slug);
+
+export const KITCHEN_NOTICE =
+  "Demo only. A real Kitchen view will go live only with the written permission of the concerned authorities and the kitchen team. Workers' faces are blurred and there is no audio.";

@@ -4,6 +4,8 @@ import { config } from "@/lib/config";
 import { getCurrentUser } from "@/lib/session";
 import { getDishesForPlace, getMenuState, getPlaceBySlug, getRecentReviews, getTagStats, getWeeklyMenu } from "@/lib/queries";
 import { TodayMessMenu, type TodayDish } from "@/components/TodayMessMenu";
+import { KitchenView } from "@/components/KitchenView";
+import { feedFor } from "@/lib/kitchen";
 import { servingNowIST, weekdayIST } from "@/lib/menu";
 import { isNegativeTag, tagLabel } from "@/lib/tags";
 import { MenuByDay } from "@/components/MenuByDay";
@@ -176,6 +178,13 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             deliveryCount: d.stats.delivery_count ?? 0, neverAgainCount: d.stats.never_again_count ?? 0, tags: dishTags.get(d.id) ?? [],
           }))} />
       </section>}
+
+      {feedFor(place.slug) && (
+        <section aria-labelledby="kitchen-h">
+          <div className="mb-4"><p className="kicker">Transparency</p><h2 id="kitchen-h" className="h-section mt-1">See how your food is prepared</h2></div>
+          <KitchenView feed={feedFor(place.slug)!} />
+        </section>
+      )}
 
       {/* Recent reviews */}
       <section aria-labelledby="reviews">
