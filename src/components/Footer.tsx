@@ -29,6 +29,7 @@ export function Footer() {
             <Link href="/places?type=mess" className="text-cream/80 hover:text-cream">Campus mess</Link>
             <Link href="/places?type=food_point" className="text-cream/80 hover:text-cream">Campus food outlets</Link>
             <Link href="/places?type=restaurant" className="text-cream/80 hover:text-cream">Outside restaurants</Link>
+            <Link href="/nearby" className="text-cream/80 hover:text-cream">Compare nearby restaurants</Link>
           </nav>
         </div>
         <p className="mt-10 text-xs text-cream/40">Made by students, for Bennett University. Ratings are anonymous and come only from real students.</p>

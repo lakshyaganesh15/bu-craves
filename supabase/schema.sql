@@ -170,6 +170,15 @@ drop policy if exists "dishes: admin write" on public.dishes;
 create policy "dishes: admin write" on public.dishes
   for all using (public.is_admin()) with check (public.is_admin());
 
+-- Outside restaurants: a hand-entered snapshot of the restaurant's rating elsewhere (e.g. Zomato) with its date. It is shown
+-- NEXT TO the BU student ratings and never mixed into them. delivery_note e.g. "30-40 min, Rs 30 delivery".
+alter table public.places add column if not exists external_source text;
+alter table public.places add column if not exists external_rating numeric(2, 1) check (external_rating is null or external_rating between 0 and 5);
+alter table public.places add column if not exists external_rating_count int check (external_rating_count is null or external_rating_count >= 0);
+alter table public.places add column if not exists external_rating_date date;
+alter table public.places add column if not exists external_url text;
+alter table public.places add column if not exists delivery_note text check (delivery_note is null or char_length(delivery_note) <= 120);
+
 -- ---------------------------------------------------------------------
 -- 2b. Outlet managers: each outlet (Gobble Mess, Paid Mess, Quench ...) can have its
 --     own manager login. A manager can only touch THEIR outlet(s); they are not admins.

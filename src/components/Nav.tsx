@@ -16,7 +16,7 @@ const active = (path: string, href: string) => (href === "/" ? path === "/" : pa
 
 export function TopBar({ isAdmin, isManager = false, loggedIn, initial }: { isAdmin: boolean; isManager?: boolean; loggedIn: boolean; initial: string }) {
   const path = usePathname();
-  const links = [...LINKS, ...(isManager || isAdmin ? [{ href: "/manager", label: "My outlet", Icon: IconUser }] : []), ...(isAdmin ? [{ href: "/admin", label: "Admin", Icon: IconUser }] : [])];
+  const links = [...LINKS.slice(0, 4), { href: "/nearby", label: "Nearby", Icon: IconCompass }, ...LINKS.slice(4), ...(isManager || isAdmin ? [{ href: "/manager", label: "My outlet", Icon: IconUser }] : []), ...(isAdmin ? [{ href: "/admin", label: "Admin", Icon: IconUser }] : [])];
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
