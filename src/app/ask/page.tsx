@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/session";
 import { redirect } from "next/navigation";
 import { AskFood } from "@/components/AskFood";
 import { PlateCluster } from "@/components/food/PlateCluster";
+import { FoodBackdrop } from "@/components/food/FoodBackdrop";
 
 export const metadata = { title: "Ask Food AI" };
 
@@ -11,6 +12,7 @@ export default async function AskPage() {
   if (!me) redirect("/login?next=/ask");
   return (
     <div className="mx-auto max-w-3xl space-y-6">
+      <FoodBackdrop />
       <section className="relative overflow-hidden rounded-3xl bg-ink px-6 pb-4 pt-8 text-cream sm:px-9 sm:pt-10 md:pb-8" aria-labelledby="ask-h">
         <span className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-brand/30 blur-3xl" aria-hidden="true" />
         <div className="relative grid items-center gap-2 md:grid-cols-[1.4fr_1fr]">

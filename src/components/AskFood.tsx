@@ -49,7 +49,7 @@ export function AskFood({ minReviews }: { minReviews: number }) {
 
   return (
     <div className="space-y-6">
-      <form className="card space-y-4 p-5" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
+      <form className="card space-y-4 !bg-paper/90 p-5 backdrop-blur-sm" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
         <div>
           <label htmlFor="ask-q" className="mb-1 block text-sm font-semibold">What are you craving?</label>
           <div className="flex gap-2">
@@ -96,7 +96,7 @@ export function AskFood({ minReviews }: { minReviews: number }) {
                   const img = imageFor(p.category, p.name, "landscape", p.foodPref);
                   const photo = img.kind === "photo";
                   return (
-                    <li key={p.dishId} className="reveal card group overflow-hidden" style={{ ["--i" as string]: i }}>
+                    <li key={p.dishId} className="reveal card group overflow-hidden !bg-paper/95" style={{ ["--i" as string]: i }}>
                       {photo && (
                         <div className="relative h-36 overflow-hidden bg-ink">
                           {/* eslint-disable-next-line @next/next/no-img-element */}

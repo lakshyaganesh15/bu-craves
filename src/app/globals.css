@@ -223,3 +223,13 @@ html, body { overflow-x: clip; }
 .btn-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.38) 50%, transparent 65%); transform: translateX(-120%); animation: shine 7s ease-in-out infinite; pointer-events: none; }
 @keyframes shine { 0%, 72% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .plate, .reel-strip, .banner-img, .btn-shine::after { animation: none !important; } }
+
+/* Soft food photos drifting and fading behind a page (FoodBackdrop). Light and low-contrast so text stays readable. */
+.bg-food { opacity: 0; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 74%); mask-image: radial-gradient(circle, #000 52%, transparent 74%); filter: saturate(1.05) blur(.4px); animation: bg-food var(--t, 22s) ease-in-out var(--d, 0s) infinite backwards; will-change: opacity, transform; }
+@keyframes bg-food {
+  0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(.94) rotate(-4deg); }
+  22% { opacity: .3; }
+  78% { opacity: .3; }
+  100% { opacity: 0; transform: translate3d(-14px, -36px, 0) scale(1.06) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) { .bg-food { animation: none !important; opacity: .14; } }
