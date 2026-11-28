@@ -242,6 +242,41 @@
         }
       ],
       "unknownDiet": "veg"
+    },
+    {
+      "key": "tandoori",
+      "match": "tandoori|tikka|kebab|kabab|seekh|malai chaap|afghani chaap|tangdi|grill",
+      "label": "tandoori|kebab|kabab|tikka|starter|grill",
+      "alt": "Tandoori starters",
+      "photos": [
+        {
+          "n": 1,
+          "diet": "meat",
+          "tags": "chicken|tikka|tangdi"
+        },
+        {
+          "n": 2,
+          "diet": "meat",
+          "tags": "chicken|tikka|tangdi|kebab|kabab"
+        },
+        {
+          "n": 3,
+          "diet": "meat",
+          "strict": true,
+          "tags": "whole|full|tandoori chicken|murgh"
+        },
+        {
+          "n": 4,
+          "diet": "veg",
+          "tags": "paneer|veg|soya|mushroom|chaap"
+        },
+        {
+          "n": 5,
+          "diet": "meat",
+          "tags": "seekh|kebab|kabab|roll"
+        }
+      ],
+      "unknownDiet": "veg"
     }
   ]
 }

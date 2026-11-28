@@ -35,7 +35,7 @@ describe("supplied cuisine photos", () => {
     expect(rotateCuisinePhoto("Biryani", 0)?.src).not.toBe(rotateCuisinePhoto("Biryani", 1)?.src);
     expect(rowPhoto("Biryani", 5)?.src).toBe(rowPhoto("Biryani", 1)?.src); // 4 photos: 5 wraps to 1
     expect(cuisinePool("Biryani").slice(0, 4).every((p) => p.src.startsWith("/cuisines/"))).toBe(true);
-    expect(cuisinePool("Tandoori Starters").length).toBeGreaterThan(0); // other cuisines keep working
+    expect(cuisinePool("Chinese").length).toBeGreaterThan(0); // other cuisines keep working
   });
 });
 
@@ -57,7 +57,7 @@ describe("south indian photos", () => {
   it("biryani and south indian do not steal each other's labels", () => {
     expect(cuisineKey("Biryani", "label")).toBe("biryani");
     expect(cuisineKey("South Indian", "label")).toBe("south-indian");
-    expect(cuisineKey("Tandoori Starters", "label")).toBeNull(); // no photos for this one yet
+    expect(cuisineKey("Chinese", "label")).toBeNull();
   });
 });
 
@@ -143,5 +143,19 @@ describe("north indian photos", () => {
     expect(cuisinePhotos("north-indian", "md", "veg", "Dal Makhani").map((p) => p.n)).toEqual([3]);
     expect(cuisinePhotos("north-indian", "md", "non_veg", "Chicken Combo Meal").every((p) => p.diet === "meat")).toBe(true);
     expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("North Indian Meal", i)?.src)).size).toBe(5);
+  });
+});
+
+describe("tandoori photos (4 meat, 1 veg)", () => {
+  it("paneer tikka gets only the veg photo; chicken dishes never get the paneer one; unknown diet plays safe", () => {
+    expect(cuisineKey("Paneer Tikka")).toBe("tandoori");
+    expect(cuisineKey("Tandoori Starters", "label")).toBe("tandoori");
+    expect(cuisinePhotos("tandoori", "md", "veg", "Paneer Tikka").map((p) => p.n)).toEqual([4]);
+    expect(cuisinePhotos("tandoori", "md", "unspecified", "Paneer Tikka").map((p) => p.n)).toEqual([4]);
+    expect(cuisinePhotos("tandoori", "md", "non_veg", "Chicken Tikka").every((p) => p.n !== 4)).toBe(true);
+    expect(cuisinePhotos("tandoori", "md", "unspecified", "Mushroom Tikka").map((p) => p.n)).toEqual([4]);
+    expect(cuisinePhotos("tandoori", "md", "unspecified", "Tandoori Platter").map((p) => p.n)).toEqual([4]); // diet unknown: veg only
+    expect(cuisinePhotos("tandoori", "md", "unspecified", "Chicken Seekh Kebab").map((p) => p.n).sort()).toEqual([1, 2, 5]);
+    expect(new Set([0, 1, 2, 3, 4].map((i) => rotateCuisinePhoto("Tandoori Starters", i)?.src)).size).toBe(5);
   });
 });
