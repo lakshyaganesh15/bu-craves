@@ -43,10 +43,7 @@ export default async function Home() {
         <div className="absolute inset-0 bg-ink/65" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/70 to-transparent" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-end px-4 pb-24 pt-28 md:pb-20">
-          <p className="font-display flex items-center gap-3 text-[clamp(1.5rem,4.2vw,3rem)] font-semibold leading-none tracking-[-0.03em] text-star">
-            <span className="h-px w-8 bg-star/70 md:w-14" aria-hidden="true" />
-            Bennett University
-          </p>
+          <p className="font-display text-[clamp(1.3rem,3.6vw,2.6rem)] font-semibold leading-none tracking-[-0.03em] text-star">Bennett University</p>
           <h1 className="font-display mt-4 text-[clamp(3.25rem,13vw,10.5rem)] font-semibold leading-[0.86] tracking-[-0.05em]">
             <SplitReveal text="Campus food." delay={150} />
             <br />
